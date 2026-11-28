@@ -1,0 +1,108 @@
+import { recording } from "./mixer.js";
+import { wetStage } from "./places.js";
+import { jettyScore } from "../jettyvoices/music.js";
+
+const cues=["prelude","score/lust","score/gluttony","score/greed","score/wrath",
+  "score/heresy","score/violence","score/fraud","score/treachery","score/square"];
+const gestures={orchestra:[3,"paper-orchestra"],pins:[1,"shoe-kitchen"]};
+// Programme loudness measured through the 3.2 kHz house filter, before the
+// mix bus. Preserve the shape and pauses of each individual performance.
+const trims={prelude:3,lust:.93,gluttony:1.26,greed:1.17,wrath:1.17,heresy:.77,violence:2.29,
+  fraud:.52,treachery:.94,square:.39,"paper-orchestra":.72,"adas-song":1.26,"shoe-kitchen":.47};
+
+export function audioFailure(error) {
+  if(error.name!=="NotAllowedError" && error.name!=="AbortError")console.warn("Theatre audio",error);
+}
+const play=(track)=>track.play().catch(audioFailure);
+
+function stream(bus,loop) {
+  const track=new Audio();
+  track.loop=loop;track.preload="none";
+  return {track,level:bus.feed(track,0)};
+}
+
+function selected(state,last) {
+  const beat=gestures[state.drama?.episode];
+  if(!beat || last?.scene!==state.scene || last.drama?.performed>=beat[0])return null;
+  return state.drama.performed>=beat[0]?"score/"+beat[1]:null;
+}
+
+function musicians(bus) {
+  const desks=[stream(bus,false),stream(bus,false)];
+  let chair=0,handoff=-1,permitted=false;
+  return {
+    cue(name,time) {
+      const previous=desks[chair];previous.level(0,.14);
+      chair=1-chair;
+      const current=desks[chair];
+      current.track.pause();current.level(0,.002);current.track.src=recording(name);
+      play(current.track);current.level(.53*trims[name.split("/").at(-1)],.40);
+      handoff=time+.85;permitted=true;
+    },
+    release(time) {
+      if(handoff<0 || time<handoff)return;
+      desks[1-chair].track.pause();handoff=-1;
+    },
+    stop() {
+      for(const desk of desks)desk.track.pause();
+      permitted=false;
+    },
+    hush() { for(const desk of desks)desk.track.pause(); },
+    resume() { if(permitted && !desks[chair].track.ended)play(desks[chair].track); },
+    ended() { return desks[chair].track.ended; },
+  };
+}
+
+function scoreKeeper(bus) {
+  const band=musicians(bus);
+  const played=new Map();
+  let last=null,at=-1e4;
+  function cue(name,time) {
+    if(time-(played.get(name) ?? -1e4)<70)return;
+    band.cue(name,time);at=time;played.set(name,time);
+  }
+  function arrival(s) {
+    if(last?.circle!==s.circle)return true;
+    if(s.circle===6 && !last.passed && s.passed)return true;
+    return s.scene!==last.scene && band.ended() && s.time-at>110;
+  }
+  return {
+    update(s) {
+      const circle=s.circle;
+      const theme=selected(s,last);
+      const river=jettyScore(s,last);
+      band.release(s.time);
+      if(river==="hold"){
+        if(!last?.jettySong?.hold)band.stop();
+      }
+      else if(river==="release")cue(cues[circle],s.time);
+      else if(river==="encore")cue("score/adas-song",s.time);
+      else if(circle===6 && (s.scene!==48 || !s.passed))band.stop();
+      else if(s.kitchenExtinguished && last?.kitchenExtinguished===false)band.stop();
+      else if(theme)cue(theme,s.time);
+      else if(arrival(s))cue(cues[circle],s.time);
+      last=s;
+    },
+    hush:band.hush,resume:band.resume,
+  };
+}
+
+export function orchestra(bus) {
+  const score=scoreKeeper(bus),water=stream(bus,true);
+  water.track.src=recording("underfloor");
+  let wet=null,flow=-1;
+  return {
+    update(state) {
+      score.update(state);
+      const damp=wetStage(state.scene);
+      if(damp!==wet) {
+        if(damp)play(water.track);else water.track.pause();
+        wet=damp;
+      }
+      const volume=Math.min(.32,.12+Math.abs(state.flow)*.12);
+      if(Math.abs(volume-flow)>.005){water.level(volume*12.6);flow=volume;}
+    },
+    hush() {score.hush();water.track.pause();wet=null;},
+    resume() {score.resume();wet=null;},
+  };
+}

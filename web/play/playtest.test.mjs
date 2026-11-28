@@ -1,0 +1,74 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { Playtest } from "./playtest.js";
+import { enter } from "./gestures-fixture.mjs";
+
+test("only attended foreground time counts, with a separate clock for first evidence, passage and subsequent return", () => {
+  let t=0;
+  const meter=new Playtest(null,[],{now:()=>t});
+  const game={started:true,scene:6,solved:false,input:{action:null},drama:{exchange:null}};
+  const pass=(ms)=>{t+=ms;meter.sample(game);};
+  meter.input();
+  pass(25_000);
+  game.input.action={};
+  pass(5_000);
+  meter.record(6,"placements");
+  game.input.action=null;
+  meter.found(6);
+  game.solved=true;
+  pass(3_000);
+  meter.visibility(false);
+  pass(360_000);
+  meter.visibility(true);
+  pass(2000);
+  meter.input();
+  game.drama.exchange={};
+  pass(5_000);
+  meter.record(6,"storyActions");
+  meter.solved(6);
+  game.drama.exchange=null;
+  pass(150_000);
+  const report=meter.report();
+  assert.equal(report.firstPassObservedMs,38_000);
+  assert.equal(report.revisitMs,85_000);
+  assert.equal(report.rooms[0].firstEvidenceMs,30_000);
+  assert.equal(report.rooms[0].firstSolveMs,38_000);
+  assert.equal(report.rooms[0].placements,1);
+  assert.equal(report.rooms[0].storyActions,1);
+  assert.equal(report.observedFromOpening,false);
+});
+
+test("a migrated mid-campaign save records the lamp placement and further inspection without inventing time for earlier solutions",async()=>{
+  const room=await enter(1);
+  room.move(0,409,364);
+  room.wait(2);
+  room.proof(1);
+  const exported=room.play.playtest();
+  const area=exported.rooms.find((r)=>r.scene===1);
+  assert.equal(area.partial,true);
+  assert.equal(area.placements,1);
+  assert.equal(area.inspections,1);
+  assert.ok(area.firstSolveMs >= area.firstEvidenceMs);
+  assert.equal(exported.observedFromOpening,false);
+  assert.equal(exported.reachesFinalReading,false);
+  const fresh=new Playtest(room.play.save().playtest,[]).report();
+  assert.deepEqual(fresh.rooms,exported.rooms);
+});
+
+test("the first public reading includes earlier trips back to witnesses and freezes through later hearings and reloads",()=>{
+  let now=0;
+  const clock={now:()=>now};
+  const meter=new Playtest(null,[],clock);
+  const play={started:true,scene:0,solved:false,input:{action:null},drama:{exchange:null}};
+  const attend=(scene,ms)=>{play.scene=scene;meter.input();now+=ms;meter.sample(play);};
+  attend(0,8000);meter.found(0);meter.solved(0);
+  attend(1,15400);attend(0,22800);
+  attend(63,4800);meter.solved(63);
+  assert.equal(meter.report().firstReadingMs,51000);
+  attend(0,9700);
+  const restored=new Playtest(meter.save(),[],clock);
+  assert.equal(restored.report().firstReadingMs,51000);
+  assert.equal(restored.report().attendedMs,60700);
+  const older=meter.save();delete older.firstReadingMs;
+  assert.equal(new Playtest(older,[],clock).report().firstReadingMs,null);
+});

@@ -1,0 +1,35 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { enter,freshJourney,physicalWalk } from "../play/gestures-fixture.mjs";
+import { sendRoll } from "./press-fixture.mjs";
+
+const join=63*960;
+test("Mara's boots turn the printed street, a look ahead leaves it inverted, and both sides keep one drum",async()=>{
+  const g=await enter(62),j=g.play;
+  j.trail.pan(join);
+  g.wait(1.5);
+  assert.equal(j.morning.snapshot(62).notch,0);
+  sendRoll(g);
+  physicalWalk(j,join-174);j.trail.pan(join);g.wait(2);
+  assert.deepEqual(j.save().morning.drum,[0,0,0]);
+  physicalWalk(j,join-118);g.wait(2);
+  const first=j.morning.snapshot(62);
+  assert.equal(first.notch,1);
+  assert.ok(Math.abs(first.angle-Math.PI/3)<.0001);
+  const right=j.morning.snapshot(63);
+  assert.equal(first.seam-right.seam,960);
+  assert.deepEqual(first.yard,right.yard);
+  physicalWalk(j,join-26);
+  const saved=j.save();
+  assert.ok(saved.morning.drum[2]>0);
+  const restored=await freshJourney(saved);
+  assert.deepEqual(restored.save().morning,saved.morning);
+  physicalWalk(restored,join+104);
+  for(let k=0;k<1600;k++)restored.tick(1/60);
+  const final=restored.save().morning;
+  assert.equal(final.drum[0],3);
+  assert.ok(Math.abs(final.drum[1]-Math.PI)<.0001);
+  assert.deepEqual(final.yard,[11,0,Math.fround(.89),0]);
+  const old=restored.save();delete old.morning;
+  assert.deepEqual((await freshJourney(old)).save().morning,final);
+});

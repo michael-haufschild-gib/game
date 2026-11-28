@@ -1,0 +1,11 @@
+# Two people on the tread
+
+Mara stops on the west kitchen ramp at x879. The nearest of Silvio’s old speaking marks is x863. At the far end of the journey the first morning tread stops her at x842 beside his prompt box at x860. The two saved portraits show a single pair of overlapping heads at both places. Neither moment calls for the actors to touch.
+
+Silvio gives the walker ahead of him one coat’s length. A turn of Mara’s head leaves the pair in their current order. Someone approaching a handwheel can stop at it without being followed into the same patch of light. The spots at the sides of the wheel are sought on the actual terrain. Broken boards, water and the closed crossing constrain where he can stand. On the passenger decks he chooses a position within the moving ends. A hanging actor gets the lip first. If Silvio already has his hands there he finishes mounting and clears the landing.
+
+For an ordinary pass Silvio can put one heel, then the other, on the upstage edge of a supported tread. The far foot goes first. The knees fold beneath his coat while Mara goes by. His face lowers, his spine turns, and the near heel is the first to return. This small transverse movement has its own travelled distance. A pause freezes it and a checkpoint can retain a half-completed step. His progress along the road remains subject to the same acceleration, collisions, gravity and moving surface as the rest of his walk. On a gap or occupied ladder he leaves the ordinary passing manoeuvre for a landing.
+
+Silvio’s hand still meets the speaking tube, cap, reservation, lamp and pen at their authored handoff. The brass chair, the ice sling, the test at the hood and the bridge that weighs him still have a real actor on their own mark. At the petitioners’ boat Berto and Vanna keep the creel between their two arms. Silvio remains their observer on the bank. In the square he stays behind at the prompt box. A player can cross and return at every one of these stops.
+
+The two original frames establish the standing defect. The focused rehearsal measures the actual feet across the two photographed stops, the return and tight passing, and the spoken rendezvous. Phone projection and unaided readability require separate observations.

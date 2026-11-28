@@ -1,0 +1,9 @@
+# The black slide at the tomb
+
+The player rolls a brass lamp along the burial lid and draws the high shutter with its hanging purchase. In the original scene the black slide could deny the scrape its proof and visibly shut off the drawn beam. The nearby stage still received precisely the same full-power point light. A hand in front of the stone contradicted what Mara had just done.
+
+The control now pulls a wire inside a flexible jacket on the moving carriage. Two small black leaves meet across the front window. The burner continues to show through two holes in the side cheek. That service light gives a small warm spill. Opening the leaves admits a second contribution from the same wick through the real slit. Its height, outgoing power and angular spread follow the native opening. Its direction follows the line from the current wick to the receiving linen. Closing it admits no direct beam. The under-lid opening and the registered house lights have independent sources.
+
+The linen can enter the raking light in Mara’s hand or on its peg. The wash is clipped to the actual cut of the cloth. The relief and the eligibility of the chock continue to use the native scrape contrast and lid height.
+
+The existing native and embodied regressions at room 35 close the slide at x286, try the raised lid, reopen at x321 and read the scrape. The new portrait uses the actual low control purchase. Its rendering check compares a seated chock and the same sheets at full blackout, a slit and full opening. It samples the real stone, receiving linen and the photographed brass pivot in Mara’s outer sleeve on both projectors. Rolling the lamp along the carriage also moves the wick and changes the outgoing angle required to reach the same linen. These latter measurements await the reserved verification slot.

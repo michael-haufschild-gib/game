@@ -1,0 +1,5 @@
+# Review authored sources instead of the generated standalone payload.
+"Play The Ninth Bell.html" -diff linguist-generated=true
+web/house.js -diff linguist-generated=true
+web/arrival.js -diff linguist-generated=true
+web/game.wasm binary linguist-generated=true

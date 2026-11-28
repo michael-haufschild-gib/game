@@ -1,0 +1,23 @@
+# The missing rectangle
+
+The usher has been counting the iron heads he can see from the aisle. Two heads are set into the front of a single bench foot. His drawing gives them a whole extra seat. Where the families remember a copyist’s place, the drawing runs off the wall.
+
+When the carpenter’s flat opens, the boards at the end of its apron dip beneath the lowest row. The seat plate continues across the wall while Mara walks down into the open side of the joinery. Her feet pass from 423 to 491 on the working stair. Old nails project through the seat above her head. Two small heels swing above the old counting cord. Beneath them Mara can get a hand behind the braced planks. A dark iron heel turns up at both ends. The two gilt nail heads above belong to its one strap. The retaining sill, a straight length of waxed cord, and a drum of seating paper can all be seen from here.
+
+The free eye lies in a turn of the cord. From below, Mara can lift its bight onto either nail and take the free eye to the belaying pin. The cord leaves one or both gilt heads polished and goes nearly straight to the pin. It spends too little of its measured length. At the end of the passage the little tread stays across the exit and the pencil stops against the paper’s old edge. The bight slips off again if she takes its collar back.
+
+Set the bight round the worn bottom of the common heel. The ash darkens and goes shiny on that side too. The cord now rounds both corners of one continuous iron. Draw its free eye to the same pin. The added distance turns the take-up and lifts the tread; the pencil clears the written edge. It can be seen over the rim of the adjacent gauge well. The row’s own thump carries through the seat boards. The little feet draw up. A player who recognizes the heel can reeve and belay it in two gestures. All demonstrations leave the working parts in reach. A hand that lets go early recovers its previous uncommitted arrangement on interruption.
+
+When the last bench is rolled home, the other end of this cord takes the paper around its pinion. Instead of stopping against the margin, the pencil draws the missing rectangle on the long plan. The old lines remain. Under the newly occupied place there is just one curved foot. The child’s paper player rests against it. Her choice of reed player or fiddler remains hers. When Mara returns through the true row, she can stand below the same strap and see the ticket bent over its edge.
+
+## Passage and memory
+
+The two ends share the ordinary stage seam between the chalk carpenter and Four Feet of Water. A dry cut extends from x826 on the carpenter’s apron to x66 on the gauge’s entry. An overhead span makes Mara and Silvio duck at the lowest row. The sump, its foot intake, waterline and the rest of the original route retain their positions. The carpentry itself, with its wrong braces and hidden hinge, still has to work before Mara can reach this stair.
+
+In old journeys which already passed this piece of floor the tread stands open and the cord can still be worked on a return. The paper keeps the actual state of the survey. A newly seated family does not prove its measuring cord was worked in an older edition. Earlier unfinished journeys keep their original braces and can take the cut when they arrive. A continued new game keeps its belay, measured course and later drawn row. Original square and witness history remain available.
+
+The rear face of the void is an original painted plate. Its plaster and torn playbills sit behind the moving cord and the child’s heels. The cord, both bolts, the common iron, the belaying eye, the rising tread, the paper plan and the bench are drawn independently. In a previously opened journey a small wooden wedge holds the old tread aloft until the player takes its weight on the survey line.
+
+## The two projections
+
+On 28 November a 390 × 844 Chrome touch run put Mara under the seats, moved the counting eye round the lower iron heel and made it fast to the upper belaying pin. WebGPU and the Canvas 2D fallback both left her dry at y491 in crawling posture 8. The same saved route reopened with the true foot under tension. The guided return also rolled the original bench, retained the child's actual orchestra choice and carried its extra place back to the visible row. Three native tests and three packaged guided journeys passed. The browser run uses known physical targets. First-time wayfinding through the undercroft has yet to be measured. [Touch route in both renderers](../../tests/browser/undercroft.mjs) · [The returning bench and child](../../web/understudy/row.test.mjs)

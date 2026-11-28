@@ -1,0 +1,13 @@
+# The caller in the cold rain
+
+There are four laid tables above the first scullery. Rain has opened the painted prospect behind them. Looking from one arch to the next, one can just make out the same drowned street. Big round serving dishes have fetched up on the opposite bank.
+
+Two people are lying in the mud. The one with the broken nose used to stand in a dining room and call the second helping. Wet wool has made him twice his old weight. He hears the supper linen part in the kitchen. He plants his hand to sit up and looks directly over the empty chairs. He would like someone to recognise him. The woman beside him can barely keep one ear out of the rain. Her bonnet has slipped over an eye. She pushes it back with the heel of her hand. She goes on doing this for as long as Mara is finding the water and moving the bowl.
+
+After Mara takes the actual chit, the boy leaves the hatch with a flake of paint. Up on the far bank, the caller tries to sit up once more. With his hand raised he can see how the hail is landing on the woman's face. He lowers his hand over her ear. The next stones strike his knuckles. Beneath them her fingers let go of the bonnet. They stay like that on a return. Nobody reads another name into the public record.
+
+Ciacco sits up in filthy rain when Dante passes him. He wants to be remembered in the world above. A municipal dining-room caller borrows his effort to be seen. In this kitchen the person near enough to remember him is already lying beside him. [Dante, *Inferno* VI, lines 37–93](https://dantelab.dartmouth.edu/reader?reader%5Bcantica%5D=1&reader%5Bcanto%5D=6)
+
+The four arches, chairs, linen tablecloths and balusters come from the original scullery. Each opening is registered against that painting. The landscape is one receding bank. The two knees and the hand that takes the hail have their own depth, while the tables in the theatre stay dry. The main ration chute still feeds the bowl that Mara moves on the floor below.
+
+A stone falling between the two bodies has three possible first contacts with skin, the caller’s knuckles and the two brows. A covered brow receives fewer impacts because the hand above it catches those same stones. Farther back the stones land in the water, launching small waves in its native grid. The wet strip reflects the ruined dining rooms through a slope computed from that grid. The canal beneath Mara’s feet has its own grid. Walking behind a brick pier muffles the patter coming through the arch on the other side. [Rain and bodies](../../src/raincourt/mod.rs) · [Projected water](../../web/shaders/mudcourt.wgsl) · [The rain through the four arches](the-rain-beyond-the-range.md)

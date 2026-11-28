@@ -1,0 +1,14 @@
+{
+  "direction": "Original instrumental underscore for an intimate, frightening eighteenth-century paper theatre. Warm deep rounded acoustic sound, softly rolled-off highs, subtle texture in the low mids audible on a phone speaker. Use space between notes. No lyrics, bright strings, metallic ticks, cymbals, piercing high frequencies, hard attacks, trailer swells or jump stings.",
+  "cues": [
+    ["lust", 42000, "Two bass clarinets in their chalumeau range share one slow, almost tender phrase. Each breath is answered slightly too late. A felted cello plays the third note from another room. Oxblood curtains billow in a dark disused fly loft. Unresolved separation."],
+    ["gluttony", 48000, "A kitchen woman sings without words through a mellow bassoon and viola da gamba duet, instrumental only. An ungainly three-beat supper tune makes the bereaved laugh once. A quiet table in a huge cold kitchen. End with room for a clean bowl to be set down."],
+    ["greed", 40000, "A slow chaconne for one gut-strung bass viol, low notes cut short with the hand. A second bowed wooden resonance answers when the scale moves. Respectable monotony with a sour hidden interval, so the discovery feels like recognition."],
+    ["wrath", 45000, "Two low cello strokes push against a broad slow pulse like opposing currents. A contrabass clarinet holds steady beneath them for a long time. At the end the conflict drains away into the intimate sound of breath inside wood. Measured, exhausted."],
+    ["heresy", 39000, "The old prompter admits he rang the bell early. Unaccompanied dark muted cello, a falling minor third over a long pause, followed by one quiet note of bass flute. The last chord never receives its expected resolution. No horror score tricks."],
+    ["violence", 32000, "An aftermath cue to be heard only after a long silence. Very low violone played sul tasto, strings almost motionless, one distant damped frame drum whose low breath dies away. No crescendo. A person has accepted what her hand did."],
+    ["fraud", 46000, "A printing shop at night. Low register viola da gamba in a patient imitative counterpoint against soft wooden resonances, sparse slow pencil-like phrasing in bass clarinet. Separate lines begin to agree. Humane and grave."],
+    ["treachery", 51000, "A memory of childhood in a frozen stage dock. Two stopped cellos play an intimate kitchen song in the bottom and tenor registers. Slowly take one line away, leaving the other to finish by itself. No crystalline chimes or icy treble effects."],
+    ["square", 40000, "An ordinary town square at first daylight after a year of public mourning. One bowed bass viol and a low reed recall two notes of the opening bell theme, then make space for a woman to read names. Gentle, incomplete, never triumphant."]
+  ]
+}

@@ -1,0 +1,54 @@
+# A place bought twice
+
+“She can stand,” says the clerk, looking out over the top of the counter. The woman on the other side waits for him to look down. “Of course I can. I am standing.”
+
+Her name is Lena. She fits wicker seats to cane chairs, and the knee she works against has swollen until it will scarcely bend. She can walk to the crossing. She needs room to put one foot forward when the deck starts to roll. Irene, the relief widow, has come to collect the seat for her neighbour. She has already lent Lena her walking stick. She would like it back before she carries her own washing home.
+
+## The account
+
+The lower gallery's relief fund has paid for a seated crossing. Irene presents the relief entitlement on Lena's behalf. The councillor has bought priority for his group. The city has posted the guarantee for that reservation against the lower gallery’s relief account. One slatted seat and its foot space satisfy both claims on the desk. In the building there is only one.
+
+The clerk's earlier carbon copy gives the prices. One penny goes to the carter for taking the risk. Thirty pence is the sum for keeping it off the councillor. On the new rail the thirty-penny guarantee hangs over the public debit. Irene presents an entitlement to one relief place. The accounts give no individual price for her ticket. Bina Andri's separate due is the hire of two hampers at the freight rate. The penny she keeps between her teeth belongs to her later payment. Lena's benefit does not consume the carter's wage or the hamper hire. [The clerk’s carbon copy](../../web/drama/middle.js) · [The manuscript](story.md) · [The fish on the paper](the-fish-on-the-paper.md) · [The chained bridge](the-chained-bridge.md)
+
+## From the upper rail to the relief desk
+
+The new stair descends beside the outgoing Rent Wheel in room 24. Its return crosses under the Box Office in 25. Daylight from the trolley road appears again before the transfer of Mara's iron in 26. The existing sorter, Andri freight desk and final loaded bridge retain their working positions. A passenger, a pair of boots and the counter clerk's wrist can all be seen through the slats from below. The sound of a shoe being polished establishes how close the two sides are.
+
+| Beat | What the person is doing | What Mara can actually discover |
+| --- | --- | --- |
+| One charge | A kindly clerk in the low room takes Irene's entitlement, counts the fare against a single brass stud, and hangs the charge on its hook. Lena tests the standing berth herself. She can set her heel inside but has to pull it out when the partition tips. Her fingers go white on the rail. | Payment is genuine. Counting the charge again looks entirely proper and changes nothing under Lena's foot. There is room to stand and insufficient length to sit. |
+| Who moved a place | At the upper rail a passenger draws the partition shut for his party. Beneath Mara, Lena steadies a lath as the last seat runs into the wall. There are two sawtooth hangers, each bearing the same faint red stripe. Irene has been calling them two different benches. | Open and close the reserve by hand. Its lower chain runs in the reverse direction through an idler. A patched board disappears from below by exactly the length that appears above. When the wood is held edge-on the old numbering is hidden on both sides. |
+| The apparently empty sale | A tipped hollow brass releases a blank reservation stub, which falls past the looking glass into the open drawer. The clerk remembers writing a place on the blue seat tongue. “There isn't a name on this,” he says, surprised. He leaves the charge hanging while Mara takes the stair. | Light passes through the blank. At the service landing a much thicker iron seat tag is still riveted behind the travelling partition. A loose stub and a fixed assignment can move separately. Mara can inspect both without declaring either woman mistaken. |
+| A working claim | The chain can be made slack at the service landing by lowering the bench onto a cleat. Irene holds the end on the cleat until Mara turns the panel broadside. Lena shows which screw at the foot has been polished by a shoe resting straight. A second, narrower mark comes from the upper folding backrest. | The same seat tag and structural cleat follow the same board through both openings. A freestanding stool borrowed from the counter will sit on dry land, but slides against the knee when set on the moving pan. A usable answer needs the existing fixed seat and a clear length beneath it. |
+| At whose side | There is a broad stud on the shared side of the service landing. Mara can swing the exposed partition around it and engage its end at the reserve’s outer bracket. Or, with the bench resting on its cleat, pull the opposing pegs out of the councillor’s upholstered backrest. The back comes off first. The slatted seat then fits through the lower counter on its rollers. Both changes leave a supported seat when the pan tilts. | On the shared setting Lena steps through among the passengers and places her bad leg straight under the common rail. In the lower room Irene can lift the stick out from under the vacant stool. On the lower setting Lena sits beside Irene. The upper passenger folds his coat and goes to the standing rail with the backrest under his arm. A person has yielded a piece of furniture. Nobody has been condemned to fall. |
+| The next roll | The clerk gives the pan one ordinary working stroke. Lena refuses the clerk's hand, sets her good foot under the seat, and sits through it. Only then does she return Irene's stick. The councillor's private reservation remains beside the public charge for anyone coming down the stair. | The arrangement has borne someone's moving weight. An unsecured, badly turned or too-short seat will creep away on the test stroke. Lena steps back to the fixed rail so the test can be repeated. The carter still needs Mara and the trolley to cross his own bridge. |
+
+## What the two women keep
+
+In the shared bay Lena puts her thumbnail into a lifted strand of cane and pushes it home. The man beside her offers his glove to protect the sore thumb. She takes the glove and gives it back even dirtier. Below, Irene hooks the returned stick over her forearm and gathers her washing against her body. On the lower landing Lena fixes the loose strand in Irene's basket before the second roll. The passenger overhead still wants his shoe polished. His companion has turned to watch through the open space where the backrest stood.
+
+On a return journey the chosen seat, its fastenings, both pieces of the charge and the resting places of the women remain visible. The relief clerk still has work and can accept another patron. The witness here knows who could sit down and whose account paid the guarantee. Bina alone can say she came ashore at the dye steps. Vera's later whereabouts remain open. The printer in Fraud owes the street copy and archive copy equal pressure. This counter owes a woman a safe place for her body on a moving deck. Lena proves the answer herself.
+
+## Production acceptance
+
+Rehearse from each side of the rail, including standing through a wrong reading, recovering the dropped blank, a loose seat on a loaded pan, both sight lines after seating, the next customer and the unchanged loaded-trolley exit. Stop and reopen at the broadside landing and immediately before Lena sits. Both hands of the apparatus, Mara's footsteps, Irene's hold and Lena's knee need to agree at phone scale. A player should be able to explain why a valid ticket and an empty-looking receipt could coexist after a silent playthrough. Time this passage with a first-time player.
+
+## The working apparatus
+
+At the high rail of the Rent Wheel, pulling the partition chain moves one patched board between two elevations. The axle has mass and friction. Irene’s ticket takes its place at the relief-meal desk while the reservation stub falls into a separate drawer across the stair. At half travel a fitted cleat can bear the axle and leave slack for the turning tail. Facing the light, the riveted brace and the blank on the other side establish the two claims on the slat.
+
+A service purchase takes the seat toward the public stud or the two shorter rollers. Its upholstered back limits the width of the lower opening. Each peg can be pulled from its own cheek, and the two ends can be refitted. The clerk’s freestanding stool also fits the waiting place. It bears Lena for a moment, then moves on the varnished deck as the pan turns. The side load on a loose fixture follows the slope, gravity and friction. The supported stud and roller cheeks hold the real seat through the same stroke.
+
+Lena advances her damaged leg under either supported fitting. The stroke transfers her weight onto it. Irene has to walk alongside and receive her stick before the choice is recorded. After the shared-bench handover Irene carries her laundry back to the lower window. At the lower desk she stays beside her neighbour, and an upper passenger carries the removed backrest to the standing rail. The chain, paid stub, repaired lath, separate freight debt and the carter’s loaded crossing remain available on return.
+
+Original generated cutouts supply the green shuttered office, Irene’s indigo head wrap and linen bodice, and Lena’s braided hair and cane-worker’s vest. Their arms, feet, cane and supporting knee follow the native loading stroke. The original ElevenLabs recording puts a short damped wooden tone beneath the first full transfer of the passenger’s weight.
+
+The tilt model projects gravity along the deck using its sine component and applies friction against the normal cosine component. The upper iron eye and the lower wooden cheeks have distinct spring stiffness and damping once seated. An unsecured stool has neither spring. The on-screen coefficients and dimensions are tuned for the scale of the miniature. [OpenStax, *University Physics*, §6.2](https://openstax.org/books/university-physics-volume-1/pages/6-2-friction)
+
+## Rehearsal record
+
+Six native cases and four packaged Journey cases tested the two receipts, the axle at half travel, the unsupported stool under load, both seat supports and a saved handover. Both endings also passed in the normal WebGPU theatre at a 390 × 844 portrait viewport using Chrome touch emulation. Mara fitted the shared bench or the lower rollers, Lena sat through the roll with her knee out, and Irene received her own stick. The chambers remained connected on return. The three views below come from those touch rehearsals.
+
+![The moving slat and the two supported places in the relief office](the-place-bought-twice.webp)
+
+The loaded-oak cue lasts 3.23 seconds. Half the measured spectral power lies below 172 Hz. Human first-time discovery time and playback on physical handset speakers remain unmeasured.

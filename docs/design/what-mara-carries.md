@@ -1,0 +1,35 @@
+# What Mara carries
+
+Mara used her hands for a living. She knows how much room a hand takes under a bar of iron. In the square there are two scraps of leather at about the same distance from her hands. For the first time she can leave a thing exactly where she found it.
+
+## The nine circles, from the stalls
+
+This is a reading of the performance code and the script. The last column describes what a spectator can see on the ordinary route, including the four newly scored gestures. A face in a distant window can tell us what Mara saw. Her own body must do the work of recognizing it.
+
+| Circle | Physical event | Mara as seen without words |
+| --- | --- | --- |
+| I · Limbo | The cards inside Lucia’s shoes, the girl’s ticket orchestra below the tread | Mara bends around her raised boot and puts it down. Later she takes the loose end of a real plank. The girl has to take its weight before Mara can let it down. Her hands already have a partner and an unmistakable job. [Packing](../../web/shoes/sole.js) · [The tread](../../web/paperorchestra/house.js) |
+| II · Lust | Silvio holds out the speaking cone and the false promise comes off its stay | Mara approaches the offered piece, holds it and draws back. Silvio keeps the balcony level. Silence leaves his extra moment of waiting visible. [Promise](../../web/drama/upper.js) · [Exchanges](../../web/drama/contact.js) |
+| III · Gluttony | Neri polishes the spoon. Mara hands its crooked reflection to the girl, who pulls a face | At the child’s wrist, after the transfer, Mara’s ribs fold and one hand goes to her hip. She starts up, catches herself once and straightens. The girl keeps the spoon throughout. [The spoon](../../web/drama/upper.js) · [Possessions](../../web/drama/stage.js) |
+| IV · Greed | The trolley’s genuine iron shows three small clearance cuts under raking light | Mara turns her left forearm level, holds the opposite palm a short distance above it, then looks at the space between. Before this gesture the new light and the marks changed while Mara remained upright. The carter wipes the marks in the following bay and lets her explain them. [Iron and lamp](../../src/greed/gouges.rs) · [Carter](../../web/drama/middle.js) |
+| V · Wrath | Ada opens her wet hem at the hearing | At the ninth crossing of thread Mara withdraws the working hand and Ada gathers the cloth into hers. Ada and Neri make the answering beat between the banks. Mara has no second gesture to compete with theirs. [The hem](../../web/drama/middle.js) · [The hearing](../../web/hearing/company.js) |
+| VI · Heresy | Silvio turns his wrist and gives up the prompt light | Mara takes the handle, carries the lamp to its real support and takes it up again. The weight swings below her right wrist as she leaves him. His hand stays open. [The handover](../../web/prompt/custody.js) · [The lamp](../../web/prompt/pendulum.js) |
+| VII · Violence | On the smoked screen the waiting boat and a hand are visible from the operator’s place. The old iron comes down | Mara can stand by the screen with Silvio’s lamp. Her free forearm rises level, recognizably the lower edge of her earlier measure. She pulls her shoulder back as the dark edge runs down in front of the fingers. She lowers the arm against her side. The model continues under its own weight. [Native playback](../../src/violence/rehearsal.rs) · [The projection](../../web/rigging/violence/rehearsal.js) |
+| VIII · Fraud | The girl offers the two readable states of Lucia’s proof | Mara puts her hand over a spelling and lifts it. The girl gives her both sheets. The girl’s own pause while the adults wait for her to read stays hers. [Sheets](../../web/drama/lower.js) · [Their custody](../../web/drama/handoffs.js) |
+| IX · Treachery, then the square | Mara sends her sister’s last kitchen light into the press. Later Ada holds the roll. Lucia’s real work shoes come out of their wrapping | The carried light leaves Mara’s wrist and Lucia disappears from the glass. After the unwrapped shoes come to rest, Mara extends the hand that once carried the light. She checks herself short of the leather and lets the hand fall. The next touch can turn her own packing card at once. When she sits, Ada keeps reading. [Press](../../web/daylight/passage.js) · [The pair](../../web/shoes/sill.js) · [Her own sole](../../web/shoes/sole.js) |
+
+## Sight lines and interruption
+
+The spoon belongs in the girl’s hand. The file marks need the genuine, suspended weight and its raking light. The old drop needs a real increase in the model curtain’s depth during the frame in which the aligned screen shows the hand. The square needs the actual pair, one left and one right, owner sill, and the permanent loss of the light. A bundled pair of shoes, a freshly loaded room number or an unlit casting provides no cue.
+
+The player can stand on either side to look. Mara must face the event with both feet settled, on its level and close enough to see the object on a phone. Moving away, turning, taking a grip, bracing, climbing, reading the packing or sitting immediately restores the controlling pose. The feet stay where the native ground placed them. The two arms keep their original segment lengths. A performance can run once during that visit to the object. Staying beside a repeating projector does not turn Mara into another automaton.
+
+Reduced motion gives each response a single held silhouette with a short eased entrance and exit. Normal timing gives each a second, different movement. Neither version takes control of walking or advances a story flag. On reopening a checkpoint the stage rebuilds the spoon handoff, marked iron, exposed hand, shoes and custody from their existing owners. No new personal memory is invented by loading.
+
+## Working parts
+
+The four sight lines and their native or staged evidence live in [evidence.js](../../web/maras-memory/evidence.js). The poses in [score.js](../../web/maras-memory/score.js) describe a pair of wrists relative to Mara’s own shoulders. [performance.js](../../web/maras-memory/performance.js) admits the gesture, times its one performance, and applies it to the existing articulated coat, neck and arms.
+
+### The shoes at the edge of the square
+
+A return to the square takes the dimensions of its playing aperture before restoring the camera. The linen’s whole printed edge accepts a finger, while Mara walks to the knot and loosens it at the sill. In a Chrome/WebGPU phone rehearsal a touch 31 stage units east of the knot exposed both shoes. Mara’s painted wrists separated by 27.62 units, the near wrist almost seven units above the far wrist. A tap on her heel then brought up the final reading. In the model theatre the descending iron brought the opposite wrist 13.27 units across the other and 7.34 units below it. [Touch rehearsal](../../tests/browser/maras-memory.mjs) · [Linen covering the pair](../../logs/polish-20261128_001726/evidence/lucias-pair-under-the-linen.jpg) · [The uncovered pair](../../logs/polish-20261128_001726/evidence/mara-and-the-two-shoes-in-daylight.jpg)

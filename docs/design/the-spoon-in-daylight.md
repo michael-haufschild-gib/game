@@ -1,0 +1,41 @@
+# The spoon in daylight
+
+Mara reaches the keeper from the ice. The kitchen window is the size of a serving hatch. Through it she sees the heel of Lucia's brown shoe held between Lucia's knees. The right heel has three dark stitches. Lucia pushes a packing card down the toe with the back of a spoon. Her mouth is full of pins. Mara knows exactly when to tell her the shoe will grow another foot. This little part of the morning can last as long as Mara keeps the kitchen lit.
+
+A low door at the ice landing leads behind the work. Its return latch stands beside the press bed. The same passage is reached from either direction. Beneath the spring of the keeper, the bottom corner of Lucia's wet proof hangs down through a brass comb. The sheet has taken up water unevenly. Its edge turns under its own weight before it reaches a bent drying hook. Mara can reach out and draw it towards the hook. It rolls off the last inch. The girl on the other side of the glass keeps working at her shoe.
+
+A return cord runs over the back of the mirror carriage. Mara can see the cord move when she comes back from using the carriage on the front, and the carriage moves when she works the return. Silvio's travelling lamp must already be hanging at the receiver. The comb normally rests clear of the reflected cone. A brass cam on the back line swings its teeth into the light. The lamp warms the exposed face of the damp corner while the other face rests against the felt. As their strains draw together, the corner opens and bears its own weight. The back of the spoon loses its warm line. Mara may send the light home. The same corner touches its damp backing and droops. The same woman is still there.
+
+There is a rubbing of the comb's four teeth on the margin. When the fourth tooth comes level with the hook, Mara can draw the edge back the last inch under the bent tooth and fit the actual proof to the spring. The protected length of cord has let her try the light without melting the keeper loose. With the sheet caught, she can put the whole beam on the wax from the back. She can also retreat to the kitchen side and do the familiar work at the front. A wet edge slips back into her hand. A sheet drawn away before release comes out again. Neither entrance changes whose evidence is being printed.
+
+When the wax lets go, the spoon falls. No line of speech follows it. The hook for the proof is empty. On the kitchen side Mara can walk back to the hatch. On the press side she can continue to the witnesses and the great iron bed. Both roads deliver the same signed roll. The fallen spoon, the nail in the table, and the empty drying hook come into a straight line when she stands behind the press. Light now enters the room through a high grey window. Looking from the other side exposes the rough back of the glass and the dent the spoon made. Nobody comes in to pick it up.
+
+In the square the clerk receives the new sheet. Ada takes it into her own hands before Mara brings Lucia's shoes out. Mara can walk straight to Ada. Or she can walk back along the service passage to see the cold room once, then go out to the same living reader. The shoe with the repaired heel is still Lucia's. Her entry still says lost. The musician's space stays blank.
+
+## Storyboard
+
+| Native location | What Mara touches or sees | Mechanical consequence |
+| --- | --- | --- |
+| Keeper, west ice landing | The low iron latch and its worn steps. Through the glass, Lucia takes the spoon to the toe. | Mara steps onto the service floor through an opening at the same elevation. The descent past the working floor changes her sightline. |
+| Under the keeper | The back of the forked carriage line, wet proof corner, comb, hook, lamp's working reflection. A held corner loads the clamp. | The existing lamp's actual intercepted flux is divided. Light at this physical sheet changes moisture and bending. The native kitchen loses the corresponding flux. |
+| Keeper, press entrance | The toe of the sheet can pass a hook once it is level. Ice dust comes off the lower face as she seats it. | The same primary proof feeds the same spring from either side. The back cord's remaining travel and the front cart operate one keeper. |
+| Beyond the last commitment | An oblique iron frame reveals the fallen spoon, bare wood and empty hook as Mara walks. | The cold state follows the original released keeper through every return and load. The back of the iron press has a shorter, pale side passage. |
+| The square | A living reader takes the weight of a sheet. Mara can return to the grey kitchen or set the shoes by Lucia's name. | Existing coda and delivery order remain authoritative. The visit adds no latch to Ada's last page. |
+
+Keep the veil of ice stippled in front of the image. Before the fall, amber comes from the single working lamp. Afterwards a broad grey light reflects from the spoon. Use the original low paper movement and metal contact, with a round short brush of wet rag as the corner opens. Let the spoon fall into silence. Air, footsteps, the lamp and the basin remain audible.
+
+The mechanism treats the overhanging paper as a damped elastic strip with a moisture-dependent rest bend and deflection under load. Weight, the hanging length, and the free lip at the hook determine whether the corner can be presented. The exposure time is tuned for handling the paper by feel. Save the physical sheet and the occupied side. A journey already through the keeper starts in the existing cold room. Its record adds a visit when the player actually takes the service walk.
+
+Laboratory measurements show a sheet can roll and open again as moisture redistributes through its thickness. The hanging strip uses the difference between its exposed face and its felt-backed face to set the rest bend. The painter and the picker read the same nine points along the loaded strip. [How wet paper curls, EPL (2011)](https://softmath.seas.harvard.edu/wp-content/uploads/2019/10/2011-05.pdf)
+
+The small sound of the cotton proof releasing from its felt was generated with ElevenLabs on 28 November 2026. The cue asks for a low, rounded paper creak and a muffled landing. Its source in the stage is the proof comb. The cold return has no voice cue.
+
+Lucia’s working hand carries the same spoon the cold sill offers. Its back fits against the loose packing while her other hand pins the heel or takes a pin from her mouth. Her fingers and the packing move from the same joint positions. The phase of this little piece of business advances with the light arriving at the table. When the keeper drops, the spoon falls from the position in which it was last held. A save remembers that position. The narrow rear sight shows the same drying hook from the other end. Its near edge slides against the nail as Mara changes her footing.
+
+## Implemented and observed
+
+The release passes five native behavior tests and eight Wasm host tests across the new and original final-circle routes. The latter include carrying the rear trial forward through both signatures, the original press, the clerk, Ada and the shoes. An unreadable side record leaves the original keeper available. Holding the carriage through the instant of release commits the dropped keeper across cancellation and saving.
+
+In the production Chromium portrait Mara entered from the main floor, reached the wet edge with her hand and threaded the hook. The free edge moved from y442.33 to y388.62 as the one warm beam dried it. The actual painter readback changed 940 pixels around the strip and 259 around Lucia’s fingers and the packing. The extinguished kitchen changed 6,060 pixels in its measured aperture. Moving Mara from the edge of the rear sight to its bearing changed 617 grey pixels. The cold aperture stands above both actors’ shoulders and operates from the brass handle below it. [Proof under the comb](../../logs/polish-20261128_001726/evidence/wet-proof-under-the-comb.jpg) · [The grey kitchen](../../logs/polish-20261128_001726/evidence/first-morning-without-the-voice.jpg)
+
+The mastered proof contact peaks at −13.44 dBFS. Its measured RMS level above 2.8 kHz falls 19.84 dB below its full-band RMS level. An independent first visit to this passage and timing on physical phone hardware remain unmeasured.

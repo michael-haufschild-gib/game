@@ -1,0 +1,28 @@
+{
+  "name": "the-ninth-bell",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "lint": "node --max-old-space-size=512 node_modules/eslint/bin/eslint.js --max-warnings=0 --no-inline-config",
+    "check:source": "node --max-old-space-size=512 tools/check-source.mjs",
+    "test": "node --max-old-space-size=512 --test --test-concurrency=1",
+    "build": "make build",
+    "start": "make serve"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@lezer/rust": "1.0.3",
+    "esbuild": "0.28.2",
+    "eslint": "10.16.0",
+    "globals": "17.14.0",
+    "playwright-core": "1.65.1",
+    "wgsl_reflect": "1.6.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

@@ -1,0 +1,11 @@
+# Silvio’s prompt light
+
+Silvio carries a little oil lantern with a folding wire bail. Before the flood Mara knew where he stood from the moving patch of light at her feet. When he walked ahead the patch went with him. The player can see the same thing happen on the boards. The lantern rocks when its carrier changes speed. A climber clips it to a loop at the hip to free both hands. In water its shutter closes.
+
+At the burned cue book Mara sees the mark above Silvio’s old wrist. He lifts his fingers off the wire. Mara must take his light across the boards and put it down in the clean circle where she once stood. From there she can hear exactly what he heard her say during the flood. When she lifts the lantern from the book again he steps out of her way. The glow now falls on her side of the gap. It travels with her while she handles the boards, helps the girl and takes the proof to the press.
+
+The last kitchen has an empty iron hook below a pair of brass rims. Its wire bears the same nick as the handle in Mara’s hand. Put the lamp on the hook and the dock boards brighten. A nearby running end raises the hook twice the distance of Mara’s pull. As the circular openings pass over each other, the lamp can reach the existing mirror carriage. With its full window aligned Mara sees both of Lucia’s hands in the old bowl. Moving the carriage admits a portion of that same light to the wax bearing beside the press.
+
+Before the bearing opens Mara can pay out the rope, lift the lantern off the hook, walk back, and try a different division. Once the proof has taken the spring and the wax has run out, the press retains the light. She walks to sign her account with both hands empty. Returning to Silvio, the book or the former kitchen cannot furnish a second lamp.
+
+The handle uses an acceleration-driven, damped physical pendulum. The binding and the light move with the same pivot. Admission at the lens uses the intersection of two equal circular apertures. The mirror divides only the light that reaches it. [OpenStax on pendulums](https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums) · [Damped oscillations](https://openstax.org/books/university-physics-volume-1/pages/15-5-damped-oscillations)

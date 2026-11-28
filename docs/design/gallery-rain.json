@@ -1,0 +1,12 @@
+{
+  "episode": "The rain beyond the copper range",
+  "asset": "web/assets/audio/rain-gallery/mudcourt.mp3",
+  "commissioned": "2026-11-28",
+  "provider": "ElevenLabs MCP",
+  "tool": "text_to_sound_effects",
+  "requested_duration_seconds": 5,
+  "loop": true,
+  "encoding": "mp3_44100_128",
+  "prompt": "Steady distant cold rain on deep muddy earth and soaked wool across a silent stone court. Innumerable soft, low, rounded impacts form one diffuse, closely woven shower. Warm hollow patter around 280–850 Hz, audible on a small speaker, felted and restrained. Even texture throughout, no standout drops or beat. No thin hiss, treble sizzle, metal taps, thunder, bucket, gust, voices or music.",
+  "edit": "Original issued take. The live system overlaps irregular stretches of the same recording and distributes that single continuous field through the four measured apertures."
+}

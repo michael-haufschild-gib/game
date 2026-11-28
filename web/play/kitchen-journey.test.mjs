@@ -1,0 +1,90 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { enter } from "./gestures-fixture.mjs";
+
+test("a caught drip raises the chit, and only the bag with the matching submerged sample receives its delivery tag", async () => {
+  const supper = await enter(14);
+  supper.move(0, 517, 256);
+  supper.move(1, 452, 304);
+  supper.wait(2);
+  assert.equal(supper.play.snapshot().water, 0);
+  supper.move(2, supper.play.snapshot().shadowX, 403);
+  supper.wait(2);
+  supper.proof(3);
+  const bread = await enter(15);
+  bread.dock(0, 11);
+  bread.dock(1, 12);
+  bread.dock(4, 10);
+  bread.dock(3, 13);
+  bread.inspect(7);
+  bread.wait(2);
+  bread.move(5, 620, 392);
+  bread.dock(4, 1);
+  bread.wait(2);
+  bread.inspect(8);
+  assert.equal(bread.item(9).visible, false);
+  bread.move(4, 680, 403);
+  bread.dock(2, 1);
+  bread.wait(2);
+  bread.inspect(6);
+  bread.proof(9);
+});
+
+test("a measured ladle returns for its next bowl, and the two lights reveal only the reunited paper seam", async () => {
+  const ladle = await enter(16);
+  ladle.dock(0, 5);
+  ladle.move(1, 428, 225);
+  ladle.wait(4);
+  assert.equal(ladle.play.snapshot().progress, 0);
+  ladle.dock(2, 8);
+  ladle.wait(10);
+  ladle.proof(4);
+  const window = await enter(17);
+  window.dock(0, 6);
+  window.dock(1, 7);
+  window.move(3, 653, 350);
+  window.move(4, 679, 327);
+  assert.equal(window.item(5).interactive, false);
+  window.move(1, 348, 300);
+  window.dock(2, 7);
+  window.proof(5);
+});
+
+test("the skimmer catches a turned sheet and all three separate streams must reach a waiting bowl", async () => {
+  const catchment = await enter(18);
+  catchment.move(1, 348, 256);
+  catchment.wait(5);
+  assert.equal(catchment.item(4).interactive, false);
+  catchment.dock(0, 5);
+  catchment.move(2, 445, 256);
+  catchment.move(3, 539, 256);
+  catchment.wait(11);
+  catchment.proof(4);
+  const table = await enter(19);
+  table.move(6, 500, 255);
+  table.move(7, 704, 354.3);
+  [348, 495, 642].forEach((x, i) => table.move(i, x, 321));
+  table.dock(3, 9);
+  table.dock(4, 10);
+  table.wait(4);
+  assert.equal(table.item(8).interactive, false);
+  table.dock(5, 11);
+  table.wait(4);
+  table.proof(8);
+});
+
+test("the press takes the two weighted impressions and the half ration slip before Ada's name appears", async () => {
+  const binding = await enter(20);
+  binding.move(0, 405, 336);
+  binding.dock(1, 8);
+  binding.move(4, 719, 317);
+  binding.wait(2);
+  assert.equal(binding.item(7).interactive, false);
+  binding.move(2, 356, 280);
+  binding.move(3, 591, 280);
+  binding.move(5, 679, 349);
+  binding.wait(2);
+  binding.dock(6, 9);
+  binding.proof(7);
+  assert.match(binding.play.snapshot().narrative, /Ada Verri/u);
+});

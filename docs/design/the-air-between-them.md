@@ -1,0 +1,9 @@
+# The air between them
+
+In the ice a little white comes out of Mara’s mouth. She has spent herself climbing and the first breaths crowd each other. If she stands and listens, the intervals lengthen. Silvio sees one from beside her. After the slight delay he used to give a singer, he raises his collar, holds it, lets it fall. The air in front of his mouth is perfectly clear. He does it once. A player who stays with the two of them sees Mara take the next breath by herself.
+
+The amber of the remembered stove falls across this damp air. When the presskeeper takes down the kitchen image the same breath catches the blue opening above it. The room’s working lantern still warms a little column above its wick. The five ice panes still carry the heat the player has put into them. Each affects the moisture that reaches it. [The cold hearth](the-cold-hearth.md) · [The native panes](../../src/treachery/frost.rs)
+
+At the last kerb a little of Mara’s breath can remain behind her after she crosses. In the square people wait for Ada to get through a difficult name. The light on the page belongs to her. The breath has cleared before the reading.
+
+The starting jet leaves along the painted lips’ axis, decelerates as the surrounding air joins it, broadens, rises and vanishes. Ink on the coat rides over the fixed work sleeve while the singer draws in. Its motion follows climbing speed, swim effort, signed travel on the supporting board and the actual load in the hands. The dimensions and timings are staged for this paper figure. [Breath in the fluid-flow visualisations, figure 3](https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/effects-of-ventilation-on-the-indoor-spread-of-covid19/CF272DAD7C27DC44F6A9393B0519CAE3) · [Mara’s score](../../web/breath/score.js) · [The mouth on the original paper](../../web/breath/face.js)

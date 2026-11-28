@@ -1,0 +1,13 @@
+# The board for two feet
+
+At the red river a boy is having trouble with an ordinary thing. His stocking has gone cold around one heel. He lifts the light foot clear and rubs his thumb into the wet instep. When Mara trims the waterlogged plank he can set that foot down. A separate short board lies on the trestle behind him. It has one chopped corner, two red stitches of wax in an old split and three cuts across its dry end. He taps those cuts with his knuckle. He means to take it somewhere.
+
+He lifts its wet end with both hands, turns under it, and carries it along the relief walk. At a step he raises the toe of the board. Under the low beam his head and its raised corner duck together. He can wait at a closed door. On the other side of the seam an empty trestle remains where the board used to lie.
+
+Under the working ash gutter a barefoot woman gathers a shivering foot from the dirty wash. Both hands close around the heel. She tries to stand up. The first wash reaches her toes and she folds over the same foot again. The boy arrives with an answer that has room for two feet. He lowers his board onto the inner cheek of a wash. Its carved end faces her. One of his hands holds the rail while he presses down with his own white stocking. She watches his feet before she offers him her own.
+
+The far cheek has a sliding oak wedge. Runoff from the existing canopy flows through an open return beside it. A little hinged gutter can pass the greasy first wash over the board or into the existing silt pocket. Under load the soft end of a badly seated board sinks and prints a grey band over its red stitches. The woman catches her foot in her hands again. Mara can revisit the gutter or set the wedge with the ordinary touch controls. Turning the clean bearing also draws the wedge in through a rope visible along the return. No extra door delays anyone.
+
+If the wood remains clean the boy steps onto it and turns his dry end toward her. He takes her heel while she unfolds her toes onto the timber. If his trial has printed a grey band across it, he takes his own foot off the useful dry half. His white stocking goes into the wash. Now she can have the entire strip to stand on. The player sets the physical conditions; the boy makes the offer.
+
+They carry the same notched board to the next relief tread. The layer of grey at the seam and the state of his cuff travel with it. On a return the woman tilts the clean cuts towards his foot. The original parrot, blankets, willow shoots and pressure on the historical chest belong to the people who already owned them. An older visit retains its own account of the work and permits a return to the real trestle.

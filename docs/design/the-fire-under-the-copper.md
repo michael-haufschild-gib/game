@@ -1,0 +1,15 @@
+# The fire under the copper
+
+Mina’s range is already burning when Mara finds her. Its heat goes into a great copper pot at the back while Tilde, at the front of the set, has to carry a single coal to the other end of a wet sail. One can stand between those fires and watch a whole kitchen have plenty of heat and too little to spare for one person. The iron she carries is small enough that she must let the rainwater run out before she risks the handoff.
+
+Five fires occupy holes cut in the original photographed paper. At the range the flame shows through the spaces in the handles and between the feet of the copper. In the breadline it rises behind the wood. At Neri’s ladle the iron bars cross in front of it. At the assay office it breaks into vertical strips behind the tilted metal slot. At the ash kiln the last stones on the sill hide its base. Behind these openings are three original cold materials, refractory brick, a sooted metal lining and cut kiln stone. A common native gas model supplies the light in each opening. The narrow assay mouth compresses it into a ribbon.
+
+The gas is fuel-driven. Draught moves heat sideways and buoyancy carries it up. The position, emitting area and intensity of each practical come from the same cells visible inside its mouth. Gas that reaches the throat contributes to the warm air above it. The programme in the frozen theatre still remembers an earlier kitchen. Its light has a place in that story and carries no combustion.
+
+The small east grate uses the coal Tilde actually hands over. A failure can leave it cold even while the big range roars. In an attended run the strongest proof of the scene is a visitor who can tell, without reading a caption, which of the two fires has warmed the person waiting under the roof.
+
+## Two appearances of the same flame
+
+The copper pot reflects light from the charge behind it. The bright gas visible in the hole in its handle emits light of its own. In the first public Rain Supper photograph the rounded gold shape above the pot swallowed its distinct tongues. The diffuse treatment lifted the soot to the same orange as the gas. The lining needs its engraved dark detail when the room is bright, and a flame should still glow when a passing shadow darkens the bricks beside it.
+
+The working plan separates three measurements. The refractory brick receives diffuse light in proportion to its material colour. A charge prints its luminous gas through the actual high-resolution iron stencil, including the holes in the handles. The whole stage and its reflected images receive the separately measured light transmitted out of the same aperture. An intervening shoulder covers the flame itself, while the shoulder's shadow on the masonry only removes incoming light there. The WebGPU and Canvas projectors share the same registered film and the same burnt gas. A photographic check should compare the live print in an unlit room, under additional diffuse illumination and behind an opaque hand. [PBRT, Area Lights](https://pbr-book.org/4ed/Light_Sources/Area_Lights)

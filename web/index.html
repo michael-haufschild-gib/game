@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#15120f">
+  <meta name="description" content="The Ninth Bell, a playable paper theatre. Follow Mara through the nine circles beneath a flooded auditorium.">
+  <script id="file-entry">
+    if (location.protocol === "file:") {
+      const game = new URL("../Play The Ninth Bell.html", location.href);
+      game.search = location.search;
+      game.hash = location.hash;
+      location.replace(game.href);
+    }
+  </script>
+  <link rel="icon" href="assets/props/bell.webp">
+  <link rel="modulepreload" href="house.js">
+  <script type="module" src="arrival.js"></script>
+  <link rel="preload" href="assets/type/cormorant-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="theatre.css">
+  <title>The Ninth Bell</title>
+</head>
+<body>
+  <main id="theatre" class="house" data-started="false">
+    <div class="picture" id="picture" tabindex="0" role="application" aria-label="The Ninth Bell, interactive theatre" aria-describedby="keys">
+      <div id="projection"></div>
+    </div>
+    <div class="shade" aria-hidden="true"></div>
+    <header class="mast">
+      <span class="house-mark" aria-hidden="true">❧</span>
+      <span id="playbill">The Municipal Theatre</span>
+    </header>
+    <section class="billing" id="billing" aria-labelledby="title">
+      <div class="rubric"><i></i>A descent in nine circles</div>
+      <h1 id="title"><span>The Ninth</span><em>Bell</em></h1>
+      <p>At the ninth stroke, she lowered the curtain.<br>Someone was still on the other side.</p>
+    </section>
+    <div class="rope-caption" id="rope-caption"><i></i><span>Pull the bell rope</span></div>
+    <section class="surtitles" id="surtitles" hidden>
+      <span id="location"></span>
+      <p id="line" role="status"></p>
+    </section>
+    <footer>
+      <button id="sound" type="button" aria-pressed="false" aria-label="Mute sound">
+        <span class="sound-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span id="sound-label">Sound on</span>
+      </button>
+      <span id="load" role="status">Raising the house lights…</span>
+    </footer>
+    <p class="sr-only" id="keys">Press Enter to ring the bell. Left and right guide Mara. Hold Shift with left or right to look along the stage. Tab through people and objects. Enter selects or places an object. Arrow keys guide its placement. Escape puts it down.</p>
+    <noscript>This theatre needs JavaScript and WebAssembly to play.</noscript>
+  </main>
+</body>
+</html>

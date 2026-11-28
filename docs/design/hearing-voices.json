@@ -1,0 +1,30 @@
+{
+  "episode": "The place from which Ada spoke",
+  "provider": "ElevenLabs MCP",
+  "tool": "text_to_sound_effects",
+  "date": "2026-11-28",
+  "encoding": "mp3_44100_96",
+  "edits": "Each role comes from its own dry generated take. Ada, Remi and the officer use trimmed passages of their own recording, with short joins, changes in emphasis and natural pauses. Ilda retains the issued take. Requested durations below describe the commission. The shipped phrase durations in seconds, in cast order, are 2.06676, 1.98948, 1.92000 and 1.68444.",
+  "performances": [
+    {
+      "role": "ada",
+      "duration_seconds": 2.35,
+      "prompt": "Single close-miked older woman, a deep rounded contralto, calling across a canal to attract a clerk's attention. An open, gently worried 'oh', two pulses in one breath, a shorter soft answer ‘mm’. Understated, clearly human chest voice in the low 170–380 Hz octave, enough warm overtones for a small phone speaker. Dry isolated Foley recording, no intelligible words, no tune, no reverb, no breathy hiss, no instruments, no room or water bed."
+    },
+    {
+      "role": "remi",
+      "duration_seconds": 2.05,
+      "prompt": "A single adolescent stage page calling to a parent on a distant working boat, close-miked and actually dry. Short soft closed-to-open 'mm-oh?' in his comfortable low middle register, then one little answering ‘oh’, the first rising and the second dropping. An unmistakable humane voice with low-mid rounded vowels, no shouting, no higher squeak, no street noise or room tail. A plain mono theatre performance, not music and no spoken words."
+    },
+    {
+      "role": "ilda",
+      "duration_seconds": 1.95,
+      "prompt": "One middle-aged woman's low-mouthed practical answering call, 'hmm, ahh' with a short soft pause, the way an ink seller asks an impatient clerk to listen. First vowel closed and longer, second short, warm and falling, a little lower than average. Dry close microphone at her lips. Plain, restrained, unmusical, no consonant hiss, no instruments, no echo, no environment."
+    },
+    {
+      "role": "officer",
+      "duration_seconds": 1.72,
+      "prompt": "One older male clerk's low compact three-part wordless response as he tries to quiet both sides of a hearing. 'Mm. Mm, hm.' Rounded resinous dry baritone with a very soft attack, principally 140–420 Hz, no grit. Isolated very close-miked human voice, moderate loudness, no shouted consonants, echo, accompaniment, scratch, writing sound or other people. The middle grunt is the quietest."
+    }
+  ]
+}
