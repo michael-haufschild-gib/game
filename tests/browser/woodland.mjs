@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { enter,freshJourney } from "../../web/play/gestures-fixture.mjs";
-import { at,boards,hear,kind,see } from "../../web/woodland/walk.mjs";
+import { enter,freshJourney,by as at,anyId as kind } from "../../web/app/game/testing/gestures-fixture.mjs";
+import { boards,hear,see } from "../../web/app/circles/07-violence/woodland/walk.mjs";
 import { frame,mount } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
 

@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
-import { enter,physicalWalk } from "../../web/play/gestures-fixture.mjs";
+import { enter,physicalWalk } from "../../web/app/game/testing/gestures-fixture.mjs";
 import { shot } from "./shades.mjs";
 import { frame,mount } from "./checkpoint-stage.mjs";
 import { onStage,tracePaint } from "./ink-on-stage.mjs";
+import { levelEmptyScale } from "../../web/app/circles/04-greed/weighing/rehearsal.mjs";
 
 const carter=j=>j.snapshot().drama.players.find(p=>p.role==="carter");
 async function look(page,folder,g,x,object,name){
@@ -15,7 +16,7 @@ async function brassRoad(page,folder){
   g.wait(2.55);
   const moving=shot(j);
   assert.ok(moving.roller.travel>first.roller.travel+4);
-  g.move(0,375,326);g.move(1,571,326);g.move(2,481.4,285);g.move(3,290,400);g.wait(2);
+  levelEmptyScale(g);
   const put=(id,pan)=>g.move(id,g.item(pan).x,g.item(pan).y+30);
   put(3,0);g.wait(1);put(4,1);g.wait(2);g.proof(5);
   const stopped=shot(j);g.wait(1);assert.deepEqual(shot(j).roller,stopped.roller);

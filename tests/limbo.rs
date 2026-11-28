@@ -7,13 +7,22 @@ fn touch(id: u32) -> i32 {
     pick(prop(id, 1), prop(id, 2), 15.0)
 }
 
+/// A mating part is exported at its pin. Where two parts share one pin (the
+/// usher's free rod rests on his elbow), their painted handholds separate them
+/// in the house, so a touch on the bare pin may answer with either part.
+fn shares_pin(id: u32, other: i32) -> bool {
+    u32::try_from(other)
+        .is_ok_and(|o| o != id && prop(o, 1) == prop(id, 1) && prop(o, 2) == prop(id, 2))
+}
+
 fn carry(id: u32, x: f32, y: f32) {
-    assert_eq!(
-        touch(id),
-        id as i32,
+    let touched = touch(id);
+    assert!(
+        touched == id as i32 || shares_pin(id, touched),
         "the visible prop {id} must be reachable directly"
     );
     grab(id as i32);
+    assert_eq!(prop(id, 4), 1., "the hand must take prop {id} itself");
     drag_to(x, y);
     release();
 }

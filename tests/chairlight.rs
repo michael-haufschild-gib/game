@@ -1,5 +1,5 @@
-use ninth_bell::chairlight::{chair_load, chair_read as read, chair_reset, chair_save, chair_step};
-use ninth_bell::traverse::{
+use ninth_bell::circles::heresy::side::chairlight::{chair_load, chair_read as read, chair_reset, chair_save, chair_step};
+use ninth_bell::physics::traverse::{
     actor_get, actor_go, actor_reset, actor_restore, actor_tick, guide_get, guide_reset, guide_step,
 };
 use ninth_bell::{cancel, count, drag_to, grab, inspect, meter, prop, release, reset};

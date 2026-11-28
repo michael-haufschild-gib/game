@@ -1,9 +1,9 @@
-import { createJourney } from "../../web/play/journey.js";
-import { drawActor } from "../../web/company/mara.js";
-import { loadActor } from "../../web/company/mara-parts.js";
-import { advanceGait } from "../../web/company/gait/walking.js";
-import { performerPlane } from "../../web/engine/performers.js";
-import { getDevice } from "../../web/engine/device.js";
+import { createJourney } from "../../web/app/game/journey/journey.js";
+import { drawActor } from "../../web/app/cast/company/mara.js";
+import { loadActor } from "../../web/app/cast/company/mara-parts.js";
+import { advanceGait } from "../../web/app/cast/company/gait/walking.js";
+import { performerPlane } from "../../web/app/engine/performers.js";
+import { getDevice } from "../../web/app/engine/gpu/device.js";
 import { garmentGroups } from "./costume-parts-probe.mjs";
 import { dyeBoundary } from "./wet-costume-cuff-probe.mjs";
 import { rig,sheet,waterState } from "./stage-probe.mjs";
@@ -66,7 +66,7 @@ async function exposure(shared,s,art,mode){
   return {...count(frames,labels,alpha,s.floorY,wetColumns(s)),alphaError,coveredWall:still.wall};
 }
 export async function readDye(records){
-  const {w}=await waterState(),device=await getDevice(),media={wall:sheet(),cast:sheet()};
+  const {w}=await waterState(),device=await getDevice(),media={wall:sheet(),cast:sheet({willReadFrequently:true})};
   const ctx=media.wall.getContext("2d");ctx.fillStyle="#786657";ctx.fillRect(0,0,960,540);
   const stage=await rig(device,media),paper=canvasView(media),results=[];
   try{

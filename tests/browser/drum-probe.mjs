@@ -1,4 +1,4 @@
-import { strip } from "../../web/rigging/lust/drum-paper.js";
+import { strip } from "../../web/app/circles/02-lust/apparatus/drum-paper.js";
 function ink(r){
   const canvas=document.createElement("canvas");canvas.width=960;canvas.height=540;
   const c=canvas.getContext("2d",{willReadFrequently:true});

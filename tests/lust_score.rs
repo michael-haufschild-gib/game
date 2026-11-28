@@ -1,4 +1,4 @@
-use ninth_bell::promptwalk::{
+use ninth_bell::circles::lust::side::promptwalk::{
     promptwalk_house_copy, promptwalk_mark, promptwalk_read, promptwalk_reset, promptwalk_spool,
 };
 use ninth_bell::{count, drag_to, grab, inspect, meter, prop, release, reset, step, visit};

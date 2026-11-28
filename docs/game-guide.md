@@ -32,7 +32,7 @@ The circle order, descent, rivers and frozen ending borrow from Dante. The peopl
 | If the job concerns… | Read first | Then open |
 | --- | --- | --- |
 | Plot, cast, clues, reversals and ending | [Manuscript](design/story.md) and [storyboard](design/storyboard.md) | [The people in hell](design/the-people-in-hell.md), [resident work](design/resident-work.md) and the particular station’s design note |
-| Touch, character verbs, physics, fair failures and puzzle authorship | [Puzzle direction](design/puzzle-direction.md) | [All 63 stations](design/puzzles.md) and the corresponding Rust apparatus, painted fitting and guided-journey test |
+| Touch, character verbs, physics, fair failures and puzzle authorship | [Puzzle direction](design/puzzle-direction.md) | [Original 63 stations](design/puzzles.md) and their Rust apparatus, painted fittings and guided-journey tests. [Proposed campaign puzzle revision](mechanics/campaign-revision.md) for the next edition. |
 | Cutouts, hand animation, parallax, practical light, cast shadows, god rays, airborne matter, water or sound | [Art direction](design/art-direction.md) | [Scenic registration](design/scenic-registration.md), [live water and light](design/live-water-and-light.md) and [airborne matter](design/airborne-matter.md) |
 | Rust, Wasm, JavaScript, WGSL, frame timing, input, persistence or fallbacks | [Runtime architecture](engineering/architecture.md) | [Technology and physical models](design/technology.md), [build and focused checks](tooling.md) |
 | Duration, difficulty or a player getting stuck | [Pacing and observed play](design/pacing-dramaturgy.md) | [Unassisted visit notes](../logs/polish-20261128_001726/third-player.md) and the local report from `window.ninthBellPlaytest()` |

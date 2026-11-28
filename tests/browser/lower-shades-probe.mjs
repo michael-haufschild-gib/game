@@ -1,5 +1,5 @@
 import { assay,count } from "./shades-probe.mjs";
-import { underMarble } from "../../web/shades/lid.js";
+import { underMarble } from "../../web/app/circles/06-heresy/apparatus/lid.js";
 import { sheet } from "./stage-probe.mjs";
 
 function underside(room){

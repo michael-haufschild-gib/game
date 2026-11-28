@@ -1,9 +1,9 @@
-import { getDevice } from "../../web/engine/device.js";
-import { canvasRenderer } from "../../web/engine/fallback.js";
-import { collectWicks,finishWicks } from "../../web/engine/wicks.js";
-import { decodePlate,platePath } from "../../web/stage/places.js";
-import { chapel } from "../../web/rigging/heresy/chapel.js";
-import { photographedChapel } from "../../web/chapel-stock/projection-probe.mjs";
+import { getDevice } from "../../web/app/engine/gpu/device.js";
+import { canvasRenderer } from "../../web/app/game/compose/canvas-stage.js";
+import { collectWicks,finishWicks } from "../../web/app/engine/wicks.js";
+import { decodePlate,platePath } from "../../web/app/scenery/plates/places.js";
+import { chapel } from "../../web/app/circles/06-heresy/apparatus/chapel.js";
+import { photographedChapel } from "../../web/app/circles/06-heresy/chapel-stock/projection-probe.mjs";
 import { difference,rig,sheet } from "./stage-probe.mjs";
 
 const view={center:36*960+480,w:960,h:540,y:0};
@@ -32,7 +32,7 @@ async function exposures(samples,project,stage,c,canvas,wall){
     const s={...snapshot,started:true,reducedMotion:true,water:0,time:4,surfaceField:field};
     s.renderer="WebGPU";drawCast(c,s);screens.gpu[name]=await stage.paint({...s,locations:[s]},view.center);
     s.renderer="Canvas 2D";drawCast(c,s);
-    project.draw(view,{...s,locations:[s]},field,{index:36,plates:[wall,wall]});
+    project.draw(view,{...s,locations:[s],surface:field},{index:36,plates:[wall,wall]});
     screens.canvas[name]=target.getImageData(0,0,960,540).data;
   }
   return {gpu:receipts(screens.gpu),canvas:receipts(screens.canvas)};

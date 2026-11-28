@@ -1,8 +1,8 @@
-import { getDevice } from "../../web/engine/device.js";
-import { backlight } from "../../web/lamplight/canvas.js";
-import { lightsInView } from "../../web/lamplight/incident.js";
-import { curtainKeepers,keeperStock } from "../../web/lamplight/keepers.js";
-import { loadShade } from "../../web/shades/paper.js";
+import { getDevice } from "../../web/app/engine/gpu/device.js";
+import { backlight } from "../../web/app/lighting/canvas.js";
+import { lightsInView } from "../../web/app/lighting/incident.js";
+import { curtainKeepers,keeperStock } from "../../web/app/scenery/practicals/keepers.js";
+import { loadShade } from "../../web/app/cast/shades/paper.js";
 import { rig,sheet,waterState } from "./stage-probe.mjs";
 import { count } from "./shades-probe.mjs";
 import { lockBeam } from "./lock-beam-probe.mjs";

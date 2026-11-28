@@ -1,8 +1,8 @@
-use ninth_bell::drapery::{
+use ninth_bell::physics::drapery::{
     drapery_bend, drapery_contact, drapery_coordinate, drapery_meta, drapery_reset, drapery_span,
     drapery_step,
 };
-use ninth_bell::traverse::{
+use ninth_bell::physics::traverse::{
     actor_get, actor_go, actor_reset, actor_tick, guide_get, guide_reset, guide_step,
 };
 

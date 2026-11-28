@@ -1,4 +1,4 @@
-use ninth_bell::ashwood::{
+use ninth_bell::circles::violence::side::ashwood::{
     ashwood_load_begin, ashwood_load_end, ashwood_load_value, ashwood_read, ashwood_reset,
     ashwood_step,
 };

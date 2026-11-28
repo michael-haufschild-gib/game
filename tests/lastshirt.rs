@@ -1,7 +1,7 @@
 #[path="reliefseat/actions.rs"]
 mod seat;
-use ninth_bell::{inspect,prop,traverse::{actor_get,actor_go,actor_reset,actor_tick}};
-use ninth_bell::last_shirt::{shirt_fold,shirt_load_begin,shirt_load_end,shirt_load_value,
+use ninth_bell::{inspect,prop,physics::traverse::{actor_get,actor_go,actor_reset,actor_tick}};
+use ninth_bell::circles::heresy::side::last_shirt::{shirt_fold,shirt_load_begin,shirt_load_end,shirt_load_value,
     shirt_person,shirt_read as f,shirt_reset,shirt_saved,shirt_step};
 const BAY:f32=37.*960.;
 const WASH:f32=39.*960.;
@@ -9,7 +9,7 @@ const LIMIT:f32=57.*960.;
 fn returned(route:u8){
     seat::landing();seat::fit(route);seat::press(2112);seat::wait(500);
     assert_eq!(seat::reload(seat::fields(),56),1);
-    assert_eq!(ninth_bell::reliefseat::seat_get(33),1.);
+    assert_eq!(ninth_bell::circles::greed::side::reliefseat::seat_get(33),1.);
     shirt_reset();actor_reset(BAY+816.,LIMIT);seat::room(37);shirt_step(1./60.,LIMIT,0);settle();
 }
 fn walk(x:f32){

@@ -1,8 +1,8 @@
-use ninth_bell::traverse::actor_reset;
-use ninth_bell::wicket::{
+use ninth_bell::circles::fraud::side::wicket::{
     wicket_get as field, wicket_load_begin, wicket_load_end, wicket_load_value, wicket_reset,
     wicket_saved, wicket_step,
 };
+use ninth_bell::physics::traverse::actor_reset;
 use ninth_bell::{cancel, count, drag_to, grab, inspect, prop, release, visit};
 fn go(scene: u32) {
     assert_eq!(visit(scene), 1);

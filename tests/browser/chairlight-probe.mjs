@@ -1,4 +1,4 @@
-import { drawChairCourt } from "../../web/chairlight/paint.js";
+import { drawChairCourt } from "../../web/app/circles/06-heresy/chairlight/paint.js";
 function raster(room){
   const canvas=document.createElement("canvas");canvas.width=960;canvas.height=540;
   const c=canvas.getContext("2d",{willReadFrequently:true});

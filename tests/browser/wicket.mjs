@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { enter,freshJourney,Gestures,physicalWalk } from "../../web/play/gestures-fixture.mjs";
-import { receive,compare,item,remake } from "../../web/wicket/rehearsal.mjs";
+import { enter,freshJourney,Gestures,physicalWalk,anyId as item } from "../../web/app/game/testing/gestures-fixture.mjs";
+import { receive,compare,remake } from "../../web/app/circles/08-fraud/wicket/rehearsal.mjs";
 import { worldPoint } from "./mobile.mjs";
 import { frame,mount } from "./checkpoint-stage.mjs";
 import { quayCaller } from "./wicket-quay.mjs";

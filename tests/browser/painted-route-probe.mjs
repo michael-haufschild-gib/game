@@ -1,9 +1,9 @@
-import { createProjection } from "../../web/engine/render.js";
-import { createStage } from "../../web/stage/scene.js";
-import { decodePlate,platePath } from "../../web/stage/places.js";
-import { createJourney } from "../../web/play/journey.js";
-import { machineSave } from "../../web/play/checkpoint.js";
-import { dressResidents } from "../../web/company/resident-paper.js";
+import { houseProjection } from "../../web/app/game/compose/projection.js";
+import { createStage } from "../../web/app/game/compose/scene.js";
+import { decodePlate,platePath } from "../../web/app/scenery/plates/places.js";
+import { createJourney } from "../../web/app/game/journey/journey.js";
+import { machineSave } from "../../web/app/game/journey/checkpoint.js";
+import { dressResidents } from "../../web/app/cast/company/resident-paper.js";
 
 function makeSheet() {
   const page=document.createElement("canvas");
@@ -55,7 +55,7 @@ export async function paintedRoute() {
   await dressResidents();
   const holder=document.createElement("div");
   let near=await decodePlate(platePath(0));
-  const renderer=await createProjection(holder,near,stage);
+  const renderer=await houseProjection(holder,near,stage);
   if(renderer.mode!=="WebGPU")throw Error("Expected the real WebGPU renderer");
   renderer.canvas.width=768;renderer.canvas.height=432;
   const pages=[],details=[];

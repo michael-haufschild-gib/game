@@ -1,4 +1,4 @@
-use ninth_bell::traverse::{actor_get, actor_go, actor_reset, actor_restore, actor_tick};
+use ninth_bell::physics::traverse::{actor_get, actor_go, actor_reset, actor_restore, actor_tick};
 use ninth_bell::{
     boardends_girl, boardends_move, boardends_restore, boardends_state, cancel, drag_to, grab,
     inspect, load_begin, load_commit, load_value, meter, prop, release, reset, save, save_len,

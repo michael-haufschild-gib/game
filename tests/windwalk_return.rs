@@ -1,7 +1,7 @@
-use ninth_bell::traverse::windfolk::{
+use ninth_bell::circles::lust::side::windwalk::{windwalk_get, windwalk_restore};
+use ninth_bell::physics::traverse::windfolk::{
     windfolk_get, windfolk_reset, windfolk_restore, windfolk_step,
 };
-use ninth_bell::windwalk::{windwalk_get, windwalk_restore};
 use ninth_bell::{count, drag_to, grab, prop, release, visit};
 
 const BERTH: f32 = 13. * 960. + 61.;

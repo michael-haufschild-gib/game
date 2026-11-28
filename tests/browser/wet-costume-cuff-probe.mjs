@@ -1,5 +1,5 @@
-import { cutout } from "../../web/company/mara-parts.js";
-import { area,names } from "../../web/wet-costume/seams.js";
+import { cutout } from "../../web/app/cast/company/mara-parts.js";
+import { area,names } from "../../web/app/cast/costume/wet-costume/seams.js";
 
 function wrist(art,moisture){
   const c=document.createElement("canvas");c.width=80;c.height=125;

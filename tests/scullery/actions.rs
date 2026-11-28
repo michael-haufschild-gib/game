@@ -1,4 +1,4 @@
-use ninth_bell::scullery::{
+use ninth_bell::circles::gluttony::side::scullery::{
     scullery_get as field, scullery_load_begin, scullery_load_end, scullery_load_value,
     scullery_reset, scullery_saved, scullery_step,
 };

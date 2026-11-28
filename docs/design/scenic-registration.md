@@ -2,7 +2,7 @@
 
 The actors and apparatus use a 960 × 540 stage. A performer standing on its ordinary deck has feet at 423. The still, downstage water rests at 465. In the original paintings a court balcony stands at 353, the causeway in *Rope Across the Faces* sits at 370, and the stage covered in blue ice at scene 61 sits at 468. Pasting these paintings directly behind the same actors puts some feet inside masonry and leaves others hanging above it.
 
-The readings cover the 63 apparatus stations and the waking square. For each painting the footing lies just behind the front lip, on the surface that could take a shoe. A second reading follows the contact between masonry or wood and its reflection in the 28 wet scenes. The last seven frozen floors and the square have a solid underside. Recesses under an actor can still hold water when the physical terrain calls for it. The full ordered readings are in [registration-data.js](../../web/stage/registration-data.js).
+The readings cover the 63 apparatus stations and the waking square. For each painting the footing lies just behind the front lip, on the surface that could take a shoe. A second reading follows the contact between masonry or wood and its reflection in the 28 wet scenes. The last seven frozen floors and the square have a solid underside. Recesses under an actor can still hold water when the physical terrain calls for it. The full ordered readings are in [registration-data.js](../../web/app/scenery/plates/registration-data.js).
 
 ## Placing painted and physical scenery
 
@@ -12,7 +12,7 @@ Every mapping is continuous from the original roof through the marked deck and w
 
 Registration happens once on decoding, at the native WebP dimensions. Both renderers consume that same photograph. It is divided into nonoverlapping native integer pixel rectangles. On a shaped margin, subdivisions follow changes in height and limit midpoint error to ⅛ source-stage unit before destination rounding. The middle 84% of each plate uses its original horizontal projection. Only the two outer wings extend into the theatre overlap. The two photos share a smoothstep fade in the 36.48-unit overlap, with the original high-frequency detail retained in both wings. On Canvas a cached narrow strip supplies that fade.
 
-The six revised practicals are the amber gallery box (0), small candle (9), copper range fire (16), red mill window (29), clerk's candle at the low wall (38), and right-hand furnace (44). Window light retains its painted aperture as the source.
+The eight revised practicals are the amber gallery box (0), small candle (9), copper range fire (16), red mill window (29), oil lamp in the oval niche (36), clerk's candle at the low wall (38), right-hand furnace (44), and the forger's high window (53). Window light retains its painted aperture as the source.
 
 ## What can move behind the front plane
 

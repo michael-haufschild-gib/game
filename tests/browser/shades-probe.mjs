@@ -1,9 +1,9 @@
-import { getDevice } from "../../web/engine/device.js";
-import { paintRegistered } from "../../web/stage/registration.js";
-import { wing } from "../../web/stage/wings.js";
-import { loadShade } from "../../web/shades/paper.js";
-import { upstagePlane } from "../../web/upstage/plane.js";
-import { recessedScenery } from "../../web/upstage/recess.js";
+import { getDevice } from "../../web/app/engine/gpu/device.js";
+import { paintRegistered } from "../../web/app/scenery/plates/registration.js";
+import { wing } from "../../web/app/scenery/plates/wings.js";
+import { loadShade } from "../../web/app/cast/shades/paper.js";
+import { upstagePlane } from "../../web/app/scenery/upstage/plane.js";
+import { recessedScenery } from "../../web/app/scenery/upstage/recess.js";
 import { rig,sheet,waterState } from "./stage-probe.mjs";
 
 export function count(a,b,[x,y,w,h],threshold=12){

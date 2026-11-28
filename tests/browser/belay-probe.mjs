@@ -1,8 +1,8 @@
-import { createJourney } from "../../web/play/journey.js";
-import { loadActor } from "../../web/company/mara-parts.js";
-import { drawActor } from "../../web/company/mara.js";
-import { handling } from "../../web/company/tools.js";
-import { advanceGait } from "../../web/company/gait/walking.js";
+import { createJourney } from "../../web/app/game/journey/journey.js";
+import { loadActor } from "../../web/app/cast/company/mara-parts.js";
+import { drawActor } from "../../web/app/cast/company/mara.js";
+import { handling } from "../../web/app/cast/company/tools.js";
+import { advanceGait } from "../../web/app/cast/company/gait/walking.js";
 
 function recorder(ctx,art) {
   const hands=[],original=ctx.drawImage,part=art.parts.hand;
@@ -33,6 +33,19 @@ function onIronLip(s,marks,a) {
     && marks.every(p=>Math.abs(p.x-736)<12 && Math.abs(p.y-373)<8
       && Math.hypot(p.x-a.contactWorldX,p.y-a.contactY)>12);
 }
+// Hand over hand: the leading wrist holds the hauled load's line at her
+// hand, and the other bears on the rope between it and the belt eye.
+function offLine(p,eye,hand){
+  const dx=hand.x-eye.x,dy=hand.y-eye.y;
+  const t=Math.max(0,Math.min(1,((p.x-eye.x)*dx+(p.y-eye.y)*dy)/(dx*dx+dy*dy||1)));
+  return Math.hypot(p.x-eye.x-t*dx,p.y-eye.y-t*dy);
+}
+function onHaulLine(marks,a){
+  const eye={x:a.beltWorldX,y:a.beltY},hand={x:a.handWorldX,y:a.handY};
+  const leading=marks.some(p=>Math.hypot(p.x-hand.x,p.y-hand.y)<5);
+  return a.tool==="haul-line" && marks.length===2 && leading && marks.every(p=>offLine(p,eye,hand)<2.5);
+}
+
 export async function measureBelay(){
   const {j,art}=await actors(),c=document.createElement("canvas");c.width=960;c.height=540;
   const ctx=c.getContext("2d",{willReadFrequently:true}),marks=recorder(ctx,art),m={distance:0,moving:0,sitting:0};
@@ -43,7 +56,7 @@ export async function measureBelay(){
     if(!a || !["belay","haul-line"].includes(a.tool))continue;
     ctx.clearRect(0,0,960,540);marks.length=0;drawActor(ctx,s,m,art);
     if(onIronLip(s,marks,a))rungs++;
-    if(a.tool==="haul-line" && marks.every(p=>Math.hypot(p.x-a.handWorldX,p.y-a.handY)<5))hauling++;
+    if(onHaulLine(marks,a))hauling++;
     ctx.clearRect(0,0,960,540);handling(ctx,a,0);
     if(a.tool==="belay" && pixels(ctx,a.beltWorldX,a.beltY)>3 && pixels(ctx,a.contactWorldX,a.contactY)>0)coil++;
   }

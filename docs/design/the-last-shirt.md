@@ -30,12 +30,12 @@ The new linen comes from one original cutout painting of the open shirt, the two
 
 | Part of the scene | Source |
 | --- | --- |
-| Both women walking the existing archive floor, catching the high lip and saving their feet | [Washer bodies](../../src/traverse/washer.rs) |
-| Giving up the free wrist, stopping at the sink and making one permanent choice | [Washing](../../src/last_shirt/washing.rs) |
-| Upper holds, wet lower folds and contact with the real stage floor | [Linen](../../src/last_shirt/linen.rs) |
-| The collar, shoulder and bent cane on the same physical side stage | [Touch fittings](../../src/last_shirt/station.rs) |
-| Drawing the two women, their earlier clothes, the striped shirt and the two winter actions | [Performance](../../web/lastshirt/paint.js) |
-| Working the original relief seat, picking up the cuff, walking and passing the collar | [Rehearsal](../../web/lastshirt/rehearsal.mjs) |
+| Both women walking the existing archive floor, catching the high lip and saving their feet | [Washer bodies](../../src/physics/traverse/washer.rs) |
+| Giving up the free wrist, stopping at the sink and making one permanent choice | [Washing](../../src/circles/heresy/side/last_shirt/washing.rs) |
+| Upper holds, wet lower folds and contact with the real stage floor | [Linen](../../src/circles/heresy/side/last_shirt/linen.rs) |
+| The collar, shoulder and bent cane on the same physical side stage | [Touch fittings](../../src/circles/heresy/side/last_shirt/station.rs) |
+| Drawing the two women, their earlier clothes, the striped shirt and the two winter actions | [Performance](../../web/app/circles/06-heresy/lastshirt/paint.js) |
+| Working the original relief seat, picking up the cuff, walking and passing the collar | [Rehearsal](../../web/app/circles/06-heresy/lastshirt/rehearsal.mjs) |
 
 ## Verification
 

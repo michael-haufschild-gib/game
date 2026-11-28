@@ -1,9 +1,11 @@
-import { getDevice, makePipeline, texture, upload } from "../../web/engine/device.js";
-import { uniformData } from "../../web/engine/material.js";
-import { worldFloats } from "../../web/engine/relief.js";
-import { collectWicks,finishWicks } from "../../web/engine/wicks.js";
-import { theatreLamp } from "../../web/rigging/footlight.js";
-import { engraving } from "../../web/rigging/material.js";
+import { getDevice } from "../../web/app/engine/gpu/device.js";
+import { qualityFor } from "../../web/app/engine/core/governor.js";
+import { clearLook, offscreenStage } from "../../web/app/engine/testing/offscreen.js";
+import { stageEffects } from "../../web/app/game/compose/stage-effects.js";
+import { stageFrames } from "../../web/app/game/compose/stage-frame.js";
+import { collectWicks,finishWicks } from "../../web/app/engine/wicks.js";
+import { theatreLamp } from "../../web/app/scenery/fittings/footlight.js";
+import { engraving } from "../../web/app/scenery/kit/material.js";
 
 const width=960,height=540;
 export function sheet(settings) {
@@ -34,44 +36,47 @@ export function difference(a,b,x0,y0,x1,y1) {
   return sum/((x1-x0)*(y1-y0));
 }
 
-export async function rig(device,media) {
-  const pipeline=await makePipeline(device,"rgba8unorm");
-  const values=new Float32Array(worldFloats);
-  const buffer=device.createBuffer({size:values.byteLength,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST});
-  const plate=texture(device,media.wall,"Reference wall"),people=texture(device,media.cast,"Moving body");
-  const flies=texture(device,media.cast,"Near wing");
-  const bodies=texture(device,media.cast,"Person cutout at working depth");
-  const rear=texture(device,media.cast,"Distant caster"),mask=texture(device,media.mask??media.cast,"River aperture");
-  const recess=texture(device,media.recess??media.cast,"Scenic opening");
-  const gas=texture(device,media.firelight??media.cast,"Emitting gas behind the fittings");
-  const smoke=device.createTexture({size:[96,54],format:"rgba16float",usage:GPUTextureUsage.TEXTURE_BINDING});
-  const target=device.createTexture({size:[width,height],format:"rgba8unorm",usage:GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.COPY_SRC});
-  const read=device.createBuffer({size:width*height*4,usage:GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ});
-  const sampler=device.createSampler({magFilter:"linear",minFilter:"linear"});
-  const items=[{buffer},sampler,plate.createView(),people.createView(),plate.createView(),smoke.createView(),
-    flies.createView(),bodies.createView(),rear.createView(),mask.createView(),recess.createView(),gas.createView()];
-  const group=device.createBindGroup({layout:pipeline.getBindGroupLayout(0),entries:items.map((resource,binding)=>({binding,resource}))});
+// The working stage as the probes see it: a reference wall for both plates,
+// a company plane, performers, a near wing, the rear planes and a river mask,
+// rendered by the real engine and every registered effect with a clear look.
+function surface(source) {
+  const canvas = sheet(), plane = { image: canvas, revision: 0, damage: [0, 0, width, height] };
+  const draw = (image) => {
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, width, height);
+    ctx.drawImage(image, 0, 0, width, height);
+    plane.revision++;
+  };
+  draw(source);
+  return { plane, draw };
+}
+const copy = (image) => { const canvas = sheet(); canvas.getContext("2d").drawImage(image, 0, 0, width, height); return canvas; };
+
+export async function rig(device, media, { look = clearLook } = {}) {
+  const [front, bodies, rear, recess, gas] = [media.cast, media.cast, media.cast, media.recess ?? media.cast, media.firelight ?? media.cast].map(surface);
+  const mask = copy(media.mask ?? media.cast);
+  const stage = { plane: media.cast, people: bodies.plane.image, flies: front.plane, upstage: rear.plane,
+    recess: recess.plane, firelight: gas.plane, masks: { image: mask, update: () => false } };
+  const describe = stageFrames(stage), quality = qualityFor(1, false);
+  const theatre = await offscreenStage(device, { stage, effects: stageEffects, width, height });
+  let wall = copy(media.wall);
   return {
-    setWall(source){upload(device,plate,source);},
-    setFront(source){upload(device,flies,source);},
-    setPeople(source){upload(device,bodies,source);},
-    setRear(source){upload(device,rear,source);},
-    setRecess(source){upload(device,recess,source);},
-    setFirelight(source){upload(device,gas,source);},
-    async paint(state,center=480,materialControl) {
-      uniformData(values,{center,w:960,h:540,y:0},state,null,{index:state.scene,daylight:[0,0]});
-      materialControl?.(values);
-      device.queue.writeBuffer(buffer,0,values); upload(device,people,media.cast);
-      const cmd=device.createCommandEncoder();
-      const pass=cmd.beginRenderPass({colorAttachments:[{view:target.createView(),loadOp:"clear",storeOp:"store",clearValue:[0,0,0,1]}]});
-      pass.setPipeline(pipeline);pass.setBindGroup(0,group);pass.draw(3);pass.end();
-      cmd.copyTextureToBuffer({texture:target},{buffer:read,bytesPerRow:width*4},[width,height]);
-      device.queue.submit([cmd.finish()]);
-      await read.mapAsync(GPUMapMode.READ);
-      const pixels=new Uint8Array(read.getMappedRange()).slice();read.unmap();
-      return pixels;
+    theatre,
+    setWall(source) { wall = copy(source); },
+    setFront: front.draw,
+    setPeople: bodies.draw,
+    setRear: rear.draw,
+    setRecess: recess.draw,
+    setFirelight: gas.draw,
+    // adjust(data, block) may change the packed World block, by field name.
+    async paint(state, center = 480, adjust) {
+      const view = { center, x: center - width / 2, w: width, h: height, y: 0 };
+      const setting = { index: state.scene, plates: [wall, wall], daylight: [0, 0], width };
+      const frame = describe(view, state, setting, { quality, seed: 0 });
+      Object.assign(frame, { mood: look, adjust });
+      return theatre.render(frame);
     },
-    close() {for(const resource of [read,target,people,plate,buffer,smoke,flies,bodies,rear,mask,recess,gas])resource.destroy();}
+    close() { theatre.close(); },
   };
 }
 function flyCenter(pixels) {

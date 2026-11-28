@@ -1,7 +1,7 @@
-import { lightsInView } from "../../web/engine/material.js";
-import { illuminateStamp } from "../../web/relighting/canvas.js";
-import { residentTile } from "../../web/relighting/residents.js";
-import { lightCostume } from "../../web/relighting/surface.js";
+import { lightsInView } from "../../web/app/lighting/incident.js";
+import { illuminateStamp } from "../../web/app/lighting/relighting/canvas.js";
+import { residentTile } from "../../web/app/lighting/relighting/residents.js";
+import { lightCostume } from "../../web/app/lighting/relighting/surface.js";
 import { sheet } from "./stage-probe.mjs";
 
 function ray([u,v],s,l){
@@ -29,7 +29,7 @@ function patch(images,[x,y]){
 function asInk(hole,iron,source){
   const area=[Math.floor(hole[0])-16,Math.floor(hole[1])-8,40,38];
   const c=document.createElement("canvas");c.width=area[2];c.height=area[3];
-  const ink=c.getContext("2d");ink.fillStyle="#c0b9ab";ink.fillRect(2,2,36,34);
+  const ink=c.getContext("2d",{willReadFrequently:true});ink.fillStyle="#c0b9ab";ink.fillRect(2,2,36,34);
   lightCostume(ink,{width:c.width,height:c.height,stamps:[]},area,[1,1],[source]);
   const at=([x,y])=>Array.from(ink.getImageData(Math.round(x)-area[0],Math.round(y)-area[1],1,1).data);
   return {slit:at(hole),blocked:at(iron),air:at(area)};

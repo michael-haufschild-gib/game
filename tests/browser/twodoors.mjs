@@ -1,9 +1,8 @@
 import assert from "node:assert/strict";
 import { frame,mount,steadyCamera } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
-import { enter,freshJourney } from "../../web/play/gestures-fixture.mjs";
-import { by,dock,take } from "../../web/paytube/rehearsal.mjs";
-import { correction,matchEnds,stubs } from "../../web/twodoors/rehearsal.mjs";
+import { enter,freshJourney,by,dock,take } from "../../web/app/game/testing/gestures-fixture.mjs";
+import { correction,matchEnds,stubs } from "../../web/app/circles/08-fraud/twodoors/rehearsal.mjs";
 async function touch(page,scene,x,y){
   const [px,py]=await worldPoint(page,scene*960+x,y),v=page.viewportSize();
   assert.ok(px>0&&px<v.width&&py>0&&py<v.height);

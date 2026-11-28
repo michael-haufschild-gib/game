@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { enter } from "../../web/play/gestures-fixture.mjs";
+import { enter } from "../../web/app/game/testing/gestures-fixture.mjs";
 import { frame,mount } from "./checkpoint-stage.mjs";
 import { onStage,tracePaint } from "./ink-on-stage.mjs";
 
@@ -15,7 +15,7 @@ export async function workingFires(page,folder){
     for(const screen of p.screens)assert.ok(screen.lit>45 && screen.moving>16 && screen.wall>3,JSON.stringify(p));
     assert.ok(p.damage[2]<160 && p.damage[3]<165,JSON.stringify(p));
   }
-  const gas=await page.evaluate(async()=>(await import("./../tests/browser/fire-emission-probe.mjs")).uncloakedFire());
+  const gas=await page.evaluate(async()=>(await import("../tests/browser/fire-emission-probe.mjs")).uncloakedFire());
   assert.ok(gas.open.brightest>60 && gas.open.total>150 && gas.around.total>60,JSON.stringify(gas));
   assert.ok(gas.climate.brightest<3 && gas.covered.brightest<3,JSON.stringify(gas));
   console.log("Native gas by its own light and behind an opaque hand",gas);

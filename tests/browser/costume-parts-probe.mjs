@@ -1,4 +1,4 @@
-import { drawActor } from "../../web/company/mara.js";
+import { drawActor } from "../../web/app/cast/company/mara.js";
 import { sheet } from "./stage-probe.mjs";
 
 const dyes={face:"#f00",coat:"#0f0",sleeve:"#00f",other:"#000"};

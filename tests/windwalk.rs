@@ -1,9 +1,9 @@
-use ninth_bell::traverse::windfolk::{windfolk_get, windfolk_reset, windfolk_step};
-use ninth_bell::traverse::{
-    actor_get, actor_go, actor_reset, actor_restore, actor_tick, guide_get, guide_reset, guide_step,
-};
-use ninth_bell::windwalk::{
+use ninth_bell::circles::lust::side::windwalk::{
     windwalk_exposed, windwalk_get as rig, windwalk_reset, windwalk_restore, windwalk_step,
+};
+use ninth_bell::physics::traverse::windfolk::{windfolk_get, windfolk_reset, windfolk_step};
+use ninth_bell::physics::traverse::{
+    actor_get, actor_go, actor_reset, actor_restore, actor_tick, guide_get, guide_reset, guide_step,
 };
 use ninth_bell::{cancel, count, drag_to, grab, inspect, prop, release, visit};
 

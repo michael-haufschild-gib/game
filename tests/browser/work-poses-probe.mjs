@@ -1,6 +1,6 @@
-import { drawActor } from "../../web/company/mara.js";
-import { loadActor } from "../../web/company/mara-parts.js";
-import { advanceGait } from "../../web/company/gait/walking.js";
+import { drawActor } from "../../web/app/cast/company/mara.js";
+import { loadActor } from "../../web/app/cast/company/mara-parts.js";
+import { advanceGait } from "../../web/app/cast/company/gait/walking.js";
 
 function painter(art){
   const paper=document.createElement("canvas");paper.width=410;paper.height=540;

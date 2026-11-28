@@ -1,6 +1,7 @@
-import { getDevice, movingTexture } from "../../web/engine/device.js";
-import { prepareCutout } from "../../web/engine/cutout-surface.js";
-import { lightCount } from "../../web/engine/relief.js";
+import { getDevice, movingTexture } from "../../web/app/engine/gpu/device.js";
+import { shaderModule } from "../../web/app/engine/gpu/shaders.js";
+import { prepareCutout } from "../../web/app/engine/cutout-surface.js";
+import { lightCount } from "../../web/app/engine/stage/world.js";
 
 const layout=[96,54];
 const dt=.05;
@@ -34,8 +35,7 @@ export async function densityAir(){
   const ctx=sheet.getContext("2d"),surface=movingTexture(device,"Variable-density obstacle");
   const b=buffers(device);
   try{
-    const response=await fetch(new URL("../../web/shaders/smoke-flow.wgsl",import.meta.url));
-    const module=device.createShaderModule({code:await response.text()});
+    const module=await shaderModule(device,"Stage air transport",["engine/shaders/smoke/flow"]);
     const pipeline=await device.createComputePipelineAsync({layout:"auto",compute:{module,entryPoint:"transport"}});
     const velocities=[],resized=[];
     for(const [scale,wall] of [[1,false],[1,true],[1.664,true],[1.664,false],[1,false]]){

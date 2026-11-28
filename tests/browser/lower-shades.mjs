@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
-import { enter,physicalWalk } from "../../web/play/gestures-fixture.mjs";
+import { enter,physicalWalk } from "../../web/app/game/testing/gestures-fixture.mjs";
 import { frame,mount } from "./checkpoint-stage.mjs";
 import { shot } from "./shades.mjs";
 import { onStage,tracePaint } from "./ink-on-stage.mjs";
-import { reconstructSignal } from "../../web/prompt/rehearsal.mjs";
+import { reconstructSignal } from "../../web/app/scenery/practicals/prompt/rehearsal.mjs";
 
 async function see(page,folder,g,at,name,material){
   physicalWalk(g.play,g.origin+at);

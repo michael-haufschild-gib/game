@@ -1,5 +1,5 @@
-import { styxFigures } from "../../web/styx/figures.js";
-import { styxPaper } from "../../web/styx/paper.js";
+import { styxFigures } from "../../web/app/circles/05-wrath/styx/figures.js";
+import { styxPaper } from "../../web/app/circles/05-wrath/styx/paper.js";
 
 function read(c,r){
   c.clearRect(0,0,960,540);

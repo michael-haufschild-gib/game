@@ -1,5 +1,5 @@
-import { sleevePieces } from "../../web/company/working-sleeves.js";
-import { garments,loadRoofCompany } from "../../web/roofseam/people.js";
+import { sleevePieces } from "../../web/app/cast/company/working-sleeves.js";
+import { garments,loadRoofCompany } from "../../web/app/circles/02-lust/roofseam/people.js";
 
 const left=-152,top=267,scale=2;
 function garment(image,sx){

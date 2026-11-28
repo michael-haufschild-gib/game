@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { frame,mount,steadyCamera } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
-import { enter,physicalWalk } from "../../web/play/gestures-fixture.mjs";
-import { enterFrom,fitting,warmKeeper } from "../../web/daylight/rehearsal.mjs";
+import { enter,physicalWalk,anyId as fitting } from "../../web/app/game/testing/gestures-fixture.mjs";
+import { enterFrom,warmKeeper } from "../../web/app/circles/09-treachery/daylight/rehearsal.mjs";
 const read=()=>JSON.parse(globalThis.localStorage.getItem("ninth-bell.journey"));
 async function touch(page,scene,x,y){
   await steadyCamera(page);

@@ -1,8 +1,7 @@
-import { bronze,swingBell } from "../../web/stage/bronze.js";
-import { bellPosition } from "../../web/stage/bell.js";
-import { HouseCall } from "../../web/play/house-call.js";
-import { bronzeOffset } from "../../web/engine/relief.js";
-import { getDevice } from "../../web/engine/device.js";
+import { bronze,swingBell } from "../../web/app/game/compose/bronze.js";
+import { bellPosition } from "../../web/app/game/compose/bell.js";
+import { HouseCall } from "../../web/app/game/journey/house-call.js";
+import { getDevice } from "../../web/app/engine/gpu/device.js";
 import { difference,rig,sheet,waterState } from "./stage-probe.mjs";
 import { count } from "./shades-probe.mjs";
 
@@ -26,7 +25,7 @@ function gleam(raw,flat){
 }
 async function light(stage,state){
   const raw=await stage.paint(state);
-  const flat=await stage.paint(state,480,data=>data.fill(0,bronzeOffset,bronzeOffset+4));
+  const flat=await stage.paint(state,480,(data,block)=>data.fill(0,block.offset("bellPose"),block.offset("bellPose")+4));
   return {...gleam(raw,flat),wall:difference(raw,flat,551,151,611,218),
     clapper:count(raw,flat,[697,237,9,7]),raw,flat};
 }

@@ -1,4 +1,4 @@
-use ninth_bell::drapery::feast::{
+use ninth_bell::circles::gluttony::feast::{
     feast_linen_coordinate as coord, feast_linen_finger as finger, feast_linen_moisture as wet,
     feast_linen_reset as hang, feast_linen_step as advance,
 };

@@ -1,4 +1,4 @@
-import { riverSong } from "../../web/upstage/company/banks.js";
+import { riverSong } from "../../web/app/cast/upstage-company/banks.js";
 function bank(throats){
   const c=document.createElement("canvas");c.width=320;c.height=101;
   const ctx=c.getContext("2d");ctx.translate(117,88);

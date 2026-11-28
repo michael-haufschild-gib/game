@@ -1,11 +1,11 @@
-import { getDevice } from "../../web/engine/device.js";
-import { collectWicks,finishWicks } from "../../web/engine/wicks.js";
-import { decodePlate,platePath } from "../../web/stage/places.js";
-import { loadPropPicture } from "../../web/stage/prop-picture.js";
-import { engraving } from "../../web/rigging/material.js";
-import { forger } from "../../web/rigging/fraud/forger.js";
-import { backwardsFrame } from "../../web/rigging/treachery/frame.js";
-import { Matter } from "../../web/airborne/matter.js";
+import { getDevice } from "../../web/app/engine/gpu/device.js";
+import { collectWicks,finishWicks } from "../../web/app/engine/wicks.js";
+import { decodePlate,platePath } from "../../web/app/scenery/plates/places.js";
+import { loadPropPicture } from "../../web/app/scenery/plates/prop-picture.js";
+import { engraving } from "../../web/app/scenery/kit/material.js";
+import { forger } from "../../web/app/circles/08-fraud/apparatus/forger.js";
+import { backwardsFrame } from "../../web/app/circles/09-treachery/apparatus/frame.js";
+import { Matter } from "../../web/app/effects/airborne/matter.js";
 import { count } from "./shades-probe.mjs";
 import { rig,sheet,waterState } from "./stage-probe.mjs";
 

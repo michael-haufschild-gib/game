@@ -1,8 +1,8 @@
-use ninth_bell::breakwater::{
+use ninth_bell::circles::treachery::side::breakwater::{
     breakwater_load_begin, breakwater_load_end, breakwater_load_value, breakwater_read as state,
     breakwater_reset, breakwater_step,
 };
-use ninth_bell::traverse::{
+use ninth_bell::physics::traverse::{
     actor_get, actor_go, actor_reset, actor_tick, guide_get, guide_reset, guide_step,
 };
 use ninth_bell::{cancel, count, drag_to, grab, inspect, prop, release, visit};

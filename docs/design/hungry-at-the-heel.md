@@ -18,7 +18,7 @@ If Tessa received the sop, the two women hold it between them. Tessa takes the h
 
 Ada and the carter cook and transport the dumplings on their own terms. Livia's bird bowl still has to pass through real service. The Andris' two fish counterfoils count meals. Neither these papers nor the two women's little meal is counted as a rescued person. No doorway waits for Tessa or Vica. An earlier completed chapter gives access to the serving pot. Its old stock supplies no account of who ate.
 
-Original sources include the standing machine in [ladle.rs](../../src/gluttony/ladle.rs), [the supper shift](the-last-supper-shift.md), [Livia's return](the-clean-bowl.md), [the fish counterfoils](the-fish-on-the-paper.md) and the street painted inside [Three Mouths](../../web/assets/gluttony/mouths.webp).
+Original sources include the standing machine in [ladle.rs](../../src/circles/gluttony/ladle.rs), [the supper shift](the-last-supper-shift.md), [Livia's return](the-clean-bowl.md), [the fish counterfoils](the-fish-on-the-paper.md) and the street painted inside [Three Mouths](../../web/assets/gluttony/mouths.webp).
 
 Dante describes cold, heavy rain, hail and dark water in the third circle. The people turn their sides for shelter as Cerberus barks above them. The two kitchen women have one lid between them. During the dry meal it becomes a plate, and they take the hail across their shoulders. [Inferno VI, lines 7–21](https://it.wikisource.org/wiki/Divina_Commedia/Inferno/Canto_VI)
 

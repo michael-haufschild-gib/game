@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { enter,freshJourney,physicalWalk } from "../../web/play/gestures-fixture.mjs";
+import { enter,freshJourney,physicalWalk } from "../../web/app/game/testing/gestures-fixture.mjs";
 import { mount,frame,steadyCamera } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
 const origin=40*960;

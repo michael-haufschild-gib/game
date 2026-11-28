@@ -1,4 +1,4 @@
-import { residentTile } from "../../web/relighting/residents.js";
+import { residentTile } from "../../web/app/lighting/relighting/residents.js";
 
 // The clerk's spectacles, Neri's cap and Bina's baldric lie away from the face
 // or cloth edge. Read the embossed photograph at the visible raised feature

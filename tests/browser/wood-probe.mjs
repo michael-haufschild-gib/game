@@ -1,9 +1,9 @@
-import { getDevice } from "../../web/engine/device.js";
-import { collectWicks,finishWicks } from "../../web/engine/wicks.js";
-import { theatreLamp } from "../../web/rigging/footlight.js";
-import { engraving } from "../../web/rigging/material.js";
-import { scenicWall,serviceWall } from "../../web/daylight/scenery.js";
-import { cast,drawPuppet } from "../../web/company/puppet.js";
+import { getDevice } from "../../web/app/engine/gpu/device.js";
+import { collectWicks,finishWicks } from "../../web/app/engine/wicks.js";
+import { theatreLamp } from "../../web/app/scenery/fittings/footlight.js";
+import { engraving } from "../../web/app/scenery/kit/material.js";
+import { scenicWall,serviceWall } from "../../web/app/circles/09-treachery/daylight/scenery.js";
+import { cast,drawPuppet } from "../../web/app/cast/company/puppet.js";
 import { rig,sheet,waterState } from "./stage-probe.mjs";
 
 function green(pixels,x,y){

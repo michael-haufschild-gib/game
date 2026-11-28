@@ -1,4 +1,4 @@
-use ninth_bell::traverse::{
+use ninth_bell::physics::traverse::{
     actor_get, actor_go, actor_reset, actor_restore, actor_tick, bridge_heel, guide_get,
     guide_reset, guide_step,
 };

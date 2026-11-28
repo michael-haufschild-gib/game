@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { follow,sendAsh,until } from "../../web/ashboard/rehearsal.mjs";
+import { follow,sendAsh,until } from "../../web/app/circles/07-violence/ashboard/rehearsal.mjs";
 import { frame,mount,steadyCamera } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
 const saved=()=>JSON.parse(globalThis.localStorage.getItem("ninth-bell.journey"));

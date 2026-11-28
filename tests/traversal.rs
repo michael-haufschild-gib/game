@@ -1,4 +1,4 @@
-use ninth_bell::traverse::{
+use ninth_bell::physics::traverse::{
     actor_get, actor_go, actor_limit, actor_reset, actor_restore, actor_stop, actor_tick, terrain,
     terrain_count,
 };

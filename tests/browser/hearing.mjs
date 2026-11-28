@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { enter,freshJourney,physicalWalk } from "../../web/play/gestures-fixture.mjs";
-import { boardCompany,outfit,releasePetitioners } from "../../web/hearing/rehearsal.mjs";
+import { enter,freshJourney,physicalWalk } from "../../web/app/game/testing/gestures-fixture.mjs";
+import { boardCompany,outfit,releasePetitioners } from "../../web/app/circles/05-wrath/hearing/rehearsal.mjs";
 import { frame,mount,steadyCamera } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
 const save=()=>JSON.parse(globalThis.localStorage.getItem("ninth-bell.journey"));

@@ -1,11 +1,15 @@
-import { mistOffset,worldOrigin } from "../../web/engine/relief.js";
+import { worldBlock } from "../../web/app/engine/stage/world.js";
+import { stageEffects } from "../../web/app/game/compose/stage-effects.js";
+
+const world=worldBlock(stageEffects);
+const bounds=world.offset("mistBounds"),drops=world.offset("mist"),origin=world.offset("origin");
 
 function droplets(values){
-  const [left,,right]=values.subarray(mistOffset,mistOffset+4);
+  const [left,,right]=values.subarray(bounds,bounds+4);
   if(right<=left)return [];
-  const mist=[],base=values[worldOrigin];
+  const mist=[],base=values[origin];
   for(let i=0;i<12;i++){
-    const at=mistOffset+4+i*4;
+    const at=drops+i*4;
     const [x,y,radius,depth]=values.subarray(at,at+4);
     if(!radius)break;
     mist.push({x:x+base,y,radius,depth});

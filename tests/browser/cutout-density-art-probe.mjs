@@ -1,10 +1,10 @@
-import { drawActor } from "../../web/company/mara.js";
-import { loadActor } from "../../web/company/mara-parts.js";
-import { prepareCutout } from "../../web/engine/cutout-surface.js";
-import { performer, performerDamage, performerPlane } from "../../web/engine/performers.js";
-import { collectWicks, finishWicks } from "../../web/engine/wicks.js";
-import { promptLantern } from "../../web/prompt/lantern.js";
-import { bronze, swingBell } from "../../web/stage/bronze.js";
+import { drawActor } from "../../web/app/cast/company/mara.js";
+import { loadActor } from "../../web/app/cast/company/mara-parts.js";
+import { prepareCutout } from "../../web/app/engine/cutout-surface.js";
+import { performer, performerDamage, performerPlane } from "../../web/app/engine/performers.js";
+import { collectWicks, finishWicks } from "../../web/app/engine/wicks.js";
+import { promptLantern } from "../../web/app/scenery/practicals/prompt/lantern.js";
+import { bronze, swingBell } from "../../web/app/game/compose/bronze.js";
 
 const box = [322, 285, 236, 149];
 const screen = [393, 248];

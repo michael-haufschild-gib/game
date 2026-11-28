@@ -1,11 +1,11 @@
-import { getDevice } from "../../web/engine/device.js";
-import { canvasRenderer } from "../../web/engine/fallback.js";
-import { collectWicks,finishWicks } from "../../web/engine/wicks.js";
-import { decodePlate,platePath } from "../../web/stage/places.js";
-import { drawDeposition } from "../../web/rigging/wrath/deposition.js";
-import { testimony } from "../../web/rigging/wrath/testimony.js";
-import { engraving } from "../../web/rigging/material.js";
-import { loadWitnessCuts } from "../../web/witness-lantern/cuts.js";
+import { getDevice } from "../../web/app/engine/gpu/device.js";
+import { canvasRenderer } from "../../web/app/game/compose/canvas-stage.js";
+import { collectWicks,finishWicks } from "../../web/app/engine/wicks.js";
+import { decodePlate,platePath } from "../../web/app/scenery/plates/places.js";
+import { drawDeposition } from "../../web/app/circles/05-wrath/apparatus/deposition.js";
+import { testimony } from "../../web/app/circles/05-wrath/apparatus/testimony.js";
+import { engraving } from "../../web/app/scenery/kit/material.js";
+import { loadWitnessCuts } from "../../web/app/circles/05-wrath/witness-lantern/cuts.js";
 import { measureFerry } from "./ferry-optics-probe.mjs";
 import { difference,rig,sheet } from "./stage-probe.mjs";
 
@@ -28,7 +28,7 @@ async function collect(host,states){
       renderer:"WebGPU"};
     paint(cast,s,grain);onGpu[name]=await gpu.paint({...s,locations:[s]},view.center);
     s.renderer="Canvas 2D";paint(cast,s,grain);
-    project.draw(view,{...s,locations:[s]},field,{index:34,plates:[wall,wall]});
+    project.draw(view,{...s,locations:[s],surface:field},{index:34,plates:[wall,wall]});
     onCanvas[name]=target.getImageData(0,0,960,540).data;
   }
   return {gpu:receipts(onGpu),canvas:receipts(onCanvas)};
@@ -36,7 +36,7 @@ async function collect(host,states){
 export async function publicWitnessProjection(s){
   const art=await loadWitnessCuts();
   if(art.some(a=>!a))throw Error("The original lantern slides or the paired cuff were unavailable");
-  const wall=sheet(),cast=sheet(),blank=sheet(),canvas=sheet({willReadFrequently:true}),device=await getDevice();
+  const wall=sheet(),cast=sheet({willReadFrequently:true}),blank=sheet(),canvas=sheet({willReadFrequently:true}),device=await getDevice();
   wall.getContext("2d").drawImage(await decodePlate(platePath(34)),0,0,960,540);
   const gpu=await rig(device,{wall,cast});
   const project=canvasRenderer(canvas,wall,{plane:cast,flies:blank,upstage:{active:false}});

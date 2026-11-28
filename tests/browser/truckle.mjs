@@ -1,11 +1,10 @@
 import assert from "node:assert/strict";
 import { frame,mount } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
-import { castWard } from "../../web/truckle/people.js";
-import { rail } from "../../web/truckle/pieces.js";
-import { freshJourney } from "../../web/play/gestures-fixture.mjs";
-import { by } from "../../web/paytube/rehearsal.mjs";
-import { atShelter,drawLine,reachHatch } from "../../web/truckle/rehearsal.mjs";
+import { castWard } from "../../web/app/circles/07-violence/truckle/people.js";
+import { rail } from "../../web/app/circles/07-violence/truckle/pieces.js";
+import { freshJourney,by } from "../../web/app/game/testing/gestures-fixture.mjs";
+import { atShelter,drawLine,reachHatch } from "../../web/app/circles/07-violence/truckle/rehearsal.mjs";
 const save=page=>page.evaluate(()=>JSON.parse(localStorage.getItem("ninth-bell.journey")));
 async function touch(page,scene,p){
   const [x,y]=await worldPoint(page,scene*960+p.x,p.y),v=page.viewportSize();

@@ -1,9 +1,9 @@
-import { getDevice } from "../../web/engine/device.js";
-import { decodePlate,platePath } from "../../web/stage/places.js";
-import { rawToWorldY,worldToRawY } from "../../web/stage/registration.js";
-import { castSheet,loadShade } from "../../web/shades/paper.js";
-import { chorister } from "../../web/shades/choristers.js";
-import { drawShades,gallery } from "../../web/shades/tableaux.js";
+import { getDevice } from "../../web/app/engine/gpu/device.js";
+import { decodePlate,platePath } from "../../web/app/scenery/plates/places.js";
+import { rawToWorldY,worldToRawY } from "../../web/app/scenery/plates/registration.js";
+import { castSheet,loadShade } from "../../web/app/cast/shades/paper.js";
+import { chorister } from "../../web/app/cast/shades/choristers.js";
+import { drawShades,gallery } from "../../web/app/cast/shades/tableaux.js";
 import { rig,sheet } from "./stage-probe.mjs";
 
 // Rectangles sit inside the original mouldings, and in the open air touching

@@ -1,5 +1,7 @@
-use ninth_bell::peepshow::{peep_get as read, peep_reset, peep_restore, peep_saved, peep_step};
-use ninth_bell::traverse::{
+use ninth_bell::circles::heresy::side::peepshow::{
+    peep_get as read, peep_reset, peep_restore, peep_saved, peep_step,
+};
+use ninth_bell::physics::traverse::{
     actor_get, actor_go, actor_reset, actor_tick, guide_get, guide_reset, guide_step,
 };
 use ninth_bell::{count, drag_to, grab, prop, release, visit};

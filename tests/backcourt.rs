@@ -1,7 +1,9 @@
 #[path = "backcourt/bench.rs"]
 mod bench;
 use bench::{clean_pull, grip, item, join, move_to, resume, save, signed, soaked, tick, touch};
-use ninth_bell::backcourt::{court_get as get, court_ink, court_person, court_reset};
+use ninth_bell::circles::fraud::side::backcourt::{
+    court_get as get, court_ink, court_person, court_reset,
+};
 use ninth_bell::{cancel, drag_to, prop, visit};
 #[test]
 fn the_same_signer_walks_to_the_requested_thumb_before_the_second_pressure_is_taken() {
@@ -86,7 +88,7 @@ fn both_places_can_hold_the_margin_until_a_waiting_person_takes_it() {
 }
 #[test]
 fn the_only_printed_sheet_rolls_through_the_pressroom_and_resumes_on_the_same_wire() {
-    use ninth_bell::backcourt::{court_clip, court_wire_y};
+    use ninth_bell::circles::fraud::side::backcourt::{court_clip, court_wire_y};
     clean_pull();
     join(2408, 2409);
     touch(2411);

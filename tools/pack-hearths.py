@@ -53,7 +53,7 @@ def pack(sites):
 
 
 if __name__ == "__main__":
-    surveys = json.loads((ROOT / "hearth/surveys.json").read_text())
+    surveys = json.loads((ROOT / "app/effects/hearth/surveys.json").read_text())
     atlas, through_iron = pack(surveys)
     atlas.save(ROOT / "assets/props/firebox-iron.webp", lossless=True, method=3)
-    (ROOT.parent / "src/hearth/mouths.bin").write_bytes(through_iron)
+    (ROOT.parent / "src/physics/hearth/mouths.bin").write_bytes(through_iron)

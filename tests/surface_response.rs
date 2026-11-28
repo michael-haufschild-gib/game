@@ -1,4 +1,4 @@
-use ninth_bell::surface::{
+use ninth_bell::physics::surface::{
     surface_count, surface_disturb, surface_disturb_at, surface_height, surface_height_at,
     surface_reset, surface_rows, surface_tick,
 };
@@ -78,7 +78,7 @@ fn the_canal_settles_after_a_load_and_discards_invalid_input() {
 
 #[test]
 fn scrolling_retains_a_ripple_under_its_world_location() {
-    use ninth_bell::surface::{surface_follow, surface_origin};
+    use ninth_bell::physics::surface::{surface_follow, surface_origin};
     surface_reset();
     surface_disturb_at(700.0, 57.0, 28.0);
     advance(3);

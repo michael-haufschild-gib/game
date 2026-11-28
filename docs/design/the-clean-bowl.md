@@ -24,7 +24,7 @@ Most of the sound comes from four thick bowls meeting through wet cloth. A secon
 
 ## Files and verification
 
-The native course and movable fittings live in `src/scullery/`. `web/scullery/` owns the stage cross-section, painted ware, handling descriptions, checkpoint adapter and screen-space pickup of the drawn objects. The shared world appends these fittings to the original Charity Table and Portion Each machines. The source paintings retain their upper floor and the dry passage uses the registered feet of both adjoining rooms.
+The native course and movable fittings live in `src/circles/gluttony/side/scullery/`. `web/app/circles/03-gluttony/scullery/` owns the stage cross-section, painted ware, handling descriptions, checkpoint adapter and screen-space pickup of the drawn objects. The shared world appends these fittings to the original Charity Table and Portion Each machines. The source paintings retain their upper floor and the dry passage uses the registered feet of both adjoining rooms.
 
 The regression route covers the wrong public interpretation, an overbalanced rinse, the blocked cup berth, the small dent, an unrotated broad dent, the two visible demonstrations, a second serving, cancellation, midway reload and both actual endings. A normal campaign rehearsal takes the screen route. Synthetic rehearsal times measure reachability. First-time discovery time belongs to a human playtest.
 

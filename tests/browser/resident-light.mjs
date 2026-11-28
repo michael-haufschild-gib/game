@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { slideLamp } from "./costume-light.mjs";
-import { enter } from "../../web/play/gestures-fixture.mjs";
+import { enter } from "../../web/app/game/testing/gestures-fixture.mjs";
 import { frame,mount } from "./checkpoint-stage.mjs";
-import { dyeFor } from "../../web/company/wardrobe-joints.js";
+import { dyeFor } from "../../web/app/cast/company/wardrobe-joints.js";
 
 function surfaces(name,projector,parts,issues){
   for(const piece of ["head","coat"]){

@@ -16,7 +16,7 @@ export async function watchInk(page){
       const props=Array.from({length:7},(_,i)=>({x:w.prop(i,1),y:w.prop(i,2),state:w.prop(i,4)}));
       return {props,corner:props[2],pad:props[6],read:w.meter(3),compare:w.meter(0),
         peel:w.meter(11),tent:w.meter(12),wet:w.meter(13),pin:w.meter(14),water:w.meter(15),fed:w.meter(16),
-        actor:w.actor_get(0)-51*960,line:document.querySelector("#line")?.textContent};
+        actor:w.actor_get(0)-51*960,line:globalThis.document.querySelector("#line")?.textContent};
     };
   });
 }

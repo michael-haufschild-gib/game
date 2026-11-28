@@ -1,9 +1,9 @@
-import { createStage } from "../../web/stage/scene.js";
-import { machineSave } from "../../web/play/checkpoint.js";
-import { createJourney } from "../../web/play/journey.js";
-import { lightsInView } from "../../web/engine/material.js";
-import { lightCount } from "../../web/engine/relief.js";
-import { houseFixtures } from "../../web/lamplight/architecture.js";
+import { createStage } from "../../web/app/game/compose/scene.js";
+import { machineSave } from "../../web/app/game/journey/checkpoint.js";
+import { createJourney } from "../../web/app/game/journey/journey.js";
+import { lightsInView } from "../../web/app/lighting/incident.js";
+import { lightCount } from "../../web/app/engine/stage/world.js";
+import { houseFixtures } from "../../web/app/lighting/architecture.js";
 
 function readWing(journey,stage,center) {
   journey.trail.pan(center);
@@ -13,11 +13,19 @@ function readWing(journey,stage,center) {
   return {rooms:state.locations,sources:lightsInView(state,state.cameraX-480)};
 }
 
+// A recorded practical is ten stage-space numbers, optionally followed by the
+// name of the aperture that shapes its beam (engine/wicks.js practical(), read
+// back by position in lighting/incident.js fromFitting()). Only that eleventh
+// field may be a name.
+const APERTURE=10;
+const sameField=(x,y,i)=>i===APERTURE && typeof x==="string"?x===y:Number.isFinite(x) && Math.abs(x-y)<=.001;
+
 function checkStayedOnWick(before,after,scene) {
   if(before.length!==after.length)throw Error("Camera changed the number of working lamps in room "+scene);
   for(const [index,record] of before.entries()) {
-    if(record.some((x,i)=>!Number.isFinite(x) || Math.abs(x-after[index][i])>.001)) {
-      throw Error("Camera pulled light away from the fixture in room "+scene);
+    const later=after[index];
+    if(record.length!==later.length || !record.every((x,i)=>sameField(x,later[i],i))) {
+      throw Error("Camera pulled light away from the fixture in room "+scene+": "+JSON.stringify({record,later}));
     }
   }
 }

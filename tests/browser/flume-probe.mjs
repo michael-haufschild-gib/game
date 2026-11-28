@@ -1,7 +1,7 @@
-import { getDevice } from "../../web/engine/device.js";
-import { basinWater,flumeBack,flumeRims } from "../../web/rigging/flume.js";
-import { engraving } from "../../web/rigging/material.js";
-import { loadPropPicture } from "../../web/stage/prop-picture.js";
+import { getDevice } from "../../web/app/engine/gpu/device.js";
+import { basinWater,flumeBack,flumeRims } from "../../web/app/scenery/fittings/flume.js";
+import { engraving } from "../../web/app/scenery/kit/material.js";
+import { loadPropPicture } from "../../web/app/scenery/plates/prop-picture.js";
 import { count } from "./shades-probe.mjs";
 import { rig,sheet,waterState } from "./stage-probe.mjs";
 

@@ -1,8 +1,8 @@
-import { costumeTile,warmCostume } from "../../web/relighting/atlas.js";
-import { directionalTile } from "../../web/relighting/directional.js";
+import { costumeTile,warmCostume } from "../../web/app/lighting/relighting/atlas.js";
+import { directionalTile } from "../../web/app/lighting/relighting/directional.js";
 
 export async function firstWardrobe(){
-  const {residentTile,warmResidents}=await import("../../web/relighting/residents.js?empty-projection");
+  const {residentTile,warmResidents}=await import("../../web/app/lighting/relighting/residents.js?empty-projection");
   const prototype=HTMLImageElement.prototype,field=Object.getOwnPropertyDescriptor(prototype,"src"),requests=[];
   Object.defineProperty(prototype,"src",{...field,set(value){
     if(String(value).endsWith("/relighting/residents.png"))requests.push(String(value));

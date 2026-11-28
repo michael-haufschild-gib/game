@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { atMooring,throughHood,walkToArch } from "../../web/styx/rehearsal.mjs";
+import { atMooring,throughHood,walkToArch } from "../../web/app/circles/05-wrath/styx/rehearsal.mjs";
 import { frame,mount } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
 function state(j){const r=j.snapshot();return {scene:r.scene,styx:r.styx};}

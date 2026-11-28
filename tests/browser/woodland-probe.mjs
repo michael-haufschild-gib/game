@@ -1,4 +1,4 @@
-import { standTree,woodlandPlate } from "../../web/woodland/atlas.js";
+import { standTree,woodlandPlate } from "../../web/app/circles/07-violence/woodland/atlas.js";
 
 async function painting(){
   let plate;

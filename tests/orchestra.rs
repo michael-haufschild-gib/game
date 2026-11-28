@@ -1,5 +1,7 @@
-use ninth_bell::orchestra::{orchestra_floor, orchestra_get, orchestra_restore, orchestra_step};
-use ninth_bell::traverse::{actor_get, actor_go, actor_reset, actor_restore, actor_tick};
+use ninth_bell::circles::limbo::side::orchestra::{
+    orchestra_floor, orchestra_get, orchestra_restore, orchestra_step,
+};
+use ninth_bell::physics::traverse::{actor_get, actor_go, actor_reset, actor_restore, actor_tick};
 const ORIGIN: f32 = 6. * 960.;
 const END: f32 = ORIGIN + 950.;
 fn turn(seconds: f32, aim: f32, wedge: u32) {
@@ -81,7 +83,7 @@ fn historical_and_interrupted_performances_restore_the_correct_supported_weight(
 
 #[test]
 fn one_touched_player_has_a_delayed_neighbour_on_its_own_tape() {
-    use ninth_bell::orchestra::orchestra_touch;
+    use ninth_bell::circles::limbo::side::orchestra::orchestra_touch;
     orchestra_restore(0, -1., 0., 0.);
     orchestra_touch(7, 1.);
     turn(0.16, -1., 0);

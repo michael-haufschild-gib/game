@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
-import { enter } from "../../web/play/gestures-fixture.mjs";
-import { by } from "../../web/paytube/rehearsal.mjs";
+import { enter,by } from "../../web/app/game/testing/gestures-fixture.mjs";
 import { mount } from "./checkpoint-stage.mjs";
 import { sampleFrames,timeCallbacks } from "./frame-time.mjs";
 import { retainDevice } from "./recovery.mjs";

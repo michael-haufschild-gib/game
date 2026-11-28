@@ -1,5 +1,5 @@
-import { kneading } from "../../web/supper/kneading.js";
-import { rollerFit,stockPiece } from "../../web/supper/kneading-stock.js";
+import { kneading } from "../../web/app/arcs/supper/kneading.js";
+import { rollerFit,stockPiece } from "../../web/app/arcs/supper/kneading-stock.js";
 
 const x0=100,y0=345,scale=3,w=170*scale,h=31*scale;
 function sheet(draw){

@@ -1,7 +1,7 @@
-import { getDevice } from "../../web/engine/device.js";
-import { loadShade } from "../../web/shades/paper.js";
-import { recessedScenery } from "../../web/upstage/recess.js";
-import { upstagePlane } from "../../web/upstage/plane.js";
+import { getDevice } from "../../web/app/engine/gpu/device.js";
+import { loadShade } from "../../web/app/cast/shades/paper.js";
+import { recessedScenery } from "../../web/app/scenery/upstage/recess.js";
+import { upstagePlane } from "../../web/app/scenery/upstage/plane.js";
 import { count } from "./shades-probe.mjs";
 import { rig,sheet,waterState } from "./stage-probe.mjs";
 import { morningLight } from "./morning-light-probe.mjs";

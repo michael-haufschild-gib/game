@@ -1,4 +1,4 @@
-use ninth_bell::squall::{squall_pose, squall_reset, squall_step};
+use ninth_bell::circles::lust::squall::{squall_pose, squall_reset, squall_step};
 
 fn separation() -> f32 {
     (squall_pose(1, 0) - squall_pose(0, 0)).hypot(squall_pose(1, 1) - squall_pose(0, 1))

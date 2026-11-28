@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
-import { openCharity } from "../../web/scullery/fixture.mjs";
-import { atPantry,compareFeet,serveSample } from "../../web/scullery/rehearsal.mjs";
-import { freshJourney } from "../../web/play/gestures-fixture.mjs";
+import { openCharity } from "../../web/app/circles/03-gluttony/scullery/fixture.mjs";
+import { compareFeet,serveSample } from "../../web/app/circles/03-gluttony/scullery/rehearsal.mjs";
+import { freshJourney,by as atPantry } from "../../web/app/game/testing/gestures-fixture.mjs";
 import { frame,mount } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
 const origin=20*960;

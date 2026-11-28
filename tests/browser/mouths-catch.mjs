@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { enter,physicalWalk } from "../../web/play/gestures-fixture.mjs";
+import { enter,physicalWalk } from "../../web/app/game/testing/gestures-fixture.mjs";
 import { frame,mount } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
 import { watchCatch } from "./mouths-catch-probe.mjs";

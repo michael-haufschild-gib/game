@@ -1,4 +1,4 @@
-import { miniature } from "../../web/peepshow/miniature.js";
+import { miniature } from "../../web/app/circles/06-heresy/peepshow/miniature.js";
 function pixels(ctx,s) {
   ctx.clearRect(0,0,960,540);
   miniature(ctx,s,0);

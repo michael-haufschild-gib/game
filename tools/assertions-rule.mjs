@@ -6,7 +6,10 @@ const equality = new Set(["equal", "strictEqual", "deepEqual", "deepStrictEqual"
 function callName(node) {
   if (node.type === "Identifier") return node.name;
   if (node.type === "MemberExpression" && !node.computed) {
-    return [callName(node.object), node.property.name].filter(Boolean).join(".");
+    // An object without a name (a regex literal, a call result) leaves the
+    // whole call unnamed: `/open/u.test(x)` is not a node:test case.
+    const object = callName(node.object);
+    return object && object + "." + node.property.name;
   }
   return "";
 }

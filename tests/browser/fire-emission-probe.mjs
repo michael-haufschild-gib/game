@@ -1,15 +1,14 @@
-import { getDevice } from "../../web/engine/device.js";
-import { materialOffset,worldOrigin } from "../../web/engine/relief.js";
-import { GasField } from "../../web/hearth/field.js";
-import { firelightSheet } from "../../web/hearth/light-sheet.js";
-import { loadMouthMaterials } from "../../web/hearth/materials.js";
-import { mouthFor } from "../../web/hearth/mouths.js";
+import { getDevice } from "../../web/app/engine/gpu/device.js";
+import { GasField } from "../../web/app/effects/hearth/field.js";
+import { firelightSheet } from "../../web/app/effects/hearth/light-sheet.js";
+import { loadMouthMaterials } from "../../web/app/effects/hearth/materials.js";
+import { mouthFor } from "../../web/app/effects/hearth/mouths.js";
 import { rig,sheet,waterState } from "./stage-probe.mjs";
 
 function environment(day){
-  return values=>{
-    values.set([0,0,day,day],materialOffset);
-    values[worldOrigin+1]=0;
+  return (values,block)=>{
+    values.set([0,0,day,day],block.offset("material"));
+    values[block.offset("origin")+1]=0;
   };
 }
 function readings(a,b,box){

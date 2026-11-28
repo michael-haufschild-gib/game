@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { freshJourney } from "../../web/play/gestures-fixture.mjs";
-import { fitting,seam,westDoor } from "../../web/icehands/rehearsal.mjs";
+import { freshJourney,fitting } from "../../web/app/game/testing/gestures-fixture.mjs";
+import { seam,westDoor } from "../../web/app/circles/09-treachery/icehands/rehearsal.mjs";
 import { frame,mount } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
 

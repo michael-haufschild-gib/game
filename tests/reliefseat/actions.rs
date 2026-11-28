@@ -1,4 +1,4 @@
-use ninth_bell::reliefseat::{
+use ninth_bell::circles::greed::side::reliefseat::{
     seat_get as f, seat_load_begin, seat_load_end, seat_load_value, seat_reset, seat_saved,
     seat_step,
 };

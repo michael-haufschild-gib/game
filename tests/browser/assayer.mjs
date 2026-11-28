@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { bench,twoSpecimens } from "../../web/assayer/rehearsal.mjs";
-import { freshJourney } from "../../web/play/gestures-fixture.mjs";
+import { bench,twoSpecimens } from "../../web/app/circles/04-greed/assayer/rehearsal.mjs";
+import { freshJourney } from "../../web/app/game/testing/gestures-fixture.mjs";
 import { frame,mount } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
 

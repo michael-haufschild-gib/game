@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { chapelJourney,origin,returnToReader } from "./chapel-rehearsal.mjs";
 import { frame,mount,steadyCamera } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
-import { handhold } from "../../web/play/handholds.js";
+import { handhold } from "../../web/app/game/input/handholds.js";
+import { freshJourney } from "../../web/app/game/testing/gestures-fixture.mjs";
 
 const saved=()=>JSON.parse(globalThis.localStorage.getItem("ninth-bell.journey"));
 function withField([index,lo,hi]){
@@ -21,7 +22,7 @@ async function present(page,save,center,renderer){
   await steadyCamera(page);
   await page.waitForFunction(()=>performance.getEntriesByType("resource").some(r=>r.name.endsWith("/chapel-stock/art/book.webp")));
   await page.evaluate(async()=>{
-    const {loadCut}=await import("./chapel-stock/stock.js");
+    const {loadCut}=await import("./app/circles/06-heresy/chapel-stock/stock.js");
     await Promise.all([loadCut("book"),loadCut("hood"),loadCut("card")]);
   });
 }
@@ -42,20 +43,29 @@ export async function chapelAir(page){
     "the original red reader suspends her working hand at the illuminated paper");
 }
 
+// Work the hood's low toggle, as a finger on a phone would: touch it, then
+// touch where it hung while the narrow trace still read the burnt book.
+async function returnTheHood(page,missed,lit){
+  const toggle=handhold(36,missed.sample.props[3]),narrow=handhold(36,lit.sample.props[3]);
+  await touch(page,toggle.x,toggle.y);await touch(page,narrow.x,narrow.y);
+  const aim=lit.sample.props[3].angle;
+  await page.waitForFunction(withField,[3,aim-.0085,aim+.0085],{timeout:18000});
+  const turned=await freshJourney(await page.evaluate(saved));
+  assert.ok(turned.snapshot().props[5].interactive,"the returned hood must let Mara read the burnt book again");
+}
 export async function chapelPortrait(page,folder){
   const renderer=await page.locator("#projection").getAttribute("data-renderer");
-  const {banked,fed,missed}=await chapelJourney();
+  const {banked,fed,lit,missed}=await chapelJourney();
   await present(page,banked.save,506,renderer);await frame(page,folder,"the-banked-chapel");
   await present(page,fed.save,517,renderer);await frame(page,folder,"the-returning-column-at-the-tongue");
   await present(page,missed.save,482,renderer);
-  const tail=handhold(36,missed.sample.props[3]);
-  await touch(page,tail.x,tail.y);await touch(page,373,316);
-  await page.waitForFunction(withField,[3,-.081,-.064],{timeout:18000});
+  await returnTheHood(page,missed,lit);
   await touch(page,535,422);
   await page.waitForFunction(x=>JSON.parse(globalThis.localStorage.getItem("ninth-bell.journey")).actorWorldX>x,origin+495);
   await steadyCamera(page);
   await frame(page,folder,"the-book-and-the-pierced-card");
-  await touch(page,652,329);await page.waitForFunction(withField,[6,1,1],{timeout:18000});
+  const clasp=handhold(36,lit.sample.props[5]);
+  await touch(page,clasp.x,clasp.y);await page.waitForFunction(withField,[6,1,1],{timeout:18000});
   await page.reload();await page.waitForFunction(withField,[6,1,1]);
   const back=await returnToReader(await page.evaluate(saved));
   await present(page,back,808,renderer);await frame(page,folder,"the-reader-keeps-her-place");

@@ -114,3 +114,16 @@ fn historic_paid_receipts_survive_while_a_skewed_unread_return_keeps_its_open_dr
     assert_eq!(restore(&malformed), 0);
     assert_eq!(record(), kept, "an invalid history displaced the retained working scale");
 }
+
+// The pans hang from a tilted beam. Setting a hook down where it already hangs
+// must keep its arm, however often the player picks it up.
+#[test]
+fn a_hook_set_down_where_it_hangs_keeps_its_arm_on_a_tilted_beam() {
+    reset(21);
+    assert!(prop(6, 3).abs() > 0.1, "the beam must start tilted");
+    for id in [0, 1] {
+        let hung = prop(id as u32, 1);
+        for _ in 0..5 { move_to(id, prop(id as u32, 1), prop(id as u32, 2)); }
+        assert!((prop(id as u32, 1) - hung).abs() < 0.01, "pan {id} crept from {hung} to {}", prop(id as u32, 1));
+    }
+}

@@ -1,7 +1,7 @@
 #[path = "scullery/actions.rs"]
 mod actions;
 use actions::*;
-use ninth_bell::scullery::{
+use ninth_bell::circles::gluttony::side::scullery::{
     scullery_get as field, scullery_load_begin, scullery_load_end, scullery_load_value,
     scullery_saved,
 };

@@ -1,7 +1,7 @@
-import { decodePlate, platePath, galleryLights } from "../../web/stage/places.js";
-import { rawToWorldY, paintedFoot, paintedWater } from "../../web/stage/registration.js";
-import { canvasRenderer } from "../../web/engine/fallback.js";
-import { drawPlatePair } from "../../web/stage/registration-pair.js";
+import { decodePlate, platePath, galleryLights } from "../../web/app/scenery/plates/places.js";
+import { rawToWorldY, paintedFoot, paintedWater } from "../../web/app/scenery/plates/registration.js";
+import { canvasRenderer } from "../../web/app/game/compose/canvas-stage.js";
+import { drawPlatePair } from "../../web/app/scenery/plates/registration-pair.js";
 import { createGpuProof } from "./registration-gpu-probe.mjs";
 
 function canvas(width,height) {
@@ -77,7 +77,7 @@ function frontSurface() {
   const view={center:480,w:960,h:540,y:0}, state={water:0,time:0,locations:[]};
   const setting={index:0,plates:[deck,deck]};
   function wetPixels(crest) {
-    renderer.draw(view,state,new Float32Array(128).fill(crest),setting);
+    renderer.draw(view,{...state,surface:new Float32Array(128).fill(crest)},setting);
     read.drawImage(output,600,445,1,30,0,0,1,30);
     const samples=read.getImageData(0,0,1,30).data;
     return 445+Array.from({length:30},(_,i)=>samples[i*4]).findIndex(red=>red<190);

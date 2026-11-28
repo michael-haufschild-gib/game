@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { setLantern,origin } from "../../web/witness-lantern/rehearsal.mjs";
-import { freshJourney,Gestures,physicalWalk } from "../../web/play/gestures-fixture.mjs";
+import { setLantern,origin } from "../../web/app/circles/05-wrath/witness-lantern/rehearsal.mjs";
+import { freshJourney,Gestures,physicalWalk } from "../../web/app/game/testing/gestures-fixture.mjs";
 import { frame,mount } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
 

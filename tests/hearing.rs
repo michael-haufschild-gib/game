@@ -1,4 +1,4 @@
-use ninth_bell::hearing::{
+use ninth_bell::circles::wrath::side::hearing::{
     hearing_load_begin, hearing_load_end, hearing_load_value, hearing_person as feet,
     hearing_read as read, hearing_reset, hearing_saved, hearing_start, hearing_step as step,
     hearing_wake, hearing_water,

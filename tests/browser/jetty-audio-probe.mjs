@@ -1,9 +1,9 @@
-import { swingBell,bronze } from "../../web/stage/bronze.js";
-import { houseURL } from "../../web/paths.js";
+import { swingBell,bronze } from "../../web/app/game/compose/bronze.js";
+import { houseURL } from "../../web/app/boot/paths.js";
 import { dryLimbs } from "./jetty-figures-probe.mjs";
-import { contactGain } from "../../web/stage/dynamics.js";
-import { sing } from "../../web/jettyvoices/voice.js";
-import { ironAt } from "../../web/jettyvoices/bronze.js";
+import { contactGain } from "../../web/app/audio/dynamics.js";
+import { sing } from "../../web/app/circles/05-wrath/jettyvoices/voice.js";
+import { ironAt } from "../../web/app/circles/05-wrath/jettyvoices/bronze.js";
 import { resumeBell } from "./jetty-retirement-probe.mjs";
 import { fundamental } from "./jetty-pitch-probe.mjs";
 async function decode(a,clip){

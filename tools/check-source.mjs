@@ -2,8 +2,9 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
 import { WgslReflect } from "wgsl_reflect/wgsl_reflect.module.js";
 import { checkRust } from "./check-rust.mjs";
+import { referenceFindings } from "./check-references.mjs";
 
-const checked = new Set([".rs", ".wgsl", ".js", ".mjs", ".css", ".html", ".py"]);
+const checked = new Set([".rs", ".wgsl", ".js", ".mjs", ".css", ".html", ".py", ".md"]);
 const excluded = new Set(["node_modules", "target", "logs", ".git", ".serena"]);
 const packaged = new Set(["web/arrival.js","web/house.js","Play The Ninth Bell.html"]);
 
@@ -27,6 +28,8 @@ function inspect(path) {
   const source = readFileSync(path, "utf8");
   const lines = source.trimEnd().split(/\r?\n/u);
   const report = (line, detail) => output.push(`${path}:${line}: ${detail}`);
+  for (const [line, detail] of referenceFindings(path, source)) report(line, detail);
+  if (path.endsWith(".md")) return output;
   if (lines.length > 240) report(241, "Source files may span at most 240 lines.");
   if (path.endsWith(".rs")) {
     checkRust(source, (offset, detail) => report(source.slice(0, offset).split("\n").length, detail));

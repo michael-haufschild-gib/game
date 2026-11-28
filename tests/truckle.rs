@@ -1,5 +1,5 @@
-use ninth_bell::traverse::actor_reset;
-use ninth_bell::truckle::{
+use ninth_bell::physics::traverse::actor_reset;
+use ninth_bell::circles::violence::side::truckle::{
     truckle_floor, truckle_load_begin, truckle_load_end, truckle_load_value, truckle_read as f,
     truckle_reset, truckle_tick,
 };

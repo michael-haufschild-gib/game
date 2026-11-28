@@ -20,7 +20,7 @@ Start with the [guide to the game](docs/game-guide.md). It connects the story, e
 
 Install the Rust `wasm32-unknown-unknown` target and Node dependencies with `rustup target add wasm32-unknown-unknown` and `npm ci`. `make build` compiles the Rust simulation and packages the browser code. Use `make bundle` after a JavaScript-only change. Paintings, recordings, shader sources and the two production JavaScript files sit beside the Wasm in the static site.
 
-Use one focused validation process at a time. For example, `make test-rust TEST=greed` exercises all seven countinghouse machines. `make test-js FILES=web/play/ice-journey.test.mjs` exercises the last circle through guided character input. `node --max-old-space-size=512 tests/browser/run-stage.mjs stage` measures real WebGPU shadow and water pixels using an installed Chrome. `node --max-old-space-size=512 web/play/rehearsal.mjs` runs the uninterrupted campaign rehearsal. See [tooling](docs/tooling.md) and the [stage architecture](docs/design/technology.md).
+Use one focused validation process at a time. For example, `make test-rust TEST=greed` exercises all seven countinghouse machines. `make test-js FILES=web/app/game/testing/ice-journey.test.mjs` exercises the last circle through guided character input. `node --max-old-space-size=512 tests/browser/run-stage.mjs stage` measures real WebGPU shadow and water pixels using an installed Chrome. `node --max-old-space-size=512 web/app/game/testing/rehearsal.mjs` runs the uninterrupted campaign rehearsal. See [tooling](docs/tooling.md) and the [stage architecture](docs/design/technology.md).
 
 ## Story and first-play testing
 

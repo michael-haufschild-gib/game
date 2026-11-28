@@ -1,8 +1,8 @@
-use ninth_bell::gunwale::{
+use ninth_bell::circles::wrath::side::gunwale::{
     gunwale_load_begin, gunwale_load_end, gunwale_load_value, gunwale_read as f, gunwale_reset,
     gunwale_step,
 };
-use ninth_bell::traverse::actor_reset;
+use ninth_bell::physics::traverse::actor_reset;
 use ninth_bell::{cancel, count, drag_to, grab, inspect, meter, prop, release, reset, step, visit};
 
 fn key(k: u16) -> u32 {

@@ -1,9 +1,9 @@
-import { getDevice } from "../../web/engine/device.js";
-import { decodePlate,platePath } from "../../web/stage/places.js";
-import { loadPropPicture } from "../../web/stage/prop-picture.js";
-import { engraving } from "../../web/rigging/material.js";
-import { breadline } from "../../web/rigging/gluttony/breadline.js";
-import { skepAt } from "../../web/breadrace/skep.js";
+import { getDevice } from "../../web/app/engine/gpu/device.js";
+import { decodePlate,platePath } from "../../web/app/scenery/plates/places.js";
+import { loadPropPicture } from "../../web/app/scenery/plates/prop-picture.js";
+import { engraving } from "../../web/app/scenery/kit/material.js";
+import { breadline } from "../../web/app/circles/03-gluttony/apparatus/breadline.js";
+import { skepAt } from "../../web/app/circles/03-gluttony/breadrace/skep.js";
 import { count } from "./shades-probe.mjs";
 import { rig,sheet,waterState } from "./stage-probe.mjs";
 

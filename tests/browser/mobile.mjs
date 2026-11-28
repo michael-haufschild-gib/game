@@ -26,7 +26,7 @@ export async function worldPoint(page,x,y){
       const scale=box.width/live.width;
       return [box.left+(px-live.x)*scale,box.top+(py-live.y)*scale];
     }
-    const {viewport}=await import("./engine/viewport.js");
+    const {viewport}=await import("./app/engine/viewport.js");
     const saved=JSON.parse(localStorage.getItem("ninth-bell.journey"));
     const view=viewport(canvas,saved?.cameraX ?? 480,saved?.started);
     return [box.left+(px-view.x)*view.scale,box.top+(py-view.y)*view.scale];

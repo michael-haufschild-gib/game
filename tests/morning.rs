@@ -1,5 +1,5 @@
-use ninth_bell::morning::{morning_get, morning_restore, morning_step, morning_yard, morning_yard_restore};
-use ninth_bell::traverse::{actor_get, actor_go, actor_reset, actor_tick};
+use ninth_bell::circles::square::side::morning::{morning_get, morning_restore, morning_step, morning_yard, morning_yard_restore};
+use ninth_bell::physics::traverse::{actor_get, actor_go, actor_reset, actor_tick};
 use std::f32::consts::PI;
 
 const JOIN: f32 = 63. * 960.;

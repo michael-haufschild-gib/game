@@ -1,8 +1,8 @@
-import { recording } from "../../web/stage/mixer.js";
-import { contactGain } from "../../web/stage/dynamics.js";
-import { utterance } from "../../web/acoustics/bus.js";
-import { drawVellum } from "../../web/acoustics/acting.js";
-import { paths } from "../../web/acoustics/geometry.js";
+import { recording } from "../../web/app/audio/mixer.js";
+import { contactGain } from "../../web/app/audio/dynamics.js";
+import { utterance } from "../../web/app/circles/05-wrath/acoustics/bus.js";
+import { drawVellum } from "../../web/app/circles/05-wrath/acoustics/acting.js";
+import { paths } from "../../web/app/circles/05-wrath/acoustics/geometry.js";
 
 async function original(ctx,role){
   const response=await fetch(recording("acoustics/"+role));

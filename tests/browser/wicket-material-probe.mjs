@@ -1,7 +1,7 @@
-import { dressResident } from "../../web/company/resident-paper.js";
-import { sleevePieces } from "../../web/company/working-sleeves.js";
-import { caller,clerk } from "../../web/wicket/actors.js";
-import { boards } from "../../web/wicket/blocking.js";
+import { dressResident } from "../../web/app/cast/company/resident-paper.js";
+import { sleevePieces } from "../../web/app/cast/company/working-sleeves.js";
+import { caller,clerk } from "../../web/app/circles/08-fraud/wicket/actors.js";
+import { boards } from "../../web/app/circles/08-fraud/wicket/blocking.js";
 
 const zoom=2,left=96,top=336;
 function plate(){

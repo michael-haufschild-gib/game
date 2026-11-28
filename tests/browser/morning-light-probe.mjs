@@ -1,5 +1,5 @@
-import { collectWicks,finishWicks } from "../../web/engine/wicks.js";
-import { lightKerb } from "../../web/morning/footboard.js";
+import { collectWicks,finishWicks } from "../../web/app/engine/wicks.js";
+import { lightKerb } from "../../web/app/circles/10-square/morning/footboard.js";
 import { sheet } from "./stage-probe.mjs";
 
 function register(state,center){

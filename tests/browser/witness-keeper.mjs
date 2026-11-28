@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { setLantern,origin } from "../../web/witness-lantern/rehearsal.mjs";
-import { freshJourney,physicalWalk } from "../../web/play/gestures-fixture.mjs";
+import { setLantern,origin } from "../../web/app/circles/05-wrath/witness-lantern/rehearsal.mjs";
+import { freshJourney,physicalWalk } from "../../web/app/game/testing/gestures-fixture.mjs";
 import { frame,mount } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
 
@@ -79,7 +79,7 @@ export async function witnessKeeperPortrait(page,folder){
   const quay=await comparePreview(page);
   assert.ok(quay.thumb.x-desk.thumb.x>145 && desk.thumb.y-quay.thumb.y>10);
   await touch(page,quay.thumb.x,quay.thumb.y);
-  await page.waitForFunction(()=>document.querySelector("#line").textContent.includes("four fingers"));
+  await page.waitForFunction(()=>globalThis.document.querySelector("#line").textContent.includes("four fingers"));
   const look=await page.evaluate(stored);
   assert.equal(look.drama.scenes.find(s=>s.scene===34).choices.length,1);
   console.log("Ada's thumb at the clip and on the quay",desk.thumb,await songAndReturn(page,folder,look));

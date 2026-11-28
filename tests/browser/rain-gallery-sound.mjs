@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { hearTheCourt } from "../../web/rain-gallery/listening.mjs";
+import { hearTheCourt } from "../../web/app/circles/03-gluttony/rain-gallery/listening.mjs";
 import { mount } from "./checkpoint-stage.mjs";
 
 function traceGallery(){

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { enter } from "../../web/play/gestures-fixture.mjs";
-import { rawToWorldY } from "../../web/stage/registration.js";
+import { enter } from "../../web/app/game/testing/gestures-fixture.mjs";
+import { rawToWorldY } from "../../web/app/scenery/plates/registration.js";
 import { frame,mount } from "./checkpoint-stage.mjs";
 import { onStage,tracePaint } from "./ink-on-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
@@ -11,7 +11,7 @@ async function address(page,x,rawY,words,boot){
   const b=await page.locator("#projection").boundingBox();
   assert.ok(p[0]>b.x && p[1]>b.y && p[0]<b.x+b.width && p[1]<b.y+b.height);
   await page.touchscreen.tap(...p);
-  await page.waitForFunction(text=>document.querySelector("#line").textContent.includes(text),words,{timeout:18000});
+  await page.waitForFunction(text=>globalThis.document.querySelector("#line").textContent.includes(text),words,{timeout:18000});
   const state=await page.evaluate(()=>JSON.parse(localStorage.getItem("ninth-bell.journey")));
   assert.ok(Math.abs(state.actorWorldX-origin-boot)<3 && Math.abs(state.feetY-423)<1,
     "The reply must come after Mara takes her place on the dry floor");

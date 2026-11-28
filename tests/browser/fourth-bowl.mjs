@@ -1,11 +1,18 @@
 import assert from "node:assert/strict";
-import { enter,freshJourney } from "../../web/play/gestures-fixture.mjs";
+import { enter,freshJourney } from "../../web/app/game/testing/gestures-fixture.mjs";
 import { frame,mount } from "./checkpoint-stage.mjs";
 import { tracePaint,onStage } from "./ink-on-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
 import { shot } from "./shades.mjs";
 
 const photo=(j,extras={})=>shot(j,{breadrace:j.snapshot().breadrace,...extras});
+function ripen(play,level){
+  for(let i=0;i<360 && play.wasm.meter(43)<level;i++)play.tick(1/60);
+}
+function assertDinnerCrossed(r){
+  assert.ok(r.miller>560 && r.women>510 && r.examine>38 && r.density>7,JSON.stringify(r));
+  assert.ok(r.changesHands>32 && r.inBowl>4 && r.stayed===0 && r.stone===0,JSON.stringify(r));
+}
 function atBalance(g){
   g.dock(0,11);g.dock(1,12);g.dock(3,13);g.inspect(7);g.wait(2);
   g.move(5,620,392);g.dock(2,1);g.wait(2);
@@ -29,17 +36,16 @@ export async function rationPortrait(page,folder){
   g.inspect(8);g.inspect(10);g.wait(2);const sank=photo(g.play);
   atBalance(g);
   const served=await inspectWicket(page,g,folder);
-  for(let i=0;i<360 && served.wasm.meter(43)<.15;i++)served.tick(1/60);
+  ripen(served,.15);
   const offering=photo(served);
   assert.ok(offering.breadrace.stamped && offering.breadrace.captured>.66 && offering.breadrace.travel<.3);
-  for(let i=0;i<360 && served.wasm.meter(43)<1;i++)served.tick(1/60);
+  ripen(served,1);
   const end=photo(served);
   await mount(page,{...served.save(),browsing:true},15,413);
   await onStage(page,"the-fourth-bowl");await frame(page,folder,"livias-bread-in-the-fourth-bowl");
   const r=await page.evaluate(async shots=>(await import("../tests/browser/fourth-bowl-probe.mjs")).lookThroughWickets(shots),
-    [clear,{...clear,without:"people"},{...afloat,dt:.1,advance:18},{...sank,dt:.1,advance:18},
-      offering,end,photo(await freshJourney(served.save()))]);
-  assert.ok(r.miller>560 && r.women>510 && r.examine>38 && r.density>7,JSON.stringify(r));
-  assert.ok(r.changesHands>32 && r.inBowl>4 && r.stayed===0 && r.stone===0,JSON.stringify(r));
+    {waiting:clear,empty:{...clear,without:"people"},husk:{...afloat,dt:.1,advance:18},salt:{...sank,dt:.1,advance:18},
+      giving:offering,given:end,still:photo(await freshJourney(served.save()))});
+  assertDinnerCrossed(r);
   console.log("The miller follows the floating and sinking samples; one piece of Livia’s dinner crosses into Tecla’s fourth bowl",r);
 }

@@ -1,7 +1,7 @@
-import { recording } from "../../web/stage/mixer.js";
-import { contactGain,earlyReflections } from "../../web/stage/dynamics.js";
-import { tunedPickup,warmedNote } from "../../web/stage/resonator.js";
-import { playOutlet } from "../../web/acoustics/pipe-bus.js";
+import { recording } from "../../web/app/audio/mixer.js";
+import { contactGain,earlyReflections,resonance } from "../../web/app/audio/dynamics.js";
+import { tunedPickup,warmedNote } from "../../web/app/audio/resonator.js";
+import { playOutlet } from "../../web/app/audio/acoustics/pipe-bus.js";
 
 const rate=24000;
 async function takeOf(event){
@@ -12,8 +12,10 @@ async function takeOf(event){
 }
 function phoneOutput(a){
   const warmth=a.createBiquadFilter(),speaker=a.createBiquadFilter();
-  warmth.type="lowpass";warmth.frequency.value=3200;warmth.Q.value=.5;
-  speaker.type="highpass";speaker.frequency.value=180;speaker.Q.value=.65;
+  // The house's warmth filter, then a phone speaker's bass roll-off. Web Audio
+  // reads these Q values as decibels, so quality factors go through resonance().
+  warmth.type="lowpass";warmth.frequency.value=3200;warmth.Q.value=resonance(.5);
+  speaker.type="highpass";speaker.frequency.value=180;speaker.Q.value=resonance(.65);
   warmth.connect(speaker).connect(a.destination);
   const walls=earlyReflections(a,warmth);walls.room(1);
   return {dry:warmth,room:walls.send};

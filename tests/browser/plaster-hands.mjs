@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
-import { enter,physicalWalk } from "../../web/play/gestures-fixture.mjs";
-import { stagePoint } from "../../web/plaster-hands/registration.js";
-import { plasterGrip } from "../../web/plaster-hands/contact.js";
+import { enter,physicalWalk } from "../../web/app/game/testing/gestures-fixture.mjs";
+import { stagePoint } from "../../web/app/circles/07-violence/plaster-hands/registration.js";
+import { plasterGrip } from "../../web/app/circles/07-violence/plaster-hands/contact.js";
 import { frame,mount } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
 import { watchHands } from "./plaster-hands-stage-probe.mjs";

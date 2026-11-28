@@ -35,6 +35,7 @@ test("browser test guard requires a meaningful assertion within each case", () =
   assert.match(jsIssues('assert.deepEqual([2], [2]);')[0].message, /independent/u);
   assert.match(jsIssues('assert.equal(left, left);')[0].message, /independent/u);
   assert.deepEqual(jsIssues('assert.equal(door.open(), true);'), []);
+  assert.deepEqual(jsIssues('assert.ok(/open/u.test(door.state));'), []);
 });
 
 test("shader function line budget reports the affected file and function", (t) => {

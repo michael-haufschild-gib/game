@@ -1,5 +1,7 @@
-use ninth_bell::hearing::{hearing_read, hearing_reset, hearing_start, hearing_step};
-use ninth_bell::traverse::{
+use ninth_bell::circles::wrath::side::hearing::{
+    hearing_read, hearing_reset, hearing_start, hearing_step,
+};
+use ninth_bell::physics::traverse::{
     actor_get, actor_restore, actor_tick, body_restore_on, guide_get, guide_restore, guide_step,
     ride, sole_height,
 };

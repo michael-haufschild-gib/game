@@ -1,7 +1,7 @@
 import { assay,count } from "./shades-probe.mjs";
 import { sheet } from "./stage-probe.mjs";
-import { drawPuppet } from "../../web/company/puppet.js";
-import { dressResidents } from "../../web/company/resident-paper.js";
+import { drawPuppet } from "../../web/app/cast/company/puppet.js";
+import { dressResidents } from "../../web/app/cast/company/resident-paper.js";
 
 export function road(shots){
   return assay(21,shots,(still,turning,read,empty,old)=>({

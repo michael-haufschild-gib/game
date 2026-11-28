@@ -1,8 +1,8 @@
 import { assay,count } from "./shades-probe.mjs";
-import { gulfMouth } from "../../web/shades/gulf.js";
-import { queueWalk } from "../../web/shades/gulf-queue-walk.js";
-import { supportPair } from "../../web/shades/gulf-queue-family.js";
-import { drawProcession,familyOnBridge } from "../../web/shades/procession.js";
+import { gulfMouth } from "../../web/app/cast/shades/gulf.js";
+import { queueWalk } from "../../web/app/cast/shades/gulf-queue-walk.js";
+import { supportPair } from "../../web/app/cast/shades/gulf-queue-family.js";
+import { drawProcession,familyOnBridge } from "../../web/app/cast/shades/procession.js";
 
 function bracket([x,y],half,height){return [Math.floor(x-half),Math.floor(y-height),2*half,2*height];}
 function paperHands(mouth,age,opened){
@@ -35,15 +35,20 @@ function cropped(mouth){
   }
   return {inside,outside};
 }
+// The frames arrive in the order gulfQueuePortrait photographs them: the first
+// queue walking, waiting and emptied, then the named row released, walking on,
+// cleared and emptied.
+function compare(frames){
+  const [walking,wait,empty,release,walkingOn,cleared,clearedEmpty]=frames;
+  const mouth=gulfMouth({scene:0},0),actors=queueWalk({},mouth.picture,15),pair=actors.slice(6,8);
+  const joined=supportPair(pair,false),wrist=bracket(joined.wrist,2,2);
+  const boxes=[bracket(joined.a.head,3,3),bracket(joined.b.head,3,3),wrist,
+    ...pair.flatMap(p=>[p.near,p.far].map(f=>bracket([f.x,f.y-1],3,2)))];
+  const frame=bracket([joined.wrist[0],pair[0].y-11],17,15);
+  return {parts:boxes.map(box=>count(wait,empty,box,7)),joins:[paperHands(mouth,15,false),paperHands(mouth,4.1,true)],
+    mask:cropped(mouth),stopped:count(wait,walking,frame,9),
+    gone:count(cleared,clearedEmpty,frame,7),admitted:count(release,walkingOn,frame,9)};
+}
 export function queuePhoto(shots){
-  return assay(0,shots,(walking,wait,empty,release,walkingOn,cleared,clearedEmpty)=>{
-    const mouth=gulfMouth({scene:0},0),actors=queueWalk({},mouth.picture,15),pair=actors.slice(6,8);
-    const joined=supportPair(pair,false),wrist=bracket(joined.wrist,2,2);
-    const boxes=[bracket(joined.a.head,3,3),bracket(joined.b.head,3,3),wrist,
-      ...pair.flatMap(p=>[p.near,p.far].map(f=>bracket([f.x,f.y-1],3,2)))];
-    const frame=bracket([joined.wrist[0],pair[0].y-11],17,15);
-    return {parts:boxes.map(box=>count(wait,empty,box,7)),joins:[paperHands(mouth,15,false),paperHands(mouth,4.1,true)],
-      mask:cropped(mouth),stopped:count(wait,walking,frame,9),
-      gone:count(cleared,clearedEmpty,frame,7),admitted:count(release,walkingOn,frame,9)};
-  });
+  return assay(0,shots,(...frames)=>compare(frames));
 }

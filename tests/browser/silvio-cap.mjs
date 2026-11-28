@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
-import { enter,freshJourney } from "../../web/play/gestures-fixture.mjs";
-import { reconstructSignal } from "../../web/prompt/rehearsal.mjs";
-import { readyRack } from "../../web/rigging/fraud/rack-rehearsal.mjs";
+import { enter,freshJourney } from "../../web/app/game/testing/gestures-fixture.mjs";
+import { reconstructSignal } from "../../web/app/scenery/practicals/prompt/rehearsal.mjs";
+import { readyRack } from "../../web/app/circles/08-fraud/apparatus/rack-rehearsal.mjs";
 import { frame,mount,steadyCamera } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
 

@@ -1,7 +1,7 @@
-use ninth_bell::scene_count;
-use ninth_bell::traverse::{
+use ninth_bell::physics::traverse::{
     actor_get, actor_go, actor_reset, actor_stop, actor_tick, terrain, terrain_count,
 };
+use ninth_bell::scene_count;
 
 #[test]
 fn the_bread_wicket_requires_a_low_stroke_then_releases_a_runner_on_the_other_side() {

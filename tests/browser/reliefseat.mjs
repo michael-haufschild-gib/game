@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
-import { freshJourney } from "../../web/play/gestures-fixture.mjs";
-import { raiseRentWheel } from "../../web/reliefseat/fixture.mjs";
-import { atSeat,seeBoth,slide,supportSeat } from "../../web/reliefseat/rehearsal.mjs";
+import { freshJourney,by as atSeat,move as slide } from "../../web/app/game/testing/gestures-fixture.mjs";
+import { raiseRentWheel } from "../../web/app/circles/04-greed/reliefseat/fixture.mjs";
+import { seeBoth,supportSeat } from "../../web/app/circles/04-greed/reliefseat/rehearsal.mjs";
 import { frame,mount } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
 const base=24*960;

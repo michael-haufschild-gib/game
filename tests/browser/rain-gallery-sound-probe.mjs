@@ -1,6 +1,6 @@
-import { openRain } from "../../web/rain-gallery/audio.js";
-import { recording } from "../../web/stage/mixer.js";
-import { contactGain } from "../../web/stage/dynamics.js";
+import { openRain } from "../../web/app/circles/03-gluttony/rain-gallery/audio.js";
+import { recording } from "../../web/app/audio/mixer.js";
+import { contactGain } from "../../web/app/audio/dynamics.js";
 
 const hz=24000,seed=52403;
 

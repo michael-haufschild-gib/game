@@ -1,5 +1,5 @@
-import { decodePlate,platePath,sceneryLibrary } from "../../web/stage/places.js";
-import { withColdHearth } from "../../web/frost-kitchen/hearth.js";
+import { decodePlate,platePath,sceneryLibrary } from "../../web/app/scenery/plates/places.js";
+import { withColdHearth } from "../../web/app/circles/09-treachery/frost-kitchen/hearth.js";
 
 function sample(image) {
   const c=document.createElement("canvas");c.width=960;c.height=540;

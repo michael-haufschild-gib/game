@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { onLanding } from "../../web/wet-costume/shore-fixture.mjs";
+import { onLanding } from "../../web/app/cast/costume/wet-costume/shore-fixture.mjs";
 import { frame,mount,steadyCamera } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
 import { observeWardrobe } from "./wicket-first-paint-probe.mjs";

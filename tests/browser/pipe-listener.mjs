@@ -1,23 +1,37 @@
 import assert from "node:assert/strict";
-import { hearLift } from "../../web/acoustics/pipe-rehearsal.mjs";
+import { hearLift } from "../../web/app/audio/acoustics/pipe-rehearsal.mjs";
+import { lipResonance } from "../../web/app/audio/acoustics/pipe-bus.js";
 import { mount } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
 
 // Observe the production outlet graph. A sample scheduled by an ordinary
-// footstep or unspatialized contact cannot satisfy this check.
-function observeLips(){
+// footstep or unspatialized contact cannot satisfy this check. Web Audio reports
+// a lowpass Q in decibels, so the lip is recognised by its production resonance.
+// Scheduled gain, pan and cutoff only reach an AudioParam's value once the audio
+// thread renders them, so each lip is read, in start order, after it has played.
+function observeLips(lipQ){
   const graph=new WeakMap(),sources=globalThis.AudioBufferSourceNode.prototype;
   const node=globalThis.AudioNode.prototype,connect=node.connect,start=sources.start;
+  const playing=[];
+  // Every lip that starts is counted at once, even in a suspended (muted)
+  // context; its gain, pan and cutoff are read once it has played.
   globalThis.lipStarts=[];
+  globalThis.lipsStarted=0;
   node.connect=function(target,...rest){
     if(!graph.has(this))graph.set(this,target);
     return connect.call(this,target,...rest);
   };
+  function heard(){
+    while(playing.length && playing[0].audio.currentTime>=playing[0].at+.01)globalThis.lipStarts.push(playing.shift().read());
+    if(playing.length)globalThis.setTimeout(heard,4);
+  }
   sources.start=function(...args){
     const filter=graph.get(this),amp=graph.get(filter),panner=graph.get(amp);
     const actual=start.apply(this,args);
-    if(filter?.type==="lowpass" && Math.abs(filter.Q.value-.65)<.0001 && panner?.pan){
-      globalThis.lipStarts.push({pan:panner.pan.value,hz:filter.frequency.value,gain:amp.gain.value});
+    if(filter?.type==="lowpass" && Math.abs(filter.Q.value-lipQ)<.0001 && panner?.pan){
+      globalThis.lipsStarted++;
+      const read=()=>({pan:panner.pan.value,hz:filter.frequency.value,gain:amp.gain.value});
+      if(playing.push({audio:this.context,at:this.context.currentTime,read})===1)globalThis.setTimeout(heard,4);
     }
     return actual;
   };
@@ -30,17 +44,17 @@ async function silentRoll(page,trial,before){
     const s=JSON.parse(globalThis.localStorage.getItem("ninth-bell.journey"));
     return s.drama.chorus.cards.some(([site,reed])=>site===10 && reed===2);
   },undefined,{timeout:17000});
-  assert.equal(await page.evaluate(()=>globalThis.lipStarts.length),before);
+  assert.equal(await page.evaluate(()=>globalThis.lipsStarted),before,"no lip may start while the house is muted");
   const save=await page.evaluate(()=>JSON.parse(globalThis.localStorage.getItem("ninth-bell.journey")));
   await mount(page,{...save,browsing:true},10,143);
   await page.locator("#sound").tap();
   // A full one-second focus interval is longer than any arrival in this bore.
   await page.evaluate(()=>new Promise(resolve=>globalThis.setTimeout(resolve,1000)));
-  assert.equal(await page.evaluate(()=>globalThis.lipStarts.length),0);
+  assert.equal(await page.evaluate(()=>globalThis.lipsStarted),0,"restoring sound must not replay the muted arrival");
 }
 export async function pipeListenerPortrait(page){
   const trial=await hearLift();
-  await page.addInitScript(observeLips);
+  await page.addInitScript(observeLips,lipResonance);
   await mount(page,{...trial.save,browsing:true},10,123);
   const press=async()=>page.touchscreen.tap(...await worldPoint(page,10*960+trial.key.x,trial.key.y));
   await press();

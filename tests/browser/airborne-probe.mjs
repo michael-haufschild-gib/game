@@ -1,11 +1,11 @@
-import { Matter } from "../../web/airborne/matter.js";
-import { paintMatter } from "../../web/airborne/paint.js";
-import { canvasRenderer } from "../../web/engine/fallback.js";
-import { createProjection } from "../../web/engine/render.js";
-import { machineSave } from "../../web/play/checkpoint.js";
-import { createJourney } from "../../web/play/journey.js";
-import { decodePlate,platePath } from "../../web/stage/places.js";
-import { createStage } from "../../web/stage/scene.js";
+import { Matter } from "../../web/app/effects/airborne/matter.js";
+import { paintMatter } from "../../web/app/effects/airborne/paint.js";
+import { canvasRenderer } from "../../web/app/game/compose/canvas-stage.js";
+import { houseProjection } from "../../web/app/game/compose/projection.js";
+import { machineSave } from "../../web/app/game/journey/checkpoint.js";
+import { createJourney } from "../../web/app/game/journey/journey.js";
+import { decodePlate,platePath } from "../../web/app/scenery/plates/places.js";
+import { createStage } from "../../web/app/game/compose/scene.js";
 
 function sheet(w,h){
   const c=document.createElement("canvas");
@@ -72,7 +72,7 @@ async function exposure(stage,project,view,state,setting,pieces){
 async function software(stage,plate,state,setting,view,pieces){
   const canvas=sheet(624,924);
   const flat=canvasRenderer(canvas,plate,stage),fallback={...state,renderer:"Canvas 2D"};
-  const render=()=>{flat.draw(view,fallback,fallback.surface,setting);return frameImage(canvas);};
+  const render=()=>{flat.draw(view,fallback,setting);return frameImage(canvas);};
   stage.paint(fallback,view);
   const before=render();
   paintMatter(stage.plane.getContext("2d"),pieces,view.center-480);
@@ -93,7 +93,7 @@ export async function stageWeather(includeImage){
   const response=await fetch(new URL("../../web/game.wasm",import.meta.url));
   const {instance}=await WebAssembly.instantiate(await response.arrayBuffer());
   const w=instance.exports,stage=await createStage(w),initial=await decodePlate(platePath(11));
-  const project=await createProjection(document.createElement("div"),initial,stage);
+  const project=await houseProjection(document.createElement("div"),initial,stage);
   try{
     project.canvas.width=624;project.canvas.height=924;
     const output=[];

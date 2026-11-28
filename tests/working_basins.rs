@@ -1,4 +1,6 @@
-use ninth_bell::basins::{basin_cells, basin_height, basin_pulse, basin_reset, basin_step};
+use ninth_bell::physics::basins::{
+    basin_cells, basin_height, basin_pulse, basin_reset, basin_step,
+};
 
 fn profile(key: u32) -> Vec<f32> {
     (0..basin_cells()).map(|i| basin_height(key, i)).collect()

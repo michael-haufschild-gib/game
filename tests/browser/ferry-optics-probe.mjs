@@ -1,9 +1,9 @@
-import { bone,loadActor } from "../../web/company/mara-parts.js";
-import { performer,performerPlane } from "../../web/engine/performers.js";
-import { collectWicks,finishWicks } from "../../web/engine/wicks.js";
-import { lightsInView } from "../../web/lamplight/incident.js";
-import { engraving } from "../../web/rigging/material.js";
-import { testimony } from "../../web/rigging/wrath/testimony.js";
+import { bone,loadActor } from "../../web/app/cast/company/mara-parts.js";
+import { performer,performerPlane } from "../../web/app/engine/performers.js";
+import { collectWicks,finishWicks } from "../../web/app/engine/wicks.js";
+import { lightsInView } from "../../web/app/lighting/incident.js";
+import { engraving } from "../../web/app/scenery/kit/material.js";
+import { testimony } from "../../web/app/circles/05-wrath/apparatus/testimony.js";
 import { compare,receiverSites,redReadings } from "./ferry-receivers.mjs";
 import { sheet } from "./stage-probe.mjs";
 
@@ -44,7 +44,7 @@ async function snap(host,sample,practicals){
   const offsets=skinOffsets(host);
   const gpu=observe(host,await host.gpu.paint(r,view.center),offsets);
   gloves(host,r,false);
-  host.project.draw(view,r,field,{index:34,plates:[host.neutral,host.neutral]});
+  host.project.draw(view,{...r,surface:field},{index:34,plates:[host.neutral,host.neutral]});
   return {gpu,canvas:observe(host,host.target.getImageData(0,0,960,540).data,offsets)};
 }
 async function energies(host,r,withWick){

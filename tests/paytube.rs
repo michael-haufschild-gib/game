@@ -4,7 +4,7 @@ use actions::{
     held, launch, marks, offer, part, record, reopen, resend, returned_knocks, room, see, seed,
     slide, wait,
 };
-use ninth_bell::paytube::{paytube_get as f, paytube_reset, paytube_step};
+use ninth_bell::circles::greed::side::paytube::{paytube_get as f, paytube_reset, paytube_step};
 use ninth_bell::{cancel, drag_to, prop, release};
 #[test]
 fn one_private_coin_moves_two_witnesses_while_tin_returns_to_the_reject_pocket() {

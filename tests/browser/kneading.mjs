@@ -1,12 +1,14 @@
 import assert from "node:assert/strict";
-import { enter,freshJourney } from "../../web/play/gestures-fixture.mjs";
-import { atBench,move } from "../../web/supper/rehearsal.mjs";
+import { enter,freshJourney,move } from "../../web/app/game/testing/gestures-fixture.mjs";
+import { atBench } from "../../web/app/arcs/supper/rehearsal.mjs";
 import { frame,mount } from "./checkpoint-stage.mjs";
 import { lift,listenAtBoard,moveFinger,saved,until } from "./kneading-touch.mjs";
 
+const spoken=(page,words)=>page.waitForFunction(text=>globalThis.document.querySelector("#line").textContent.includes(text),words);
+
 async function checkPhotographs(page){
   const measures=await page.evaluate(async()=>{
-    const {loadKneading}=await import("./supper/kneading-stock.js");
+    const {loadKneading}=await import("./app/arcs/supper/kneading-stock.js");
     const pieces=await loadKneading();
     return pieces.map(im=>im?[im.naturalWidth,im.naturalHeight]:null);
   });
@@ -16,7 +18,7 @@ async function checkPhotographs(page){
 async function trace(page,client,folder){
   await moveFinger(page,client,"touchStart",158);
   await until(page,()=>globalThis.kneadingAt()?.held,null,"The outer wooden handle was not grasped");
-  await page.waitForFunction(()=>/crease under Mara/.test(globalThis.document.querySelector("#line").textContent));
+  await spoken(page,"crease under Mara");
   await frame(page,folder,"breadline-held-pin-in-the-crust");
   await moveFinger(page,client,"touchMove",200);
   const thumb=await until(page,()=>globalThis.kneadingAt().x>198,null,"The shorter working span should leave a thumb fold");
@@ -30,7 +32,7 @@ async function trace(page,client,folder){
   assert.ok(returned.left<.01 && returned.right>.91 && returned.shape===2 && returned.commit===0);
   await lift(client);
   const packed=await until(page,()=>globalThis.kneadingAt().result===5,null,"The apron must take the long fold");
-  await page.waitForFunction(()=>/curved print/.test(globalThis.document.querySelector("#line").textContent));
+  await spoken(page,"curved print");
   await frame(page,folder,"breadline-curved-print-one-bundle");
   return {thumb,long,returned,packed};
 }

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
-import { enter,freshJourney } from "../../web/play/gestures-fixture.mjs";
-import { handhold } from "../../web/play/handholds.js";
-import { propName } from "../../web/play/machine.js";
+import { enter,freshJourney } from "../../web/app/game/testing/gestures-fixture.mjs";
+import { handhold } from "../../web/app/game/input/handholds.js";
+import { propName } from "../../web/app/game/journey/machine.js";
 import { mount,steadyCamera } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
 

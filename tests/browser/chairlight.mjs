@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { firstSeat,fixture } from "../../web/chairlight/rehearsal.mjs";
+import { firstSeat } from "../../web/app/circles/06-heresy/chairlight/rehearsal.mjs";
+import { anyId as fixture } from "../../web/app/game/testing/gestures-fixture.mjs";
 import { frame,mount } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
 const base=38*960;

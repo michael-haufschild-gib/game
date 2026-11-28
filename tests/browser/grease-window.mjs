@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { enter,physicalWalk } from "../../web/play/gestures-fixture.mjs";
+import { enter,physicalWalk } from "../../web/app/game/testing/gestures-fixture.mjs";
 import { frame,mount } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
 
@@ -54,6 +54,8 @@ export async function greaseWindowPortrait(page,folder){
   assert.ok(raked.rightCut>7 && raked.leftCut<1,"the side flame picks out the working miller's cut on a single half "+JSON.stringify(raked));
   await frame(page,folder,"the-millers-two-close-cuts-and-one-apart");
   await touch(page,655,374);await placed(page,5,1);
-  assert.match(await page.locator("#line").textContent,/second meal/iu);
+  const line=page.locator("#line");
+  await line.filter({hasText:/second meal/iu}).waitFor({timeout:18000});
+  assert.match(await line.textContent(),/second meal/iu);
   return {closed,falsePair,joined,raked};
 }

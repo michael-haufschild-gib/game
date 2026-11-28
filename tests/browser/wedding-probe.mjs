@@ -1,8 +1,8 @@
-import { holdingSheet } from "../../web/windwalk/bice.js";
-import { weddingHorns } from "../../web/rigging/lust/wedding-horns.js";
-import { bridalWindow } from "../../web/shades/bridal-window.js";
-import { loadShade } from "../../web/shades/paper.js";
-import { loadPropPicture } from "../../web/stage/prop-picture.js";
+import { holdingSheet } from "../../web/app/circles/02-lust/windwalk/bice.js";
+import { weddingHorns } from "../../web/app/circles/02-lust/apparatus/wedding-horns.js";
+import { bridalWindow } from "../../web/app/cast/shades/bridal-window.js";
+import { loadShade } from "../../web/app/cast/shades/paper.js";
+import { loadPropPicture } from "../../web/app/scenery/plates/prop-picture.js";
 
 function image(room){
   const sheet=document.createElement("canvas");sheet.width=960;sheet.height=540;

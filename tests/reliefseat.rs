@@ -1,7 +1,7 @@
 #[path = "reliefseat/actions.rs"]
 mod actions;
 use actions::*;
-use ninth_bell::reliefseat::{seat_get as f, seat_reset};
+use ninth_bell::circles::greed::side::reliefseat::{seat_get as f, seat_reset};
 use ninth_bell::{cancel, drag_to, prop};
 #[test]
 fn the_paid_charge_is_good_even_as_the_only_seat_disappears_from_the_public_desk() {

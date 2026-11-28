@@ -1,5 +1,5 @@
-import { paintAssayer } from "../../web/assayer/paint.js";
-import { dresser } from "../../web/assayer/actor.js";
+import { paintAssayer } from "../../web/app/circles/04-greed/assayer/paint.js";
+import { dresser } from "../../web/app/circles/04-greed/assayer/actor.js";
 
 function delta(a,b,x,y,w,h){
   let moved=0;

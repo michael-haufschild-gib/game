@@ -28,7 +28,7 @@ export async function watchBalance(page){
       return {props,drawer:w.meter(12),honest:w.meter(13),equal:w.meter(14),tare:w.meter(15),settled:w.meter(16),
         zero:w.meter(8),read:w.meter(3),x:w.actor_get(0)-21*960,feet:w.actor_get(1),
         ...progress(),
-        line:document.querySelector("#line")?.textContent,camera:globalThis.paintedCamera};
+        line:globalThis.document.querySelector("#line")?.textContent,camera:globalThis.paintedCamera};
     };
   });
 }

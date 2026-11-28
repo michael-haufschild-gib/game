@@ -1,8 +1,8 @@
-import { loadPropPicture } from "../../web/stage/prop-picture.js";
-import { engraving } from "../../web/rigging/material.js";
-import { hangingShadows } from "../../web/plaster-hands/muslin.js";
-import { stagePoint } from "../../web/plaster-hands/registration.js";
-import { castStock } from "../../web/plaster-hands/stock.js";
+import { loadPropPicture } from "../../web/app/scenery/plates/prop-picture.js";
+import { engraving } from "../../web/app/scenery/kit/material.js";
+import { hangingShadows } from "../../web/app/circles/07-violence/plaster-hands/muslin.js";
+import { stagePoint } from "../../web/app/circles/07-violence/plaster-hands/registration.js";
+import { castStock } from "../../web/app/circles/07-violence/plaster-hands/stock.js";
 
 const left=414,top=242,scale=2;
 function projected(light,[x,y]){

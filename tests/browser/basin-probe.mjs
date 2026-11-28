@@ -1,8 +1,8 @@
-import { createStage } from "../../web/stage/scene.js";
-import { decodePlate,platePath } from "../../web/stage/places.js";
-import { createProjection } from "../../web/engine/render.js";
-import { createJourney } from "../../web/play/journey.js";
-import { machineSave } from "../../web/play/checkpoint.js";
+import { createStage } from "../../web/app/game/compose/scene.js";
+import { decodePlate,platePath } from "../../web/app/scenery/plates/places.js";
+import { houseProjection } from "../../web/app/game/compose/projection.js";
+import { createJourney } from "../../web/app/game/journey/journey.js";
+import { machineSave } from "../../web/app/game/journey/checkpoint.js";
 
 const scene=22,origin=scene*960,center=origin+500;
 const view={x:center-187.5,y:423-844*375/390*.78,center,w:375,h:844*375/390,scale:390/375};
@@ -40,7 +40,7 @@ export async function checkBasinPixels(){
   const response=await fetch(new URL("../../web/game.wasm",import.meta.url));
   const {instance}=await WebAssembly.instantiate(await response.arrayBuffer());
   const w=instance.exports,stage=await createStage(w),plate=await decodePlate(platePath(scene));
-  const holder=document.createElement("div"),renderer=await createProjection(holder,plate,stage);
+  const holder=document.createElement("div"),renderer=await houseProjection(holder,plate,stage);
   try{
     renderer.canvas.width=390;renderer.canvas.height=844;
     const state=wetFrame(w),still={...flat(state),locations:state.locations.map(flat)};

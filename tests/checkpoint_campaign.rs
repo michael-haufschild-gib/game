@@ -1,22 +1,32 @@
 //! Exercise the shipped checkpoint ABI with live operator input in every
 //! room. A damaged room must never replace the one already on the stage.
 use ninth_bell::{
-    count, drag_to, grab, inspect, load_begin, load_commit, load_value, meter, prop, release,
-    reset, save, save_len, scene_count, step, visit,
+    count, drag_to, grab, inspect, load_begin, load_begin_width, load_commit, load_value,
+    meter, prop, release, reset, save, save_len, scene_count, step, visit,
 };
 
 fn capture() -> Vec<f32> {
     (0..save_len()).map(|i| save(i)).collect()
 }
 
-fn load_into(scene: u32, fields: &[f32]) -> u32 {
-    assert_eq!(load_begin(scene), 1);
+fn fill(fields: &[f32]) -> u32 {
     for (index, value) in fields.iter().enumerate() {
         if load_value(index as u32, *value) == 0 {
             return 0;
         }
     }
     load_commit()
+}
+
+fn load_into(scene: u32, fields: &[f32]) -> u32 {
+    assert_eq!(load_begin(scene), 1);
+    fill(fields)
+}
+
+/// A record written by an earlier edition declares its own, shorter width.
+fn load_earlier_edition(scene: u32, fields: &[f32]) -> u32 {
+    assert_eq!(load_begin_width(scene, fields.len() as u32), 1);
+    fill(fields)
 }
 
 fn assert_restored_after_load(scene: u32, handle: u32) {
@@ -128,7 +138,8 @@ fn a_draught_vane_held_at_the_instant_the_kerchief_lands_cannot_undo_its_saved_r
     assert_restored_after_load(7, 0);
     inspect(2);
     assert_eq!(meter(3), 1.);
-    assert_eq!(load_into(7, &[585., 359., 4., 0., 247., 0.]), 1);
+    // The six-field flight record of the first edition, after the landing.
+    assert_eq!(load_earlier_edition(7, &[585., 359., 4., 0., 247., 0.]), 1);
     assert_eq!(prop(2, 6), 1.);
     inspect(2);
     assert_eq!(meter(3), 1.);

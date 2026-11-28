@@ -1,6 +1,6 @@
 use ninth_bell::{
     cancel, deposition_restore, deposition_value, drag_to, grab, inspect, load_begin, load_commit,
-    load_value, meter, prop, release, save, save_len, step, traverse::actor_reset, visit,
+    load_value, meter, physics::traverse::actor_reset, prop, release, save, save_len, step, visit,
 };
 const DATUM: f32 = 368.7;
 fn walk_into(scene: u32) {

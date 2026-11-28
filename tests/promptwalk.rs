@@ -1,4 +1,4 @@
-use ninth_bell::promptwalk::{
+use ninth_bell::circles::lust::side::promptwalk::{
     promptwalk_load_begin, promptwalk_load_end, promptwalk_load_value, promptwalk_mark as mark,
     promptwalk_read as read, promptwalk_reset, promptwalk_saved,
 };

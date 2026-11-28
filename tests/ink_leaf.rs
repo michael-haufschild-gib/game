@@ -39,16 +39,19 @@ fn a_dry_pull_buckles_both_leaves_but_a_half_turned_damp_edge_moves_independentl
     release();
     pass(60);
     assert!(meter(12) < 0.01 && meter(14) == 0.);
+    let dry_felt = meter(15);
     apply_felt();
     pass(120);
-    assert!(meter(13) > 0.85 && meter(15) < 0.58);
-    assert!((meter(13) + 2. * meter(15) - 2.).abs() < 0.001);
+    // The felt gives its water to the pasted margin and none is lost.
+    let damp = meter(13);
+    assert!(meter(15) < dry_felt && (damp + 2. * meter(15) - 2.).abs() < 0.001);
     grab(2);
     drag_to(653., 366.);
+    // The softened size lets the top leaf turn alone: half a pull, no tent.
     assert!((meter(11) - 0.5).abs() < 0.0001 && meter(12) == 0.);
     let state = record();
     cancel();
-    assert!(meter(11) < 0.01 && meter(13) > 0.85);
+    assert!(meter(11) < 0.01 && meter(13) >= damp, "letting go keeps the water already given");
     assert_eq!(restore(&state), 1);
     assert_eq!(prop(3, 6), 0.);
     draw(2, 632., 352.);

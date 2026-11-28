@@ -1,12 +1,22 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { createJourney } from "../web/play/journey.js";
-import { machineSave } from "../web/play/checkpoint.js";
+import { createJourney } from "../web/app/game/journey/journey.js";
+import { machineSave } from "../web/app/game/journey/checkpoint.js";
 
 const compiled = await WebAssembly.compile(await readFile(new URL("../web/game.wasm", import.meta.url)));
 const native = async () => (await WebAssembly.instantiate(compiled)).exports;
 const quiet = () => {};
+// The native machines advance in fixed 1/120 s steps (TICK in src/core/station.rs).
+const TICK = 1 / 120;
+
+// A saved room also carries the unfinished part of its fixed step, so it
+// resumes on the same tick. The witnessed machine record must be unchanged.
+function savedRoom(journey, scene) {
+  const { phase, ...record } = journey.save().locations.find((s) => s.scene === scene);
+  assert.ok(phase >= 0 && phase < TICK, "room " + scene + " saved an impossible step phase " + phase);
+  return record;
+}
 
 function bellRecords(wasm) {
   wasm.reset(0);
@@ -29,7 +39,7 @@ test("a duplicate partial cannot erase a witnessed register while leaving the cr
     journey.rooms.select(0);
     assert.equal(wasm.meter(3), 1);
     assert.equal(wasm.prop(0, 6), 0);
-    assert.deepEqual(journey.save().locations.find((s) => s.scene === 0), complete);
+    assert.deepEqual(savedRoom(journey, 0), complete);
   }
 });
 
@@ -44,7 +54,8 @@ test("a broken actor coordinate or a bad neighbouring record preserves every int
   assert.equal(journey.frontier(), 1);
   assert.equal(journey.scene, 1);
   assert.ok(Math.abs(journey.trail.camera - journey.trail.x) <= 480);
-  assert.deepEqual(journey.save().locations[0], complete);
+  assert.equal(journey.save().locations[0].scene, 0);
+  assert.deepEqual(savedRoom(journey, 0), complete);
 });
 
 test("a malformed legacy cutoff cannot unlock the square from an untouched first room", async () => {

@@ -1,6 +1,5 @@
-import { lightsInView } from "../../web/lamplight/incident.js";
-import { worldOrigin } from "../../web/engine/relief.js";
-import { backlight } from "../../web/lamplight/canvas.js";
+import { lightsInView } from "../../web/app/lighting/incident.js";
+import { backlight } from "../../web/app/lighting/canvas.js";
 import { sheet } from "./stage-probe.mjs";
 
 function red(ink,x,y){
@@ -20,8 +19,8 @@ export async function lockBeam(stage,field,wall){
   const origin=32*960,center=origin+480;
   const room={scene:32,origin,water:0,surfaceField:field,reducedMotion:true};
   const source=lightsInView(room,origin)[0];
-  const bare=await stage.paint(room,center,ink=>ink[worldOrigin+1]=0);
-  const beam=await stage.paint(room,center,ink=>ink[worldOrigin+1]=1);
+  const bare=await stage.paint(room,center,(ink,block)=>ink[block.offset("origin")+1]=0);
+  const beam=await stage.paint(room,center,(ink,block)=>ink[block.offset("origin")+1]=1);
   const paper=sheet({willReadFrequently:true}),c=paper.getContext("2d");
   c.drawImage(wall,0,0);
   const before=c.getImageData(0,0,960,540).data;

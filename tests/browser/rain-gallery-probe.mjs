@@ -1,11 +1,11 @@
-import { RainCourt } from "../../web/rain-gallery/attendance.js";
-import { underSecondHelping } from "../../web/rain-gallery/weather.js";
-import { bankAt,rainWindows } from "../../web/rain-gallery/survey.js";
-import { loadShade } from "../../web/shades/paper.js";
-import { decodePlate,platePath } from "../../web/stage/places.js";
-import { getDevice } from "../../web/engine/device.js";
-import { canvasRenderer } from "../../web/engine/fallback.js";
-import { recessedScenery } from "../../web/upstage/recess.js";
+import { RainCourt } from "../../web/app/circles/03-gluttony/rain-gallery/attendance.js";
+import { underSecondHelping } from "../../web/app/circles/03-gluttony/rain-gallery/weather.js";
+import { bankAt,rainWindows } from "../../web/app/circles/03-gluttony/rain-gallery/survey.js";
+import { loadShade } from "../../web/app/cast/shades/paper.js";
+import { decodePlate,platePath } from "../../web/app/scenery/plates/places.js";
+import { getDevice } from "../../web/app/engine/gpu/device.js";
+import { canvasRenderer } from "../../web/app/game/compose/canvas-stage.js";
+import { recessedScenery } from "../../web/app/scenery/upstage/recess.js";
 import { difference,rig,sheet,waterState } from "./stage-probe.mjs";
 
 const origin=14*960,center=origin+480,view={w:960,h:540,center,y:0};
@@ -14,6 +14,13 @@ const elevations=[
   [339,111],[452,105],[559,106],[651,106],[399,118],[507,118],[609,118],
 ];
 function pixels(canvas){return canvas.getContext("2d").getImageData(0,0,960,540).data;}
+// The recess canvas feeds a GPU texture, so the probe reads it back through
+// its own CPU-side copy instead of making the scenery canvas readable.
+function scenery(image,readback){
+  const c=readback.getContext("2d");
+  c.clearRect(0,0,960,540);c.drawImage(image,0,0);
+  return pixels(readback);
+}
 function changes(a,b,x,y,radius){
   let count=0;
   for(let j=Math.floor(y-radius);j<=Math.ceil(y+radius);j++){
@@ -73,7 +80,7 @@ async function projections(w,state,wall,recess){
   try{
     const gpu=await recordReach(w,()=>stage.paint(state,center));
     const canvasWater=await recordReach(w,()=>{
-      fallback.draw(view,state,state.surface,setup);return pixels(canvas);
+      fallback.draw(view,state,setup);return pixels(canvas);
     });
     return [gpu,canvasWater];
   }finally{fallback.close();stage.close();dev.destroy();}
@@ -85,8 +92,9 @@ export async function surveyedRain(){
   }
   const {w,field}=await waterState();
   const room={scene:14,origin,props:[{}],complete:false,passed:false,gate:0};
-  const recess=recessedScenery();recess.paint({locations:[room]},view);
-  const p=pixels(recess.image),open=elevations.map(([x,y])=>p[(960*y+x)*4+3]);
+  const recess=recessedScenery(),readback=sheet({willReadFrequently:true});
+  recess.paint({locations:[room]},view);
+  const p=scenery(recess.image,readback),open=elevations.map(([x,y])=>p[(960*y+x)*4+3]);
   const people=inspectPeople(w,room),wall=await decodePlate(platePath(14));
   w.surface_follow(center);w.river_follow(center);
   const count=w.surface_count(),memory=w.memory.buffer;
@@ -96,7 +104,7 @@ export async function surveyedRain(){
   const water=await projections(w,state,wall,recess),shift=93;
   const [x]=bankAt(origin+shift,room),[before]=room.rainBank;
   recess.paint(state,{...view,center:center+shift});
-  const slide=pixels(recess.image);
+  const slide=scenery(recess.image,readback);
   const window=slide[(960*105+452-shift)*4+3],pier=slide[(960*118+399-shift)*4+3];
   return {open,people,water,travel:x-before,window,pier};
 }

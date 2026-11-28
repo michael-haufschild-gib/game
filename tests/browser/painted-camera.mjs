@@ -1,4 +1,7 @@
-import { worldOrigin } from "../../web/engine/relief.js";
+import { worldBlock } from "../../web/app/engine/stage/world.js";
+
+// Core fields lead the World block, so the camera's offset does not depend on effects.
+const worldOrigin = worldBlock([]).offset("origin");
 
 // Touch the world geometry at the camera submitted to the screen. A saved
 // checkpoint can be two seconds behind a smooth follow pan on the first walk.

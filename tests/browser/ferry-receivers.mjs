@@ -1,4 +1,4 @@
-import { bearing,wick } from "../../web/witness-lantern/fit.js";
+import { bearing,wick } from "../../web/app/circles/05-wrath/witness-lantern/fit.js";
 
 const [lx,ly]=wick;
 const at=(x,slope)=>ly+(x-lx)*slope;

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { enter,freshJourney } from "../../web/play/gestures-fixture.mjs";
-import { bothMarks,move,walk,wet } from "../../web/backcourt/rehearsal.mjs";
+import { enter,freshJourney,move,by as walk } from "../../web/app/game/testing/gestures-fixture.mjs";
+import { bothMarks,wet } from "../../web/app/circles/08-fraud/backcourt/rehearsal.mjs";
 import { frame,mount,steadyCamera } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
 import { visibleCounterproof } from "./counterproof-photometry.mjs";

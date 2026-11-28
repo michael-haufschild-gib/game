@@ -1,4 +1,4 @@
-use ninth_bell::traverse::{actor_get, actor_reset, guide_get, guide_reset, guide_step};
+use ninth_bell::physics::traverse::{actor_get, actor_reset, guide_get, guide_reset, guide_step};
 
 #[test]
 fn silvio_has_to_jump_the_same_broken_stage_and_cannot_tow_mara_after_him() {
@@ -34,7 +34,7 @@ fn the_prompter_stops_at_a_closed_fire_door_before_reaching_his_rendezvous() {
 
 #[test]
 fn the_guide_and_mara_can_jump_from_the_catch_floor_to_each_wind_arch_lip() {
-    use ninth_bell::traverse::{actor_go, actor_restore, actor_tick};
+    use ninth_bell::physics::traverse::{actor_go, actor_restore, actor_tick};
     let room = 8.0 * 960.0;
     for (start, finish) in [(209.0, 245.0), (157.0, 126.0)] {
         actor_restore(room + start, 470.0, room + 800.0);

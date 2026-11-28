@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { enter,freshJourney,physicalWalk } from "../../web/play/gestures-fixture.mjs";
-import { warmKeeper } from "../../web/daylight/rehearsal.mjs";
+import { enter,freshJourney,physicalWalk } from "../../web/app/game/testing/gestures-fixture.mjs";
+import { warmKeeper } from "../../web/app/circles/09-treachery/daylight/rehearsal.mjs";
 import { frame,mount,steadyCamera } from "./checkpoint-stage.mjs";
 import { retainDevice } from "./recovery.mjs";
 import { worldPoint } from "./mobile.mjs";
@@ -24,7 +24,7 @@ async function photograph(page,box) {
 async function recover(page) {
   await page.evaluate(()=>globalThis.loseTheatreDevice());
   await page.waitForFunction(()=>globalThis.document.querySelector("#projection").dataset.renderer==="Canvas 2D");
-  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  await page.evaluate(()=>new Promise(resolve=>globalThis.requestAnimationFrame(()=>globalThis.requestAnimationFrame(resolve))));
 }
 async function cards(page,checkpoint,name,folder) {
   await mount(page,checkpoint,56,200);

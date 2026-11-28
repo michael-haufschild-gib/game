@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { ask,blindEast,blindWest,highDesk,waitFor } from "../../web/acoustics/rehearsal.mjs";
+import { ask,blindEast,blindWest,highDesk,waitFor } from "../../web/app/circles/05-wrath/acoustics/rehearsal.mjs";
 import { mount,frame } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
 

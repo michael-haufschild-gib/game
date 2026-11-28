@@ -1,7 +1,7 @@
-import { paintFeast } from "../../web/rigging/gluttony/feast-ink.js";
-import { loadPropPicture } from "../../web/stage/prop-picture.js";
-import { engraving } from "../../web/rigging/material.js";
-import { cutHem } from "../../web/rigging/gluttony/linen-mesh.js";
+import { paintFeast } from "../../web/app/circles/03-gluttony/apparatus/feast-ink.js";
+import { loadPropPicture } from "../../web/app/scenery/plates/prop-picture.js";
+import { engraving } from "../../web/app/scenery/kit/material.js";
+import { cutHem } from "../../web/app/circles/03-gluttony/apparatus/linen-mesh.js";
 import { sheet } from "./stage-probe.mjs";
 
 function changes(a,b,rect,dark=false){

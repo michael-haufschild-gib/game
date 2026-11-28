@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { frame,mount,steadyCamera } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
-import { freshJourney } from "../../web/play/gestures-fixture.mjs";
-import { paidRail,returnToLanding } from "../../web/paytube/fixture.mjs";
-import { by,dock,witness } from "../../web/paytube/rehearsal.mjs";
+import { freshJourney,by,dock } from "../../web/app/game/testing/gestures-fixture.mjs";
+import { paidRail,returnToLanding } from "../../web/app/circles/04-greed/paytube/fixture.mjs";
+import { witness } from "../../web/app/circles/04-greed/paytube/rehearsal.mjs";
 
 const fromStorage=()=>JSON.parse(globalThis.localStorage.getItem("ninth-bell.journey"));
 async function tap(page,scene,x,y){

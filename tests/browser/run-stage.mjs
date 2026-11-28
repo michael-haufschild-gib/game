@@ -96,6 +96,7 @@ const checks={
   peepshow:async page=>(await import("./peepshow.mjs")).peepshowPortrait(page,process.env.NINTH_BELL_EVIDENCE),
   reliefseat:async page=>(await import("./reliefseat.mjs")).reliefSeatPortrait(page,process.env.NINTH_BELL_EVIDENCE),
   density:async page=>(await import("./cutout-density.mjs")).cutoutDensityPortrait(page,process.env.NINTH_BELL_EVIDENCE),
+  backdepth:async page=>(await import("./depth-haze.mjs")).backclothDepth(page,process.env.NINTH_BELL_EVIDENCE),
   scullery:page=>sculleryPortrait(page,process.env.NINTH_BELL_EVIDENCE),
   recording:page=>recordingWalksPortrait(page,process.env.NINTH_BELL_EVIDENCE),
   landscape:landscapeCaptions,undercroft:page=>understudyPortrait(page,process.env.NINTH_BELL_EVIDENCE),

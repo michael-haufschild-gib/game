@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { at,origin,seated } from "../../web/paperorchestra/fixture.mjs";
-import { freshJourney } from "../../web/play/gestures-fixture.mjs";
+import { at,origin,seated } from "../../web/app/circles/01-limbo/paperorchestra/fixture.mjs";
+import { freshJourney } from "../../web/app/game/testing/gestures-fixture.mjs";
 import { frame,mount,steadyCamera } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
 

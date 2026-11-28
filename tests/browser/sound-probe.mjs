@@ -1,6 +1,6 @@
-import { contactGain } from "../../web/stage/dynamics.js";
-import { recording } from "../../web/stage/mixer.js";
-import { tunedPickup } from "../../web/stage/resonator.js";
+import { contactGain } from "../../web/app/audio/dynamics.js";
+import { recording } from "../../web/app/audio/mixer.js";
+import { tunedPickup } from "../../web/app/audio/resonator.js";
 
 function measures(samples,hz,rate) {
   const start=Math.floor(rate*.21),end=Math.min(samples.length,start+Math.ceil(rate*.22));

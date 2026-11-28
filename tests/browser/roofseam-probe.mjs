@@ -1,6 +1,6 @@
-import { drawRoofSeam } from "../../web/roofseam/paint.js";
-import { collectWicks,finishWicks } from "../../web/engine/wicks.js";
-import { houseURL } from "../../web/paths.js";
+import { drawRoofSeam } from "../../web/app/circles/02-lust/roofseam/paint.js";
+import { collectWicks,finishWicks } from "../../web/app/engine/wicks.js";
+import { houseURL } from "../../web/app/boot/paths.js";
 import { printedRoofCompany } from "./roof-company-probe.mjs";
 const edge=14*960;
 function project(s,floors){

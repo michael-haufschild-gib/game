@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { firstScore } from "../../web/promptwalk/drum-rehearsal.mjs";
-import { freshJourney } from "../../web/play/gestures-fixture.mjs";
+import { firstScore } from "../../web/app/circles/02-lust/promptwalk/drum-rehearsal.mjs";
+import { freshJourney } from "../../web/app/game/testing/gestures-fixture.mjs";
 import { frame,mount } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
 import { recorderProblem,watchRecorder } from "./afterbell-touch-probe.mjs";

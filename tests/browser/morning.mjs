@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { enter,physicalWalk } from "../../web/play/gestures-fixture.mjs";
-import { sendRoll } from "../../web/morning/press-fixture.mjs";
+import { enter,physicalWalk } from "../../web/app/game/testing/gestures-fixture.mjs";
+import { sendRoll } from "../../web/app/circles/10-square/morning/press-fixture.mjs";
 import { frame,mount,steadyCamera } from "./checkpoint-stage.mjs";
 import { tracePaint,onStage } from "./ink-on-stage.mjs";
 import { worldPoint } from "./mobile.mjs";

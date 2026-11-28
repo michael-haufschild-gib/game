@@ -1,11 +1,11 @@
-import { getDevice } from "../../web/engine/device.js";
-import { lightsInView } from "../../web/engine/material.js";
-import { performerPlane } from "../../web/engine/performers.js";
-import { cast,drawPuppet } from "../../web/company/puppet.js";
-import { dressResidents } from "../../web/company/resident-paper.js";
-import { dressShoes } from "../../web/company/working-shoes.js";
-import { residentRoles } from "../../web/relighting/resident-cells.js";
-import { warmResidents } from "../../web/relighting/residents.js";
+import { getDevice } from "../../web/app/engine/gpu/device.js";
+import { lightsInView } from "../../web/app/lighting/incident.js";
+import { performerPlane } from "../../web/app/engine/performers.js";
+import { cast,drawPuppet } from "../../web/app/cast/company/puppet.js";
+import { dressResidents } from "../../web/app/cast/company/resident-paper.js";
+import { dressShoes } from "../../web/app/cast/company/working-shoes.js";
+import { residentRoles } from "../../web/app/lighting/relighting/resident-cells.js";
+import { warmResidents } from "../../web/app/lighting/relighting/residents.js";
 import { rig,sheet,waterState } from "./stage-probe.mjs";
 import { lampAt } from "./costume-light-probe.mjs";
 import { retainCanvasAlbedo } from "./costume-matte-probe.mjs";
@@ -13,7 +13,12 @@ import { colours,readings } from "./resident-light-groups-probe.mjs";
 import { reliefLandmarks } from "./resident-light-registration-probe.mjs";
 
 const origin=960,center=1440;
-const photo=canvas=>canvas.getContext("2d").getImageData(0,0,960,540).data;
+// Read through one CPU-side copy so the sheets being measured stay on the GPU.
+const reader=sheet({willReadFrequently:true}).getContext("2d",{willReadFrequently:true});
+const photo=canvas=>{
+  reader.clearRect(0,0,960,540);reader.drawImage(canvas,0,0);
+  return reader.getImageData(0,0,960,540).data;
+};
 function bunch(names,sequence){
   return names.map((name,i)=>{
     const facing=(sequence+i)%2?-1:1,p=cast(334+i%3*70,318+Math.floor(i/3)*112,1.3,facing);

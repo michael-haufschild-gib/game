@@ -2,7 +2,7 @@
 
 A station can have several people in it and still appear empty from the middle of a phone screen. This inventory records where to look, what happens there, and what survives after Mara moves on. The numbers are the actual stage IDs. “Across the join” means that the same live work can occupy the next camera view. A person painted on a wall, a figure in a returning light image, and a resident who actually stands there are identified separately.
 
-Mara has one travelling body. Silvio walks, climbs and boards with his own body, stops for the authored meetings and stays behind after his confession until he reappears at the paper rack. The table records their particular work when it changes a scene. Their ordinary walk also runs through most of the quieter entries. The figure engine gives the named residents jobs, feet and wrists. A recipe for a carter to shoulder a load only counts in a room that calls him. [Working company](../../web/company/company.js) · [Resident staging](../../web/drama/stage.js) · [Sets and recesses](../../web/upstage/plane.js) · [Foreground calls](../../web/stage/scene.js)
+Mara has one travelling body. Silvio walks, climbs and boards with his own body, stops for the authored meetings and stays behind after his confession until he reappears at the paper rack. The table records their particular work when it changes a scene. Their ordinary walk also runs through most of the quieter entries. The figure engine gives the named residents jobs, feet and wrists. A recipe for a carter to shoulder a load only counts in a room that calls him. [Working company](../../web/app/cast/company/company.js) · [Resident staging](../../web/app/game/drama/stage.js) · [Sets and recesses](../../web/app/scenery/upstage/plane.js) · [Foreground calls](../../web/app/game/compose/scene.js)
 
 ## I. Limbo
 
@@ -16,7 +16,7 @@ Mara has one travelling body. Silvio walks, climbs and boards with his own body,
 | 5 · The Little Usher | Mara lowers the arm on the mechanical usher. Its wooden finger shows wear at the lower latch. A hat, an ear, an adjusted collar and a waiting palm are four live upstage people. The wooden arm supplies the principal action downstage. |
 | 6 · The Uncounted Row | The child wedges the floorboard. The usher takes the pencil and conducts eighteen folded players. Reed and fiddle lead to different fingertip/bow actions and can send Mara physically between the two people. Higher up a pair finally make room on the bench. The repaired row, folded orchestra and earlier understudy’s place remain on return. |
 
-[Limbo’s registered people](../../web/shades/limbo.js) · [Shoes and paper players](../../web/drama/upper.js) · [Under the floor](../../web/understudy/paint.js) · [Distant row](../../web/upstage/company/row.js)
+[Limbo’s registered people](../../web/app/cast/shades/limbo.js) · [Shoes and paper players](../../web/app/game/drama/upper.js) · [Under the floor](../../web/app/circles/01-limbo/understudy/paint.js) · [Distant row](../../web/app/cast/upstage-company/row.js)
 
 ## II. Lust
 
@@ -30,7 +30,7 @@ Mara has one travelling body. Silvio walks, climbs and boards with his own body,
 | 12 · The Torn Answer | Depending on where the walkers have got to, the singers reach the pipework and test the two real signals. The previously copied cuff reappears with landlady and lodger. In one return the lodger lifts the sleeve to a small guest’s hand. In the other he draws it towards his chest. Without the earlier event the window stays empty. |
 | 13 · After the Bell | Silvio and Mara test the voice heard after the bell. Beyond them the late listener keeps the earlier bodily answer. The gangway crew uses the purchased double crossing or the paint cradle; the egg and pail end in physically different places. At the far join there can also be the keepers of the shared canvas roof of 14. |
 
-[Storm figures](../../web/shades/storm.js) · [Listening company](../../web/chorus/company.js) · [Lodger’s cuff](../../web/promptwalk/company.js) · [Fly workers](../../web/windwalk/workers.js) · [Roof seam](../../web/roofseam/paint.js)
+[Storm figures](../../web/app/cast/shades/storm.js) · [Listening company](../../web/app/arcs/chorus/company.js) · [Lodger’s cuff](../../web/app/circles/02-lust/promptwalk/company.js) · [Fly workers](../../web/app/circles/02-lust/windwalk/workers.js) · [Roof seam](../../web/app/circles/02-lust/roofseam/paint.js)
 
 ## III. Gluttony
 
@@ -44,7 +44,7 @@ Mara has one travelling body. Silvio walks, climbs and boards with his own body,
 | 19 · The Charity Table | Ada offers a spoon, Neri steadies the rim and the girl leans towards the food. The route follows the bowls down under the join into 20. The generic Ada/Neri tableau gives the people at this table room. The vat that supplies the later supper is a third, material worksite. |
 | 20 · A Portion Each | The washer sits in the lower bay with her marked apron, a clean bowl or a brown fever cup in her hand. An observer alters their sightline and a diner takes a serving. Above, Ada and the girl turn the stitched towel together, recalling the tune or the paper trousers. The two portions remain separate on the ration roll. |
 
-[Kitchen residents](../../web/company/upper-company.js) · [Supper hearth](../../web/supper/kitchen.js) · [Heel of the ladle](../../web/hungry/paint.js) · [Rain opening](../../web/hungry/culvert.js) · [Clean bowl](../../web/scullery/paint.js)
+[Kitchen residents](../../web/app/cast/company/upper-company.js) · [Supper hearth](../../web/app/arcs/supper/kitchen.js) · [Heel of the ladle](../../web/app/circles/03-gluttony/hungry/paint.js) · [Rain opening](../../web/app/circles/03-gluttony/hungry/culvert.js) · [Clean bowl](../../web/app/circles/03-gluttony/scullery/paint.js)
 
 ## IV. Greed
 
@@ -58,7 +58,7 @@ Mara has one travelling body. Silvio walks, climbs and boards with his own body,
 | 26 · Her Own Mark | Sera puts a hand against the hole in her apron and taps an empty brass dish. The real copper/wick can be traced and restored. The folded-seat telltale persists here. Another carter/coin gesture belongs to the generic working site if it is not occupied by a story exchange. Sera’s practical light has a later keeper below the mill. |
 | 27 · The Price of a Place | Mara and Silvio can give actual support to the bridge as the trolley passes between two hinged leaves. The carter brings the marked iron. Above, passengers shift their own weight and wait for the loaded passage to bear. Their feet and the hands on the little official receipt tell different parts of the same purchase. |
 
-[Gilt porters](../../web/shades/porters.js) · [Cabinet bearer](../../web/ensemble/cabinet.js) · [One seat](../../web/reliefseat/women.js) · [Both sides of the coin tube](../../web/paytube/people.js) · [Distant passengers](../../web/upstage/company/passengers.js)
+[Gilt porters](../../web/app/cast/shades/porters.js) · [Cabinet bearer](../../web/app/cast/ensemble/cabinet.js) · [One seat](../../web/app/circles/04-greed/reliefseat/women.js) · [Both sides of the coin tube](../../web/app/circles/04-greed/paytube/people.js) · [Distant passengers](../../web/app/cast/upstage-company/passengers.js)
 
 ## V. Wrath
 
@@ -72,7 +72,7 @@ Mara has one travelling body. Silvio walks, climbs and boards with his own body,
 | 33 · Bell Rope in the Mud | The cord is hauled off its muddy axle. A damp original sheet takes the impression of the ninth service knot. Following the red gunwale from the lock brings Berto’s wrist into view. He drilled the inlet holes to keep three perch alive in a boat his sister has promised to return dry. The fish can go through the open well into the river or hang alongside in the wet creel. Returning from either bank shows the siblings with the oars or lifting the basket together. |
 | 34 · The Witness Can See | Ada opens the stitched hem in her own hands. Neri touches his spoon to a hull. The two distant banks answer in time. The people underneath the ferry return at the last dark opening; their breathing still follows the physical water. The claimant’s filed account and the corrected old sheet survive the crossing. |
 
-[Hearing people](../../web/hearing/company.js) · [Workers under the ferry](../../web/styx/figures.js) · [Fury Gate](../../web/rigging/wrath/lock.js) · [Muddy cord](../../web/rigging/wrath/cord.js) · [Supper at the flooded rail](../../web/supper/carriage.js) · [The singing banks](../../web/upstage/company/banks.js)
+[Hearing people](../../web/app/circles/05-wrath/hearing/company.js) · [Workers under the ferry](../../web/app/circles/05-wrath/styx/figures.js) · [Fury Gate](../../web/app/circles/05-wrath/apparatus/lock.js) · [Muddy cord](../../web/app/circles/05-wrath/apparatus/cord.js) · [Supper at the flooded rail](../../web/app/arcs/supper/carriage.js) · [The singing banks](../../web/app/cast/upstage-company/banks.js)
 
 ## VI. Heresy
 
@@ -86,7 +86,7 @@ Mara has one travelling body. Silvio walks, climbs and boards with his own body,
 | 40 · The Prompter’s Hand | Far above, a figure leans out at a mark on the balcony. The altered sleeve/wrist and the captured second bearing connect this room to 38. At the physical peepshow Mara can reconstruct the boat and the interval that was missing from her view. Its scaled figures are a performed reconstruction, not additional people standing on the gallery floor. |
 | 41 · The Bell He Rang | Silvio places his burned hand against the charred cue and surrenders the lamp. The real lamp can travel via Mara to the book. A clerk or Mara can confront him with the choice of preserved bearing. Above him one reciter looks out while another still attends the book. Silvio’s absence in the following stretch begins here. |
 
-[Reciters](../../web/shades/prompters.js) · [Viewing chair](../../web/chairlight/paint.js) · [Optical witness](../../web/drama/optical-witness.js) · [Peepshow](../../web/peepshow/paint.js) · [Walking laundry](../../web/lastshirt/paint.js)
+[Reciters](../../web/app/cast/shades/prompters.js) · [Viewing chair](../../web/app/circles/06-heresy/chairlight/paint.js) · [Optical witness](../../web/app/game/drama/optical-witness.js) · [Peepshow](../../web/app/circles/06-heresy/peepshow/paint.js) · [Walking laundry](../../web/app/circles/06-heresy/lastshirt/paint.js)
 
 ## VII. Violence
 
@@ -100,7 +100,7 @@ Mara has one travelling body. Silvio walks, climbs and boards with his own body,
 | 47 · The Missing Traverse | The dresser and carpenter can carry a single lid across the far end of the scuppers. Shoulder, corner and actual purchase determine whether it makes it. The iron leaf can still move and the trolley still carries Mara. The workers retain a support or take their tools to the witness boards according to the finished choice. |
 | 48 · The Same Door | The girl offers one board while Mara carries the other. When both are laid down Mara sits at the sill. The carpenter/dresser’s finished arrangement can be seen on their return. The soldier’s cloth or the sheltered bird is still there. The current curtain can lift in front of a historical shadow that will always lower. |
 
-[Boy on the plank](../../web/ashboard/paint.js) · [Nursery, fullery and punt](../../web/ashwood/paint.js) · [Soldier and bird](../../web/woodland/paint.js) · [Carpenters under the sill](../../web/curtaincall/crew.js) · [Girl and boards](../../web/drama/lower.js)
+[Boy on the plank](../../web/app/circles/07-violence/ashboard/paint.js) · [Nursery, fullery and punt](../../web/app/circles/07-violence/ashwood/paint.js) · [Soldier and bird](../../web/app/circles/07-violence/woodland/paint.js) · [Carpenters under the sill](../../web/app/circles/07-violence/curtaincall/crew.js) · [Girl and boards](../../web/app/game/drama/lower.js)
 
 ## VIII. Fraud
 
@@ -114,7 +114,7 @@ Mara has one travelling body. Silvio walks, climbs and boards with his own body,
 | 54 · The Printer's Debt | Mino stands by the blue half-door and shows the three nicks in his bolster ticket. Both households can arrive at the printer's bench. They take bales to the two corrected addresses, or hold the old bill in its frame and share out the straw beneath a dated correction. Rosina and Toma attend the surviving voice at a different part of the shop. The earlier consent changes what goes forward for public performance. |
 | 55 · Her Own Hand | The girl shows Mara that she held the boat and carried Lucia's first copy out. The crossed-out name stays visible. Silvio comes back and puts both sleeves up to fetch paper. The earlier bearing determines whose word meets him at the rack. At the relief wicket the next visitor can now meet a different counter. Far above the mask fitter and wearer return with the face raised. |
 
-[People in the mask](../../web/shades/mask.js) · [Worker beyond the quay](../../web/ashwood/window.js) · [Wicket front and back](../../web/wicket/paint.js) · [Girl and cutter](../../web/drama/lower.js) · [Neri's neighbours](../../web/upstage/company/neighbors.js) · [Ottavia and Leone](../../web/backcourt/paint.js) · [Householders walking](../../web/twodoors/residents.js)
+[People in the mask](../../web/app/cast/shades/mask.js) · [Worker beyond the quay](../../web/app/circles/07-violence/ashwood/window.js) · [Wicket front and back](../../web/app/circles/08-fraud/wicket/paint.js) · [Girl and cutter](../../web/app/game/drama/lower.js) · [Neri's neighbours](../../web/app/cast/upstage-company/neighbors.js) · [Ottavia and Leone](../../web/app/circles/08-fraud/backcourt/paint.js) · [Householders walking](../../web/app/circles/08-fraud/twodoors/residents.js)
 
 ## IX. Treachery and the square
 
@@ -129,7 +129,7 @@ Mara has one travelling body. Silvio walks, climbs and boards with his own body,
 | 62 · The Ninth Stroke | The press couples to the bell and delivers a real sheet. The shaving glass returns intact or cracked. From the far end of this bay the same hinged opening that will stand on the square turns towards the morning. Through it the fruit seller puts her earthenware beneath the water. Her wrist and the two changing cup levels make a live action in the far courtyard. |
 | 63 · The public square | The clerk moves his boot. Ada takes the roll, reads Neri's name and turns a page at her own speed. Mara places Lucia's shoes side by side, turns her own packing card and sits to listen. A runner fetches a loose sheet, and the seller by the cart weights the sheets with her cup and a bell. The Andri filing can bring Bina and the cutter. The earlier chorus decision changes what the child conducts or lights. Ottavia or Leone can receive the returned proof; the two-door offcut retains both people's actual lines. The fruit seller works in the same courtyard seen through the join. |
 
-[Ice people](../../web/shades/frozen.js) · [Laundry at the sill](../../web/lastshirt/women.js) · [Silvio's glass](../../web/breakwater/glass.js) · [Both bodies and the ice](../../web/breakwater/bay.js) · [Kitchen after the light](../../web/drama/cold-spoon.js) · [Fates kept open](../../web/twodoors/forme.js) · [Morning courtyard](../../web/morning/fountain.js) · [Square cart](../../web/upstage/company/square.js)
+[Ice people](../../web/app/cast/shades/frozen.js) · [Laundry at the sill](../../web/app/circles/06-heresy/lastshirt/women.js) · [Silvio's glass](../../web/app/circles/09-treachery/breakwater/glass.js) · [Both bodies and the ice](../../web/app/circles/09-treachery/breakwater/bay.js) · [Kitchen after the light](../../web/app/game/drama/cold-spoon.js) · [Fates kept open](../../web/app/circles/08-fraud/twodoors/forme.js) · [Morning courtyard](../../web/app/circles/10-square/morning/fountain.js) · [Square cart](../../web/app/cast/upstage-company/square.js)
 
 ## The fishing punt across the join
 

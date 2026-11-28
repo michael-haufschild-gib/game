@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
-import { enter,freshJourney,Gestures,physicalWalk } from "../../web/play/gestures-fixture.mjs";
-import { becket } from "../../web/rigging/lust/wedding-horns.js";
+import { enter,freshJourney,Gestures,physicalWalk } from "../../web/app/game/testing/gestures-fixture.mjs";
+import { becket } from "../../web/app/circles/02-lust/apparatus/wedding-horns.js";
+import { lead,windowX,windowY } from "../../web/app/circles/02-lust/wedding-window/gesture.js";
 import { frame,mount } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
 import { readWeddingWindow } from "./wedding-window.mjs";
@@ -16,8 +17,8 @@ async function clothOnPhone(page,held,low){
   assert.ok(fabric.interactive);
   const raised=room(held),atWindow=await freshJourney(held.save());
   await mount(page,{...held.save(),browsing:true},11,595);
-  await page.evaluate(async()=>{await (await import("./shades/paper.js")).loadShade("the-woman-at-the-window");});
-  const [glassX,glassY]=await worldPoint(page,g.origin+703,205);
+  await page.evaluate(async()=>{await (await import("./app/cast/shades/paper.js")).loadShade("the-woman-at-the-window");});
+  const [glassX,glassY]=await worldPoint(page,g.origin+windowX+lead,windowY-18);
   assert.ok(glassX>15 && glassX<375 && glassY>15 && glassY<829,"The reflecting lead must share the portrait with the peg");
   await frame(page,process.env.NINTH_BELL_EVIDENCE,"her-lace-at-the-wedding-window");
   const hem=await worldPoint(page,g.origin+fabric.x-18,fabric.y+7);

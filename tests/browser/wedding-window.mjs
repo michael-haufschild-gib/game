@@ -9,7 +9,7 @@ export async function readWeddingWindow(page,low,raised,resumed,taken){
   const [lap,face,restored,after]=sample.hands;
   assert.ok(lap.owner.n>3 && face.owner.n>3 && after.owner.n>3,"The same printed lace remains in the bride's hand");
   assert.ok(lap.owner.x-face.owner.x>8 && lap.owner.y-face.owner.y>5,JSON.stringify(sample));
-  assert.ok(face.pane.n>3 && Math.abs((face.pane.x+face.owner.x)/2-703)<2.2,"The far lace must return from this lead");
+  assert.ok(face.pane.n>3 && Math.abs((face.pane.x+face.owner.x)/2-sample.lead)<2.2,"The far lace must return from this lead");
   assert.ok(Math.abs(face.owner.y-face.pane.y)<2,"Both pictured corners meet at the same height");
   assert.ok(sample.wiped>6,"Only the raised cloth can clear the breath on the pane");
   assert.ok(Math.abs(restored.owner.x-face.owner.x)<.5 && Math.abs(restored.owner.y-face.owner.y)<.8);

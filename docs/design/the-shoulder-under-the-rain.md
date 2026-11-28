@@ -2,7 +2,7 @@
 
 ## Eight crossings on foot
 
-These are the eight changes of circle inside the descent. The waking square has its own turning scenery. I compared the working company, the far pictures, both approaches and the things a player can physically leave on either side. The four stage contact sheets preserve the earlier stage pictures. Later casts and supports are recorded in their owning sources. [Story](story.md) · [Ground profiles](../../src/traverse/terrain) · [Painted wings](../../web/stage/wings.js) · [Passage hardware](../../web/stage/thresholds.js)
+These are the eight changes of circle inside the descent. The waking square has its own turning scenery. I compared the working company, the far pictures, both approaches and the things a player can physically leave on either side. The four stage contact sheets preserve the earlier stage pictures. Later casts and supports are recorded in their owning sources. [Story](story.md) · [Ground profiles](../../src/physics/traverse/terrain.rs) · [Painted wings](../../web/app/scenery/plates/wings.js) · [Passage hardware](../../web/app/scenery/terrain/thresholds.js)
 
 | Join | At the departing edge | At the arriving edge | What actually carries through |
 | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ When Tilde can stand up, Mara can put the short shovel into her turned-out hand.
 
 Once Mina has the fire, she can lay the pan down. She spreads both hands above her kindling, then Tilde presents the sore side of one hand under Mina's. On a return the pan is there with its bent leg and the women keep the standing room they made. Mara can leave without helping. Nobody swears to a fact for doing this. The existing first roof still feeds the ration bowl even if the small shared awning is left badly hung.
 
-One world-space canvas, drain and shovel are clipped exactly once in the two adjoining rooms. Tilde, her iron and the transfer share the same coordinate, with feet on the existing floor profile. The wet cloth and the ember give different information when sound is off. The one original sound of saturated hemp taking an oak cleat was commissioned with ElevenLabs sound effects in a low, rounded register, 1.8 seconds requested, 44.1 kHz MP3. The two faces and their clothes are an original four-part engraved costume sheet. [Departing drum](../../src/lust/drum.rs) · [Receiving rain supper](../../src/gluttony/supper.rs) · [The existing musical choice](../../web/drama/upper.js) · [The two people on the return chair](the-fly-girls-crossing.md)
+One world-space canvas, drain and shovel are clipped exactly once in the two adjoining rooms. Tilde, her iron and the transfer share the same coordinate, with feet on the existing floor profile. The wet cloth and the ember give different information when sound is off. The one original sound of saturated hemp taking an oak cleat was commissioned with ElevenLabs sound effects in a low, rounded register, 1.8 seconds requested, 44.1 kHz MP3. The two faces and their clothes are an original four-part engraved costume sheet. [Departing drum](../../src/circles/lust/drum/mod.rs) · [Receiving rain supper](../../src/circles/gluttony/supper.rs) · [The existing musical choice](../../web/app/game/drama/upper.js) · [The two people on the return chair](the-fly-girls-crossing.md)
 
 ## What to look for on a first crossing
 

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { enter,physicalWalk } from "../../web/play/gestures-fixture.mjs";
-import { onLanding } from "../../web/wet-costume/shore-fixture.mjs";
+import { enter,physicalWalk } from "../../web/app/game/testing/gestures-fixture.mjs";
+import { onLanding } from "../../web/app/cast/costume/wet-costume/shore-fixture.mjs";
 import { frame,mount,steadyCamera } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
 

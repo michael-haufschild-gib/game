@@ -1,15 +1,15 @@
-import { loadActor } from "../../web/company/mara-parts.js";
-import { drawActor } from "../../web/company/mara.js";
-import { advanceGait } from "../../web/company/gait/walking.js";
-import { performerPlane } from "../../web/engine/performers.js";
-import { getDevice } from "../../web/engine/device.js";
-import { collectWicks,finishWicks } from "../../web/engine/wicks.js";
-import { fluxAt } from "../../web/lamplight/projection.js";
-import { burial } from "../../web/rigging/heresy/burial.js";
-import { engraving } from "../../web/rigging/material.js";
-import { decodePlate,platePath } from "../../web/stage/places.js";
-import { loadPropPicture } from "../../web/stage/prop-picture.js";
-import { loadShade } from "../../web/shades/paper.js";
+import { loadActor } from "../../web/app/cast/company/mara-parts.js";
+import { drawActor } from "../../web/app/cast/company/mara.js";
+import { advanceGait } from "../../web/app/cast/company/gait/walking.js";
+import { performerPlane } from "../../web/app/engine/performers.js";
+import { getDevice } from "../../web/app/engine/gpu/device.js";
+import { collectWicks,finishWicks } from "../../web/app/engine/wicks.js";
+import { fluxAt } from "../../web/app/lighting/projection.js";
+import { burial } from "../../web/app/circles/06-heresy/apparatus/burial.js";
+import { engraving } from "../../web/app/scenery/kit/material.js";
+import { decodePlate,platePath } from "../../web/app/scenery/plates/places.js";
+import { loadPropPicture } from "../../web/app/scenery/plates/prop-picture.js";
+import { loadShade } from "../../web/app/cast/shades/paper.js";
 import { rig,sheet,waterState } from "./stage-probe.mjs";
 
 function motion(room){

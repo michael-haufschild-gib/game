@@ -1,15 +1,17 @@
 import { build } from "esbuild";
 import { readdir,readFile,rename,rm,writeFile } from "node:fs/promises";
-import { basename } from "node:path";
+import { basename,sep } from "node:path";
 import { packageOffline } from "./offline.mjs";
 
-const shaders=new URL("../web/shaders/",import.meta.url);
-const files=(await readdir(shaders)).filter(name=>name.endsWith(".wgsl")).sort();
-const sources=await Promise.all(files.map(async name=>[name.slice(0,-5),await readFile(new URL(name,shaders),"utf8")]));
+// Every WGSL file under web/app, keyed by its path without the extension, so
+// an effect's shader can live beside the module that owns it.
+const app=new URL("../web/app/",import.meta.url);
+const files=(await readdir(app,{recursive:true})).filter(name=>name.endsWith(".wgsl")).sort();
+const sources=await Promise.all(files.map(async name=>[name.slice(0,-5).split(sep).join("/"),await readFile(new URL(name,app),"utf8")]));
 const result=await build({
-  entryPoints:{house:"web/main.js",arrival:"web/foyer.js"},outdir:"web",
+  entryPoints:{house:"web/app/boot/main.js",arrival:"web/app/boot/foyer.js"},outdir:"web",
   bundle:true,format:"esm",target:"es2022",minify:true,charset:"utf8",write:false,
-  define:{"import.meta.theatreShaders":JSON.stringify(Object.fromEntries(sources)),"import.meta.productionHouse":JSON.stringify("house.js")},
+  define:{"import.meta.theatreShaders":JSON.stringify(Object.fromEntries(sources)),"import.meta.productionHouse":JSON.stringify("house.js"),"import.meta.theatreRoot":JSON.stringify("./")},
 });
 
 for(const module of result.outputFiles) {

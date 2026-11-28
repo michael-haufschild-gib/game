@@ -1,7 +1,7 @@
-import { createJourney } from "../../web/play/journey.js";
-import { drawActor } from "../../web/company/mara.js";
-import { loadActor } from "../../web/company/mara-parts.js";
-import { advanceGait } from "../../web/company/gait/walking.js";
+import { createJourney } from "../../web/app/game/journey/journey.js";
+import { drawActor } from "../../web/app/cast/company/mara.js";
+import { loadActor } from "../../web/app/cast/company/mara-parts.js";
+import { advanceGait } from "../../web/app/cast/company/gait/walking.js";
 
 const dt=1/60;
 async function engine(){

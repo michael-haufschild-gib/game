@@ -1,6 +1,6 @@
 #[path = "twodoors/operations.rs"]
 mod operations;
-use ninth_bell::two_doors::{door_read as f, door_reset};
+use ninth_bell::circles::fraud::side::two_doors::{door_read as f, door_reset};
 use ninth_bell::{cancel, drag_to, prop};
 use operations::{
     blue, both, dated, dock, edges, hold, id, raw, red, restore, room, see, slide, wait,

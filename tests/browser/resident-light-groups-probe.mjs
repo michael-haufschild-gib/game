@@ -1,8 +1,8 @@
-import { drawPuppet } from "../../web/company/puppet.js";
-import { actors } from "../../web/company/resident-paper.js";
-import { sleevePieces } from "../../web/company/working-sleeves.js";
-import { shoePieces } from "../../web/company/working-shoes.js";
-import { dyeFor } from "../../web/company/wardrobe-joints.js";
+import { drawPuppet } from "../../web/app/cast/company/puppet.js";
+import { actors } from "../../web/app/cast/company/resident-paper.js";
+import { sleevePieces } from "../../web/app/cast/company/working-sleeves.js";
+import { shoePieces } from "../../web/app/cast/company/working-shoes.js";
+import { dyeFor } from "../../web/app/cast/company/wardrobe-joints.js";
 import { sheet } from "./stage-probe.mjs";
 
 const keys=["head","coat","upper","lower","palm","thigh","stocking","shoe"];

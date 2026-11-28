@@ -1,7 +1,7 @@
-import { folio } from "../../web/forged-ink/geometry.js";
-import { contestedSheet,writingBoard } from "../../web/forged-ink/paint.js";
-import { boardShadow } from "../../web/forged-ink/shadow.js";
-import { carriedSource } from "../../web/relighting/lights.js";
+import { folio } from "../../web/app/circles/08-fraud/forged-ink/geometry.js";
+import { contestedSheet,writingBoard } from "../../web/app/circles/08-fraud/forged-ink/paint.js";
+import { boardShadow } from "../../web/app/circles/08-fraud/forged-ink/shadow.js";
+import { carriedSource } from "../../web/app/lighting/relighting/lights.js";
 
 const scale=3,left=577,top=323;
 function exposure(room,justShadow){

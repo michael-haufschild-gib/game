@@ -1,4 +1,4 @@
-import { createJettyBus } from "../../web/jettyvoices/bus.js";
+import { createJettyBus } from "../../web/app/circles/05-wrath/jettyvoices/bus.js";
 
 function watch(context){
   const events={starts:[],stops:[],cut:0},create=context.createBufferSource.bind(context);

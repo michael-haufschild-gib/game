@@ -1,6 +1,6 @@
-import { getDevice } from "../../web/engine/device.js";
-import { canvasRenderer } from "../../web/engine/fallback.js";
-import { decodePlate,platePath } from "../../web/stage/places.js";
+import { getDevice } from "../../web/app/engine/gpu/device.js";
+import { canvasRenderer } from "../../web/app/game/compose/canvas-stage.js";
+import { decodePlate,platePath } from "../../web/app/scenery/plates/places.js";
 import { rig,sheet } from "./stage-probe.mjs";
 import { atPaintedMouth } from "./breath-sample-probe.mjs";
 
@@ -22,7 +22,7 @@ function software(sheetArt,cast,state,settings,mist){
   const canvas=sheet({willReadFrequently:true});
   const painter=canvasRenderer(canvas,sheetArt,{plane:cast,flies:cast,upstage:{active:false}});
   const photo=puffs=>{
-    painter.draw(view,{...state,mist:puffs},state.surface,settings);
+    painter.draw(view,{...state,mist:puffs},settings);
     return canvas.getContext("2d").getImageData(0,0,960,540).data;
   };
   try{return measure(photo(mist),photo([]),mist);}finally{painter.close();}

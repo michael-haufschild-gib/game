@@ -1,16 +1,15 @@
-import { getDevice } from "../../web/engine/device.js";
-import { ironOffset } from "../../web/engine/relief.js";
-import { paintCurtainMask } from "../../web/engine/fire-matte.js";
-import { galleryLights } from "../../web/stage/places.js";
-import { lightsInView } from "../../web/engine/material.js";
+import { getDevice } from "../../web/app/engine/gpu/device.js";
+import { paintCurtainMask } from "../../web/app/circles/07-violence/apparatus/fire-matte.js";
+import { galleryLights } from "../../web/app/scenery/plates/places.js";
+import { lightsInView } from "../../web/app/lighting/incident.js";
 import { rig,sheet,waterState } from "./stage-probe.mjs";
-import { loadActor } from "../../web/company/mara-parts.js";
-import { drawActor } from "../../web/company/mara.js";
-import { performerPlane } from "../../web/engine/performers.js";
-import { warmCostume } from "../../web/relighting/atlas.js";
+import { loadActor } from "../../web/app/cast/company/mara-parts.js";
+import { drawActor } from "../../web/app/cast/company/mara.js";
+import { performerPlane } from "../../web/app/engine/performers.js";
+import { warmCostume } from "../../web/app/lighting/relighting/atlas.js";
 
 const origin=46*960,camera=origin+480;
-const clearIron=buffer=>buffer.fill(0,ironOffset,ironOffset+16);
+const clearIron=(buffer,block)=>buffer.fill(0,block.offset("ironPose"),block.offset("ironPose")+16);
 const px=([x,y])=>4*(960*Math.round(y)+Math.round(x));
 function rayFromPort([x,y],hem,[lx,ly]){
   const t=22/108,r=129/100,a=Math.max(-.15,Math.min(.15,(hem.shadowX-hem.targetX)*.12));

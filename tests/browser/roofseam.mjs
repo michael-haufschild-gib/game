@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { atShoulder,wing } from "../../web/roofseam/rehearsal.mjs";
-import { freshJourney } from "../../web/play/gestures-fixture.mjs";
+import { atShoulder,wing } from "../../web/app/circles/02-lust/roofseam/rehearsal.mjs";
+import { freshJourney } from "../../web/app/game/testing/gestures-fixture.mjs";
 import { frame,mount,steadyCamera } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
 function record(){return JSON.parse(globalThis.localStorage.getItem("ninth-bell.journey"));}

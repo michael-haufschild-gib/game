@@ -1,6 +1,6 @@
-use ninth_bell::icehands::{icehands_load_begin,icehands_load_end,icehands_load_value,
+use ninth_bell::circles::treachery::side::icehands::{icehands_load_begin,icehands_load_end,icehands_load_value,
     icehands_read as f,icehands_reset,icehands_save,icehands_step};
-use ninth_bell::traverse::{actor_get,actor_go,actor_reset,actor_tick};
+use ninth_bell::physics::traverse::{actor_get,actor_go,actor_reset,actor_restore,actor_tick};
 use ninth_bell::{cancel,count,drag_to,grab,inspect,meter,prop,release,reset,visit};
 const SEAM:f32=59.*960.;
 fn key(k:u16)->u32{
@@ -68,14 +68,18 @@ fn the_upper_road_cannot_pinch_a_remote_sleeve_and_the_lower_leaf_answers_each_h
     go(119.);assert_eq!(actor_get(1),423.);
     go(151.);assert_eq!(actor_get(1),371.);assert_eq!(f(0),0.);
 }
-#[test]
-fn trimming_under_load_frees_the_whole_cuff_and_both_real_hands_meet_again(){
+// Trimming under load frees the cuff, and a reload while it travels holds.
+fn free_the_cuff_under_load(){
     before();open_pin();
     assert_eq!(f(7),0.);assert_eq!(f(6),-1.);
     align(0.4,true);assert!((f(1)-0.1).abs()<0.001);
     align(0.4,false);open_pin();assert_eq!(f(7),1.);assert_eq!(meter(3),0.);
     run(150);let travelling=save();assert!(travelling[9]>0. && travelling[9]<200.);
     icehands_reset();assert_eq!(load(travelling,59),1);assert_eq!(save(),travelling);
+}
+#[test]
+fn trimming_under_load_frees_the_whole_cuff_and_both_real_hands_meet_again(){
+    free_the_cuff_under_load();
     run(1400);assert!(f(18)>960. && f(20)>f(18)+35.);
     visit(60);go(f(24)-21.);inspect(key(4106) as i32);
     assert_eq!(f(16),6.);assert!(f(11)<0.);assert_eq!(f(10),0.);
@@ -84,20 +88,42 @@ fn trimming_under_load_frees_the_whole_cuff_and_both_real_hands_meet_again(){
     run(57);
     assert_eq!(f(10),1.);assert_eq!(f(15),2.);
 }
-#[test]
-fn the_other_woman_draws_her_thread_then_receives_one_returning_walnut(){
+// The other woman draws her thread and the walnut sets out from the bench;
+// returns the record saved while it travels back.
+fn walnut_on_its_way()->[f32;16]{
     before();align(1.,false);visit(59);go(89.);
     let k=key(4104);grab(k as i32);assert_eq!(prop(k,4),1.);
     go(f(24)+22.);drag_to(f(24),f(25));release();
     assert_eq!(f(7),2.);run(1100);assert!(f(18)>960. && f(20)<55.);
     visit(60);go(f(22)-21.);inspect(key(4105) as i32);
     assert_eq!(f(12),1.);run(240);
-    let travelling=save();assert!(travelling[13]>42. && travelling[13]<1000.);
+    save()
+}
+// A travelling record loads only at its own frontier, and never forged.
+fn refuses_misplaced_or_forged(travelling:[f32;16]){
     assert_eq!(load(travelling,59),0);assert_eq!(save(),travelling);
     let mut forged=travelling;forged[10]=1.;
     assert_eq!(load(forged,60),0);assert_eq!(save(),travelling);
+}
+#[test]
+fn the_other_woman_draws_her_thread_then_receives_one_returning_walnut(){
+    let travelling=walnut_on_its_way();assert!(travelling[13]>42. && travelling[13]<1000.);
+    refuses_misplaced_or_forged(travelling);
     icehands_reset();assert_eq!(load(travelling,60),1);run(1400);
     assert_eq!([f(12),f(13),f(10)],[2.,42.,1.]);
     assert_eq!(f(24),42.);assert!((f(25)+1.4-f(26)).abs()<0.01);
     assert_eq!(f(20),33.);assert_eq!(meter(3),0.);
+}
+
+// The journey saves Mara's feet from her own step, before the leaf takes its
+// own; a save written while the leaf sinks under her holds feet a little above
+// it. Reloading keeps her on the lower tread, as walking on would.
+#[test]
+fn a_save_written_while_the_leaf_sinks_reloads_the_heel_on_the_lower_tread(){
+    before();
+    let (foot,_,_)=settled_heel(-40.);
+    let sole=actor_get(1);
+    actor_restore(SEAM+foot,sole-2.5,SEAM+1910.);
+    assert_eq!(actor_get(4),8.,"The reloaded heel fell off the lower tread");
+    assert!((actor_get(1)-sole).abs()<0.01,"sole {}, ice {sole}",actor_get(1));
 }

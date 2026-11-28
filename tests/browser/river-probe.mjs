@@ -1,9 +1,9 @@
-import { getDevice } from "../../web/engine/device.js";
-import { decodePlate,platePath } from "../../web/stage/places.js";
-import { maskPair } from "../../web/upstage/masks.js";
-import { millCompany } from "../../web/upstage/mill.js";
-import { propsOf,readMachine } from "../../web/play/machine.js";
-import { canvasRenderer } from "../../web/engine/fallback.js";
+import { getDevice } from "../../web/app/engine/gpu/device.js";
+import { decodePlate,platePath } from "../../web/app/scenery/plates/places.js";
+import { maskPair } from "../../web/app/scenery/upstage/masks.js";
+import { millCompany } from "../../web/app/scenery/upstage/mill.js";
+import { propsOf,readMachine } from "../../web/app/game/journey/machine.js";
+import { canvasRenderer } from "../../web/app/game/compose/canvas-stage.js";
 import { difference,rig,sheet,waterState } from "./stage-probe.mjs";
 
 const origin=29*960;
@@ -36,14 +36,14 @@ async function fallbackWater(w,wall,state) {
   const shift=113;
   w.surface_reset();w.surface_follow(center);
   w.river_reset();w.river_follow(center);
-  const canvas=sheet(),empty=sheet();
-  const pixels=canvas.getContext("2d",{alpha:false,willReadFrequently:true});
+  const canvas=sheet({alpha:false,willReadFrequently:true}),empty=sheet();
+  const pixels=canvas.getContext("2d");
   const view={center:center+shift,w:960,h:540,y:0};
   const stage=canvasRenderer(canvas,wall,{plane:empty,flies:empty,upstage:{active:false}});
   const waves=new Float32Array(w.memory.buffer,w.surface_profile(),w.surface_count());
   const setting={index:29,plates:[wall,wall]};
   const paint=()=>{
-    stage.draw(view,state,waves,setting);
+    stage.draw(view,{...state,surface:waves},setting);
     return pixels.getImageData(0,0,960,540).data;
   };
   try { return await compareWater(w,{paint},state,shift); }
@@ -51,7 +51,7 @@ async function fallbackWater(w,wall,state) {
 }
 
 async function wheelEvidence(w,stage,state) {
-  const wing=sheet(),ctx=wing.getContext("2d",{willReadFrequently:true});
+  const wing=sheet({willReadFrequently:true}),ctx=wing.getContext("2d");
   const mill=millCompany();
   const room=()=>({...readMachine(w),props:propsOf(w),time:0,reducedMotion:true});
   function print() {

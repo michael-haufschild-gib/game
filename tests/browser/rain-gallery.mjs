@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
-import { enter,freshJourney } from "../../web/play/gestures-fixture.mjs";
-import { by } from "../../web/paytube/rehearsal.mjs";
+import { enter,freshJourney,by } from "../../web/app/game/testing/gestures-fixture.mjs";
 import { frame,mount } from "./checkpoint-stage.mjs";
 import { onStage,tracePaint } from "./ink-on-stage.mjs";
 import { worldPoint } from "./mobile.mjs";

@@ -1,5 +1,6 @@
-import { atmosphere } from "../../web/engine/smoke.js";
-import { getDevice, texture } from "../../web/engine/device.js";
+import { getDevice, texture } from "../../web/app/engine/gpu/device.js";
+import { stageAir } from "../../web/app/engine/passes/smoke.js";
+import { heatPlumes } from "../../web/app/game/compose/stage-frame.js";
 
 const inspection = `
 @group(0) @binding(0) var fog: texture_2d<f32>;
@@ -44,11 +45,13 @@ async function sampler(device, density) {
   };
 }
 
-function runSmoke(device,air,state,lights,steps){
+// The same description of the air the game gives each frame: plumes from
+// the lit sources, the house draught and Mara standing far to the left.
+function runSmoke(device,air,frame,lights,steps){
   for(let i=0;i<steps;i++){
     const cmd=device.createCommandEncoder();
-    state.time+=state.dt;
-    air.advance(cmd,{center:480},state,lights);
+    frame.time+=frame.dt;
+    air.advance(cmd,{...frame,air:{plumes:heatPlumes(lights),wind:1.8,actor:[20,375,0]}});
     device.queue.submit([cmd.finish()]);
   }
 }
@@ -58,16 +61,16 @@ export async function probeAir() {
   cast.width = 960; cast.height = 540;
   cast.getContext("2d").clearRect(0, 0, 960, 540);
   const silhouette = texture(device, cast, "Smoke probe occluders");
-  const air = await atmosphere(device, silhouette.createView());
+  const air = await stageAir(device, silhouette.createView());
   const gather = await sampler(device, air.density);
   try {
     const before = await gather.sample();
     const lights=[{lamp:[390,305,240,1.4],flame:1,heat:0}];
-    const state = { actorWorldX: 20, floorY: 423, dt: 0.05, flow: 0, time: 0 };
-    runSmoke(device,air,state,lights,12);
+    const frame = { view: { center: 480 }, dt: 0.05, time: 0, reducedMotion: false };
+    runSmoke(device,air,frame,lights,12);
     const glass=await gather.sample();
     lights[0].vent=[390,295,1.4];
-    runSmoke(device,air,state,lights,90);
+    runSmoke(device,air,frame,lights,90);
     const after = await gather.sample();
     return {before,glass,after};
   } finally {

@@ -1,9 +1,8 @@
 import assert from "node:assert/strict";
 import { frame,mount,steadyCamera } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
-import { freshJourney } from "../../web/play/gestures-fixture.mjs";
-import { by } from "../../web/paytube/rehearsal.mjs";
-import { findWashing,reachSink } from "../../web/lastshirt/rehearsal.mjs";
+import { freshJourney,by } from "../../web/app/game/testing/gestures-fixture.mjs";
+import { findWashing,reachSink } from "../../web/app/circles/06-heresy/lastshirt/rehearsal.mjs";
 const field=(i,value)=>[i,value];
 async function state(page){
   return page.evaluate(()=>JSON.parse(localStorage.getItem("ninth-bell.journey")));

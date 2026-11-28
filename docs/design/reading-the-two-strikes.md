@@ -18,7 +18,7 @@ Trying the exit now gives Mara something she can say about the last pass. She mi
 
 ## Verification
 
-The Wasm gesture cases in `web/rigging/lust/drum-keeper.test.mjs` cover taking the crossed leather over the cylinder, reversed and forward playback with aligned tears, the distinction between a free eye and a heard name, a hand on the still rail, an actual displacement and a restored reading. The portrait route in `tests/browser/afterbell.mjs` starts from personally recorded papers, physically tries the blocked exit, rethreads the drive by touch, tries the exit with the hook up, then takes the low eye after a reload.
+The Wasm gesture cases in `web/app/circles/02-lust/apparatus/drum-keeper.test.mjs` cover taking the crossed leather over the cylinder, reversed and forward playback with aligned tears, the distinction between a free eye and a heard name, a hand on the still rail, an actual displacement and a restored reading. The portrait route in `tests/browser/afterbell.mjs` starts from personally recorded papers, physically tries the blocked exit, rethreads the drive by touch, tries the exit with the hook up, then takes the low eye after a reload.
 
 On the published 390 × 844 stage, the fingertip landed at (535.500006, 323.500001), directly on the crossed leather. The game sent Mara to the drum. The picker had inherited a straight return cord at x536, although the painter ran the crank cord down x525 and back on a slant to x544. The painter and picker now use the same two runs. The visible belt owns its opaque span across the cylinder, including where a generous touch radius also reaches the wound paper. The exposed cheek and crank keep their own purchase.
 

@@ -1,4 +1,4 @@
-use ninth_bell::callbell::{callbell_angle, callbell_reset, callbell_step};
+use ninth_bell::core::callbell::{callbell_angle, callbell_reset, callbell_step};
 
 #[test]
 fn a_gentle_tug_swings_the_yoke_while_a_full_stroke_strikes_the_sound_bow() {

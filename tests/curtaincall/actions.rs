@@ -1,8 +1,8 @@
-use ninth_bell::curtaincall::{
+use ninth_bell::circles::violence::side::curtaincall::{
     curtain_get as f, curtain_load_begin, curtain_load_end, curtain_load_value, curtain_reset,
     curtain_saved, curtain_step,
 };
-use ninth_bell::traverse::actor_reset;
+use ninth_bell::physics::traverse::actor_reset;
 use ninth_bell::{count, drag_to, grab, inspect, prop, release, visit};
 pub(super) fn item(k: u16) -> u32 {
     (0..count())

@@ -1,10 +1,10 @@
-use ninth_bell::hearth::{hearth_install, hearth_pixels, hearth_read, hearth_reset, hearth_step};
+use ninth_bell::physics::hearth::{hearth_install, hearth_pixels, hearth_read, hearth_reset, hearth_step};
 
 #[test]
 fn each_fitting_screens_the_same_independently_burning_charge() {
     // Gas is copied directly from the Wasm-facing texture. This independent
     // integral checks the support and radiance actually visible through each mask.
-    let masks = include_bytes!("../src/hearth/mouths.bin");
+    let masks = include_bytes!("../src/physics/hearth/mouths.bin");
     for slot in 0..5 {
         hearth_install(slot, 447);
         hearth_reset(5, 447);

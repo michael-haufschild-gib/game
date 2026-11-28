@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { enter,freshJourney,physicalWalk } from "../../web/play/gestures-fixture.mjs";
+import { enter,freshJourney,physicalWalk } from "../../web/app/game/testing/gestures-fixture.mjs";
 
 export const origin=36*960;
 function exposure(g){

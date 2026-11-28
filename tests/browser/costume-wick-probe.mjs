@@ -1,7 +1,7 @@
-import { machineSave } from "../../web/play/checkpoint.js";
-import { createJourney } from "../../web/play/journey.js";
-import { createCompany } from "../../web/company/company.js";
-import { performerPlane } from "../../web/engine/performers.js";
+import { machineSave } from "../../web/app/game/journey/checkpoint.js";
+import { createJourney } from "../../web/app/game/journey/journey.js";
+import { createCompany } from "../../web/app/cast/company/company.js";
+import { performerPlane } from "../../web/app/engine/performers.js";
 import { sheet,waterState } from "./stage-probe.mjs";
 
 // Mara is on the Plate Floor. Silvio is still in the entrance of the

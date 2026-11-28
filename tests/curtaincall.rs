@@ -1,7 +1,9 @@
 #[path = "curtaincall/actions.rs"]
 mod actions;
 use actions::{dock, item, moments, offer, pick, reload, room, seen, slide, time, touch};
-use ninth_bell::curtaincall::{curtain_get as f, curtain_reset, curtain_step};
+use ninth_bell::circles::violence::side::curtaincall::{
+    curtain_get as f, curtain_reset, curtain_step,
+};
 use ninth_bell::{cancel, drag_to, prop};
 
 #[test]

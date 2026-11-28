@@ -1,7 +1,7 @@
-import { loadPropPicture } from "../../web/stage/prop-picture.js";
-import { reservoir } from "../../web/rigging/violence/cistern.js";
-import { glassPipe } from "../../web/rigging/violence/sill-current.js";
-import { engraving } from "../../web/rigging/material.js";
+import { loadPropPicture } from "../../web/app/scenery/plates/prop-picture.js";
+import { reservoir } from "../../web/app/circles/07-violence/apparatus/cistern.js";
+import { glassPipe } from "../../web/app/circles/07-violence/apparatus/sill-current.js";
+import { engraving } from "../../web/app/scenery/kit/material.js";
 import { sheet } from "./stage-probe.mjs";
 import { count } from "./shades-probe.mjs";
 

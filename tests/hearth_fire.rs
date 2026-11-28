@@ -1,4 +1,4 @@
-use ninth_bell::hearth::{
+use ninth_bell::physics::hearth::{
     hearth_height, hearth_pixels, hearth_read, hearth_reset, hearth_step, hearth_width,
 };
 

@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
-import { launch,mark,perform } from "../../web/jettyvoices/rehearsal.mjs";
+import { launch,mark,perform } from "../../web/app/circles/05-wrath/jettyvoices/rehearsal.mjs";
 import { frame,mount } from "./checkpoint-stage.mjs";
 import { listen,worldPoint } from "./mobile.mjs";
 import { sweep } from "./carry-look.mjs";
-import { freshJourney } from "../../web/play/gestures-fixture.mjs";
+import { freshJourney } from "../../web/app/game/testing/gestures-fixture.mjs";
 const x0=34*960;
 function recorder(){
   const files=new WeakMap(),takes=new WeakMap(),events=[];

@@ -1,9 +1,8 @@
 import assert from "node:assert/strict";
 import { frame,mount } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
-import { enter,freshJourney } from "../../web/play/gestures-fixture.mjs";
-import { by } from "../../web/paytube/rehearsal.mjs";
-import { beforePour } from "../../web/hungry/fixture.mjs";
+import { enter,freshJourney,by } from "../../web/app/game/testing/gestures-fixture.mjs";
+import { beforePour } from "../../web/app/circles/03-gluttony/hungry/fixture.mjs";
 const read=()=>JSON.parse(globalThis.localStorage.getItem("ninth-bell.journey"));
 async function followNative(page){
   await page.addInitScript(()=>{

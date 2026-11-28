@@ -1,11 +1,11 @@
-import { getDevice } from "../../web/engine/device.js";
-import { canvasRenderer } from "../../web/engine/fallback.js";
-import { GasField } from "../../web/hearth/field.js";
-import { firelightSheet } from "../../web/hearth/light-sheet.js";
-import { loadMouthMaterials,drawMouth } from "../../web/hearth/materials.js";
-import { mouthFor } from "../../web/hearth/mouths.js";
-import { decodePlate,platePath } from "../../web/stage/places.js";
-import { recessedScenery } from "../../web/upstage/recess.js";
+import { getDevice } from "../../web/app/engine/gpu/device.js";
+import { canvasRenderer } from "../../web/app/game/compose/canvas-stage.js";
+import { GasField } from "../../web/app/effects/hearth/field.js";
+import { firelightSheet } from "../../web/app/effects/hearth/light-sheet.js";
+import { loadMouthMaterials,drawMouth } from "../../web/app/effects/hearth/materials.js";
+import { mouthFor } from "../../web/app/effects/hearth/mouths.js";
+import { decodePlate,platePath } from "../../web/app/scenery/plates/places.js";
+import { recessedScenery } from "../../web/app/scenery/upstage/recess.js";
 import { count } from "./shades-probe.mjs";
 import { rig,sheet,waterState } from "./stage-probe.mjs";
 
@@ -42,7 +42,7 @@ async function exposure(stage,paper,fire,lab){
   room.firebox=fire.heat;room.fireboxGas=fire.image();
   film.paint(state,view);stage.setFirelight(film.image);
   recess.paint(state,view);state.hasRecess=recess.active;stage.setRecess(recess.image);
-  paper.draw(view,state,wave,{index:room.scene,plates:[plate,plate]});
+  paper.draw(view,{...state,surface:wave},{index:room.scene,plates:[plate,plate]});
   return [await stage.paint(state,view.center),capture(surface)];
 }
 function receiver(m){

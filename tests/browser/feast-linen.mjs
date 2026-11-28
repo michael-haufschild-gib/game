@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
-import { enter } from "../../web/play/gestures-fixture.mjs";
-import { gluttonyDistance } from "../../web/rigging/gluttony/hit-shapes.js";
-import { inkPoint } from "../../web/rigging/gluttony/linen-mesh.js";
+import { enter } from "../../web/app/game/testing/gestures-fixture.mjs";
+import { gluttonyDistance } from "../../web/app/circles/03-gluttony/apparatus/hit-shapes.js";
+import { inkPoint } from "../../web/app/circles/03-gluttony/apparatus/linen-mesh.js";
 
 function record(s){
   const panels=s.feastLinen.map(({points,water})=>({points:Array.from(points),water:Array.from(water)}));

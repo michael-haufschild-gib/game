@@ -1,4 +1,4 @@
-use ninth_bell::supper::{
+use ninth_bell::arcs::supper::{
     supper_joint, supper_load_begin, supper_load_end, supper_load_value, supper_read, supper_reset,
 };
 use ninth_bell::{cancel, count, drag_to, grab, inspect, prop, release, reset, step};
@@ -36,7 +36,7 @@ fn bake(fat: bool) {
     move_part(1202, if fat { 204. } else { 239. }, 346.);
     assert_eq!(supper_read(1), if fat { 1. } else { 2. });
     reset(17);
-    ninth_bell::traverse::actor_reset(17. * 960. + 115., 18. * 960.);
+    ninth_bell::physics::traverse::actor_reset(17. * 960. + 115., 18. * 960.);
     onto(1221, 1205);
     move_part(1203, 151., 392.);
     simmer(360);
@@ -122,7 +122,7 @@ fn excessive_heat_rejects_the_skimmer_and_two_mouthfuls_survive_an_interrupted_m
     move_part(1200, 107., 348.);
     move_part(1202, 239., 346.);
     reset(17);
-    ninth_bell::traverse::actor_reset(17. * 960. + 115., 18. * 960.);
+    ninth_bell::physics::traverse::actor_reset(17. * 960. + 115., 18. * 960.);
     onto(1221, 1205);
     onto(1204, 1205);
     assert_eq!(supper_read(4), 0.);

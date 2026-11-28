@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
-import { justBeforeSigning } from "../../web/signing/fixture.mjs";
+import { justBeforeSigning } from "../../web/app/circles/09-treachery/signing/fixture.mjs";
 import { frame,mount,steadyCamera } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
 import { observeWrists } from "./maras-memory-camera.mjs";
-import { enter,physicalWalk } from "../../web/play/gestures-fixture.mjs";
+import { enter,physicalWalk } from "../../web/app/game/testing/gestures-fixture.mjs";
 
 function progress([scene,count]){
   const save=JSON.parse(globalThis.localStorage.getItem("ninth-bell.journey"));

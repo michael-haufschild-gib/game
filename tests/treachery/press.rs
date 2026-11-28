@@ -1,6 +1,12 @@
 use super::*;
 use ninth_bell::{count, visit};
 
+/// The square carries no second printed-sheet claim: nothing there can be seen
+/// or worked until a side story finishes in it.
+fn square_offers_nothing() -> bool {
+    (0..count()).all(|id| prop(id, 5) == 0. && prop(id, 6) == 0.)
+}
+
 fn load_press() {
     dock(1, 8);
     dock(2, 9);
@@ -44,7 +50,7 @@ fn the_gutter_brakes_the_loaded_return_and_the_delivered_roll_survives_the_squar
     inspect(7);
     assert_eq!(meter(3), 1.);
     assert_eq!(visit(63), 1);
-    assert_eq!(count(), 0);
+    assert!(square_offers_nothing());
     assert_eq!(visit(62), 1);
     assert_eq!(meter(3), 1.);
 }

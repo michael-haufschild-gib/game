@@ -1,8 +1,8 @@
-use ninth_bell::traverse::{actor_get, actor_go, actor_reset, actor_tick};
-use ninth_bell::understudy::{
+use ninth_bell::circles::limbo::side::understudy::{
     understudy_bend, understudy_read as read, understudy_reset, understudy_restore,
     understudy_step, understudy_trace,
 };
+use ninth_bell::physics::traverse::{actor_get, actor_go, actor_reset, actor_tick};
 use ninth_bell::{cancel, count, drag_to, grab, prop, release, visit};
 const LAND: f32 = 3. * 960.;
 fn enter() {

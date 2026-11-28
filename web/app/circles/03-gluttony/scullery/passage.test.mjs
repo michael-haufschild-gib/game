@@ -1,0 +1,50 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { enter,freshJourney,by as atPantry,id as item,dock as seat,move as slide,take as touch } from "../../../game/testing/gestures-fixture.mjs";
+import { openCharity } from "./fixture.mjs";
+import { compareFeet,serveSample,takeHelping } from "./rehearsal.mjs";
+
+test("the dry return goes under both rooms, an identical clean dish cannot prove a meal, and Mara can send it upstairs again",async()=>{
+  const p=await openCharity();
+  assert.equal(p.scullery.gate(),20*960+228);
+  serveSample(p,false);
+  const down=atPantry(p,20,69);
+  assert.ok(p.trail.feet>484 && p.wasm.actor_get(9)===0,"Mara walks dry beneath the deck");
+  seat(down,1807,1809);slide(down,1810,86,479);touch(down,1811);
+  assert.equal(p.wasm.scullery_get(9),0,"the correct heel on a clean dish is insufficient");
+  assert.match(p.narrative,/clean glaze/u);
+  seat(down,1807,1814);touch(down,1817);down.wait(4);
+  const back=atPantry(p,19,757);
+  assert.equal(back.item(item(back,1800)).interactive,true,"the hanging cradle returns the same swallow bowl");
+  seat(back,1800,1803);back.wait(6);
+  const matched=compareFeet(p);
+  takeHelping(matched,1);
+  assert.equal(p.scullery.gate(),Infinity);
+  const next=await freshJourney(p.save());
+  atPantry(next,19,920);
+  assert.equal(next.wasm.scullery_get(12),1);
+  assert.ok(next.findings.has(19) && !next.findings.has(20),"the paid meal cannot operate the printing press");
+});
+test("the empty screen can be shown by two taps, a held bowl stays on its last support across reload, and the silent diner eats",async()=>{
+  const p=await openCharity();
+  const g=atPantry(p,19,745),dish=item(g,1800);
+  g.grip(dish);
+  for(let i=0;i<900&&!p.input.action?.held;i++)p.tick(1/60);
+  assert.ok(p.input.action?.held);
+  const reset=await freshJourney(p.save());
+  p.key("Escape");g.settle(dish);
+  assert.equal(reset.wasm.scullery_get(3),0);
+  serveSample(reset);const lower=compareFeet(reset);
+  takeHelping(lower,2);lower.wait(2);
+  const s=reset.scullery.snapshot(20);
+  assert.ok(s.dinner===1 && s.screen>.82 && s.rack<.22);
+  assert.match(reset.narrative,/crust darken|chalk changes/u);
+});
+test("earlier advanced saves retain their crossing without inventing the real diner or either demonstration",async()=>{
+  const old=(await enter(22)).play;
+  const saved=old.save();delete saved.scullery;
+  const restored=await freshJourney(saved);
+  assert.equal(restored.scullery.gate(),Infinity);
+  const s=restored.scullery.snapshot(20);
+  assert.deepEqual([s.cups,s.proof,s.ending,s.dinner],[0,0,0,0]);
+});

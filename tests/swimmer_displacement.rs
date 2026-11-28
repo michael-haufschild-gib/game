@@ -1,8 +1,8 @@
-use ninth_bell::surface::{
+use ninth_bell::physics::surface::{
     surface_count, surface_disturb_at, surface_follow, surface_height, surface_height_at,
     surface_reset, surface_rows, surface_tick,
 };
-use ninth_bell::traverse::{
+use ninth_bell::physics::traverse::{
     actor_get, actor_go, actor_reset, actor_restore, actor_tick, body_restore_on, guide_get,
     guide_reset, guide_step, ride,
 };

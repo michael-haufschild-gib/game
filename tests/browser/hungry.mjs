@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { frame,mount,steadyCamera } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
-import { freshJourney,physicalWalk } from "../../web/play/gestures-fixture.mjs";
-import { returnShift } from "../../web/hungry/fixture.mjs";
+import { freshJourney,physicalWalk } from "../../web/app/game/testing/gestures-fixture.mjs";
+import { returnShift } from "../../web/app/circles/03-gluttony/hungry/fixture.mjs";
 async function touch(page,x,y){
   const [px,py]=await worldPoint(page,16*960+x,y);
   const v=page.viewportSize();assert.ok(px>0&&px<v.width&&py>0&&py<v.height);

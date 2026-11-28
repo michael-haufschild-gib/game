@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
-import { freshJourney } from "../../web/play/gestures-fixture.mjs";
-import { openCurrent } from "../../web/curtaincall/fixture.mjs";
-import { atCut,dock,readBoth,slide } from "../../web/curtaincall/rehearsal.mjs";
+import { freshJourney,by as atCut,dock,move as slide } from "../../web/app/game/testing/gestures-fixture.mjs";
+import { openCurrent } from "../../web/app/circles/07-violence/curtaincall/fixture.mjs";
+import { readBoth } from "../../web/app/circles/07-violence/curtaincall/rehearsal.mjs";
 import { frame,mount } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
 const read=()=>JSON.parse(globalThis.localStorage.getItem("ninth-bell.journey"));

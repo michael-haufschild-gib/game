@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { atTheModel,atTheSquare } from "../../web/maras-memory/rehearsal.mjs";
+import { atTheModel,atTheSquare } from "../../web/app/cast/memory/rehearsal.mjs";
 import { frame,mount,steadyCamera } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
 import { observeWrists } from "./maras-memory-camera.mjs";

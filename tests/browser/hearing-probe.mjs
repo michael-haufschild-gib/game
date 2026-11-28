@@ -1,4 +1,4 @@
-import { paintHearing } from "../../web/hearing/paint.js";
+import { paintHearing } from "../../web/app/circles/05-wrath/hearing/paint.js";
 function patch(s,scene,x,y){
   const sheet=document.createElement("canvas");sheet.width=960;sheet.height=540;
   const c=sheet.getContext("2d",{willReadFrequently:true});

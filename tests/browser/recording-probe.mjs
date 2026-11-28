@@ -1,4 +1,4 @@
-import { paintRecordingWalks } from "../../web/promptwalk/paint.js";
+import { paintRecordingWalks } from "../../web/app/circles/02-lust/promptwalk/paint.js";
 function image(s){
   const sheet=document.createElement("canvas");sheet.width=960;sheet.height=540;
   const c=sheet.getContext("2d",{willReadFrequently:true});

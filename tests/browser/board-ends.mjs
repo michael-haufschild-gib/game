@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { enter } from "../../web/play/gestures-fixture.mjs";
-import { boards } from "../../web/woodland/walk.mjs";
+import { enter } from "../../web/app/game/testing/gestures-fixture.mjs";
+import { boards } from "../../web/app/circles/07-violence/woodland/walk.mjs";
 import { frame,mount,steadyCamera } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
 async function tap(page,x,y){
@@ -17,17 +17,18 @@ async function seatHeight(page){
     const proto=globalThis.CanvasRenderingContext2D.prototype,draw=proto.drawImage;
     const observation={heights:[]};
     globalThis.boardSeatMeasurements=observation;
+    const placed=m=>m.transformPoint({x:0,y:0});
+    // The boot, hip and seat cells of Mara's joint sheet, named by their source corner.
+    function measure(x,y,m){
+      if(x===531 && y===737)observation.boot=placed(m);
+      if(x===511 && y===10)observation.hip=placed(m);
+      if(x!==10 || y!==36 || !observation.hip || !observation.boot)return;
+      const k=Math.hypot(m.a,m.b)/.058;
+      if(k>0)observation.heights.push((observation.boot.y-observation.hip.y)/k);
+      if(observation.heights.length>100)observation.heights.shift();
+    }
     proto.drawImage=function(sheet,...args){
-      if(sheet.currentSrc?.endsWith("/mara-joints.webp") && args.length===8){
-        const [x,y]=args,m=this.getTransform();
-        if(x===531 && y===737)observation.boot=m.transformPoint({x:0,y:0});
-        if(x===511 && y===10)observation.hip=m.transformPoint({x:0,y:0});
-        if(x===10 && y===36 && observation.hip && observation.boot){
-          const k=Math.hypot(m.a,m.b)/.058;
-          if(k>0)observation.heights.push((observation.boot.y-observation.hip.y)/k);
-          if(observation.heights.length>100)observation.heights.shift();
-        }
-      }
+      if(sheet.currentSrc?.endsWith("/mara-joints.webp") && args.length===8)measure(args[0],args[1],this.getTransform());
       return draw.call(this,sheet,...args);
     };
   });
@@ -50,7 +51,7 @@ export async function boardEndsPortrait(page,folder){
   await page.waitForFunction(()=>globalThis.boardSeatMeasurements.heights.slice(-5).length===5 &&
     globalThis.boardSeatMeasurements.heights.slice(-5).every(y=>y>26 && y<33),undefined,{timeout:15000});
   await frame(page,folder,"mara-sits-on-the-copyists-bare-board");
-  assert.match(await page.locator("#line").textContent,/while they can still tell me/iu);
+  assert.match(await page.locator("#line").textContent(),/while they can still tell me/iu);
   return page.evaluate(()=>({hipAboveAnkle:globalThis.boardSeatMeasurements.heights.at(-1),
     physical:JSON.parse(localStorage.getItem("ninth-bell.journey")).drama.boardEnds}));
 }

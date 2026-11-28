@@ -1,9 +1,8 @@
 import assert from "node:assert/strict";
 import { mount,frame } from "./checkpoint-stage.mjs";
 import { worldPoint } from "./mobile.mjs";
-import { enter,freshJourney } from "../../web/play/gestures-fixture.mjs";
-import { by } from "../../web/paytube/rehearsal.mjs";
-import { atLock } from "../../web/gunwale/rehearsal.mjs";
+import { enter,freshJourney,by } from "../../web/app/game/testing/gestures-fixture.mjs";
+import { atLock } from "../../web/app/circles/05-wrath/gunwale/rehearsal.mjs";
 async function tap(page,scene,p){
   const [x,y]=await worldPoint(page,scene*960+p.x,p.y),view=page.viewportSize();
   assert.ok(x>0&&x<view.width&&y>0&&y<view.height,"The gunwale or offered hand must be in view");

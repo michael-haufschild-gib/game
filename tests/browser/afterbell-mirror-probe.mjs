@@ -1,6 +1,6 @@
-import { strip } from "../../web/rigging/lust/drum-paper.js";
-import { lookingGlass } from "../../web/rigging/lust/drum-glass.js";
-import { guideNames } from "../../web/rigging/lust/drum-guides.js";
+import { strip } from "../../web/app/circles/02-lust/apparatus/drum-paper.js";
+import { lookingGlass } from "../../web/app/circles/02-lust/apparatus/drum-glass.js";
+import { guideNames } from "../../web/app/circles/02-lust/apparatus/drum-guides.js";
 
 function image(r){
   const sheet=document.createElement("canvas");sheet.width=800;sheet.height=368;

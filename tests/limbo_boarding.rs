@@ -1,4 +1,4 @@
-use ninth_bell::traverse::{ride, walkway};
+use ninth_bell::physics::traverse::{ride, walkway};
 use ninth_bell::{drag_to, grab, meter, prop, release, reset, step};
 
 fn fit(id: i32, x: f32, y: f32) {

@@ -1,10 +1,10 @@
-import { drawActor } from "../../web/company/mara.js";
-import { loadActor } from "../../web/company/mara-parts.js";
-import { advanceGait } from "../../web/company/gait/walking.js";
-import { engraving } from "../../web/rigging/material.js";
-import { strip } from "../../web/rigging/lust/drum-paper.js";
-import { lookingGlass } from "../../web/rigging/lust/drum-glass.js";
-import { inGlass,lipY,paperX } from "../../web/rigging/lust/drum-landmarks.js";
+import { drawActor } from "../../web/app/cast/company/mara.js";
+import { loadActor } from "../../web/app/cast/company/mara-parts.js";
+import { advanceGait } from "../../web/app/cast/company/gait/walking.js";
+import { engraving } from "../../web/app/scenery/kit/material.js";
+import { strip } from "../../web/app/circles/02-lust/apparatus/drum-paper.js";
+import { lookingGlass } from "../../web/app/circles/02-lust/apparatus/drum-glass.js";
+import { inGlass,lipY,paperX } from "../../web/app/circles/02-lust/apparatus/drum-landmarks.js";
 
 const motion=()=>({moving:0,distance:0,sitting:0});
 function surface(){

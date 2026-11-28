@@ -17,7 +17,7 @@ The two knocks belong to a single coin. Their interval follows its travel and th
 
 The original sorting drawer stays as a fixed exhibit of the purchase. The working mouth begins when Mara has actually witnessed where the original payment went. A fresh walker can follow the rail through the existing low oak opening into both windows. The eastern door stays with the women until Sera has received something she can use. A save with evidence of an earlier crossing keeps that established passage. Neither witness claims repayment merely because the player has gone further.
 
-Source locations for the original fare, relief seat, freight rate and bridge include [the working sorter](../../src/greed/sorter.rs), [the separate bought seat](the-place-bought-twice.md), [the two Andri charges](the-fish-on-the-paper.md) and [the chained bridge](the-chained-bridge.md).
+Source locations for the original fare, relief seat, freight rate and bridge include [the working sorter](../../src/circles/greed/sorter.rs), [the separate bought seat](the-place-bought-twice.md), [the two Andri charges](the-fish-on-the-paper.md) and [the chained bridge](the-chained-bridge.md).
 
 ## The model under the desk
 

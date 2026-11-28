@@ -1,4 +1,4 @@
-import { gauzeKeeper,windingGear } from "../../web/rigging/lust/drum-iron.js";
+import { gauzeKeeper,windingGear } from "../../web/app/circles/02-lust/apparatus/drum-iron.js";
 
 function ink(r){
   const canvas=document.createElement("canvas");

@@ -3,8 +3,8 @@ import { worldPoint } from "./mobile.mjs";
 
 async function readSheet({png,spots}){
   const bytes=Uint8Array.from(atob(png),c=>c.charCodeAt(0));
-  const image=await createImageBitmap(new Blob([bytes],{type:"image/png"}));
-  const canvas=document.createElement("canvas");
+  const image=await globalThis.createImageBitmap(new Blob([bytes],{type:"image/png"}));
+  const canvas=globalThis.document.createElement("canvas");
   canvas.width=image.width;canvas.height=image.height;
   const ctx=canvas.getContext("2d",{willReadFrequently:true});
   ctx.drawImage(image,0,0);image.close();

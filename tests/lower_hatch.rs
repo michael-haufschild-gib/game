@@ -4,7 +4,7 @@ use ninth_bell::{
     drag_to, grab, inspect, load_begin_width, load_commit, load_value, meter, prop, release,
     reset, save, save_len, step,
 };
-use ninth_bell::hungry::{hungry_read,hungry_reset};
+use ninth_bell::circles::gluttony::side::hungry::{hungry_read,hungry_reset};
 
 fn frames(n:u16) { for _ in 0..n {step(1./60.);} }
 fn move_to(id:i32,x:f32,y:f32) {grab(id);drag_to(x,y);release();}

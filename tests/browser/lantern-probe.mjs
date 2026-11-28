@@ -1,8 +1,8 @@
-import { createProjection } from "../../web/engine/render.js";
-import { machineSave } from "../../web/play/checkpoint.js";
-import { createJourney } from "../../web/play/journey.js";
-import { createStage } from "../../web/stage/scene.js";
-import { decodePlate,platePath } from "../../web/stage/places.js";
+import { houseProjection } from "../../web/app/game/compose/projection.js";
+import { machineSave } from "../../web/app/game/journey/checkpoint.js";
+import { createJourney } from "../../web/app/game/journey/journey.js";
+import { createStage } from "../../web/app/game/compose/scene.js";
+import { decodePlate,platePath } from "../../web/app/scenery/plates/places.js";
 
 const scene=43,origin=scene*960;
 const view={center:origin+480,x:origin,y:0,w:960,h:540,scale:1};
@@ -40,7 +40,7 @@ export async function promptPhotometry() {
   w.visit(scene);
   const journey=createJourney(w,{version:1,started:true,scene,machine:machineSave(w),actorX:229},()=>{});
   const [stage,plate]=await Promise.all([createStage(w),decodePlate(platePath(scene))]);
-  const renderer=await createProjection(document.createElement("div"),plate,stage);
+  const renderer=await houseProjection(document.createElement("div"),plate,stage);
   try {
     renderer.canvas.width=960;renderer.canvas.height=540;
     const first=await compare(renderer,plate,stage,journey);

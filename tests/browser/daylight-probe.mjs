@@ -1,5 +1,5 @@
-import { paintDaylight } from "../../web/daylight/paint.js";
-import { atTable } from "../../web/daylight/lucia.js";
+import { paintDaylight } from "../../web/app/circles/09-treachery/daylight/paint.js";
+import { atTable } from "../../web/app/circles/09-treachery/daylight/lucia.js";
 
 function pixels(room,rect){
   const [x,y,w,h]=rect;
